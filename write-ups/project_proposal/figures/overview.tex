@@ -1,0 +1,28 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{times}
+\usepackage{amsmath,amsfonts}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[
+  font=\footnotesize, >={Stealth[length=2mm]},
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=7mm, inner sep=3pt},
+  data/.style={box, fill=gray!12},
+  model/.style={box, fill=blue!8},
+  node distance=4mm and 5mm]
+\node[data] (eeg) {EEG window $X$\\$32\times256$ (1\,s)};
+\node[model, right=of eeg] (enc) {EEGNet\\encoder $f_\phi$};
+\node[model, below=8mm of enc, xshift=-14mm] (reg) {Regression\\head $g_\psi$};
+\node[model, below=8mm of enc, xshift=14mm] (dif) {Diffusion\\denoiser $D_\theta$};
+\node[data, below=of reg] (yreg) {one clip $\hat Y$};
+\node[data, below=of dif] (ydif) {samples $\hat Y^{(1..K)}$};
+\node[data, below=7mm of $(yreg)!0.5!(ydif)$] (eval) {compare to measured motion $Y$\\$30\times19$ (fingertips + palm)};
+\draw[->] (eeg) -- (enc);
+\draw[->] (enc) -- node[left, pos=0.4]{\scriptsize $c$} (reg);
+\draw[->] (enc) -- node[right, pos=0.4]{\scriptsize $c$ or $\emptyset$} (dif);
+\draw[->] (reg) -- (yreg);
+\draw[->] (dif) -- node[right]{} (ydif);
+\draw[->] (yreg) -- (eval);
+\draw[->] (ydif) -- (eval);
+\end{tikzpicture}
+\end{document}
