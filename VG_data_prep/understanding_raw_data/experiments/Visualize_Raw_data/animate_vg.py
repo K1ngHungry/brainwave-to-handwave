@@ -4,7 +4,7 @@ Each finger bone is drawn as a line from PrevJoint to NextJoint.
 
     uv run animate_vg.py [path.json] [--start S] [--duration S] [--speed X]   # defaults: Subj_01 H, 23-31 s
 
-Saves a GIF (VS Code previews it), by default to animations/ next to this script (git-ignored).
+Saves a GIF (VS Code previews it), by default to artifacts/ next to this script (git-ignored).
 """
 
 import argparse
@@ -19,7 +19,7 @@ import orjson  # noqa: E402
 from matplotlib.animation import FuncAnimation, PillowWriter  # noqa: E402
 
 DEFAULT = "/home/jacob/bulk_data/datasets/moving/virtual_glove/Subj_01_bci_32_gesture.HorizontalLeap_undefined.json"
-OUT_DIR = Path(__file__).parent / "animations"
+OUT_DIR = Path(__file__).parent / "artifacts"
 
 parser = argparse.ArgumentParser()
 parser.add_argument("path", nargs="?", default=DEFAULT)
