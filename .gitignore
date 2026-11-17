@@ -1,0 +1,13 @@
+# data never goes in git (course rule + GitHub size limits)
+data/
+*.fif
+*.edf
+*.npy
+*.npz
+*.pt
+
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+runs/
