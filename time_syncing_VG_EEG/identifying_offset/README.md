@@ -20,7 +20,11 @@
 The code is `compute_offsets.py`, which writes `../offsets.csv`.
 
 ## Expected accuracy
-About ±1 s, dominated by `meas_date` having only 1 s resolution. It also assumes the EEG and VG PCs' clocks agree; they may well be the same PC. Nothing in the files can do better than this, which is why we validated against the data.
+About ±1 s, dominated by `meas_date` having only 1 s resolution.
+
+A constant database-write latency L, from Leap capture to insert, can't be distinguished from `c`. It would place every VG frame L too late on the EEG clock. That direction is safe for us, since EEG then precedes the motion it causes. Reaction times bound it: the fastest onsets are about 0.4–0.5 s after the cue, and humans can't respond much faster than about 0.15–0.2 s, so L ≲ 0.3 s.
+
+The estimate also assumes the EEG and VG PCs' clocks agree; they may well be the same PC. Nothing in the files can do better than this, which is why we validated against the data.
 
 ## Validation: does motion start after the ME cues?
 `plot_vg_signals.py --me --subj N` plots each subject's 24 executed-movement (ME) blocks. Each block is aligned on its EEG trigger and shows joint speed and palm angular speed. The outputs are in `artifacts/Subj_XX_vg_signals_ME_blocks.png`.
