@@ -21,7 +21,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.animation import FuncAnimation, PillowWriter  # noqa: E402
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))  # VG_data_prep/
+sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "VG_data_prep"))
 from process_vg import process_vg, rot6d_to_matrix, to_global, vg_path  # noqa: E402
 
 OUT_DIR = Path(__file__).parent / "artifacts"

@@ -2,7 +2,7 @@
 
 ## Decisions
 - Hand features per frame: finger joint positions in the palm frame, plus palm orientation in the 6D representation (first two columns of the rotation matrix; Zhou et al. 2019). Global palm position is not a model feature.
-- Use the Horizontal Leap only; no switching or fusion. See `understanding_raw_data/experiments/HorizontalLeap_vs_VerticalLeap/DECISION.md`.
+- Use the Horizontal Leap only; no switching or fusion. See `../understanding_raw_data/VG/experiments/HorizontalLeap_vs_VerticalLeap/DECISION.md`.
 
 ## Deferred (nice-to-have, not on the critical path)
 - **Check the H-only decision on the other subjects.** The evidence so far is Subj_01 only.

@@ -1,6 +1,6 @@
 """Parse one MOVING virtual-glove JSON into palm-frame hand features.
 
-We use the Horizontal Leap only (see understanding_raw_data/experiments/HorizontalLeap_vs_VerticalLeap/DECISION.md);
+We use the Horizontal Leap only (see ../understanding_raw_data/VG/experiments/HorizontalLeap_vs_VerticalLeap/DECISION.md);
 the Vertical file stays readable for those experiments.
 
 Per frame (first right hand only), sorted by time:
