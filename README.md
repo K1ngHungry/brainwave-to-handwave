@@ -37,13 +37,22 @@ Subj_09 has no VG (hand) data.
 
 ## EEG preprocessing
 
-Stage 1 (general, MOVING Sec. 2.3), run once:
-
 ```bash
-uv run scripts/preprocess_general.py
+uv run eeg_processing/preprocess_general.py              # general preprocessing (MOVING Sec. 2.3), run once
+uv run eeg_processing/filter_band.py --bands 1-45 8-30   # continuous band-pass copies
 ```
 
-Writes `data/processed/clean/Subj_XX_clean_raw.fif`, `qa.csv`, and `psd/*.png`.
+Writes `data/processed/clean/Subj_XX_clean_raw.fif` (plus `qa.csv`, `psd/*.png`) and
+`data/processed/band_{lo}-{hi}/Subj_XX_{lo}-{hi}Hz_raw.fif`. Window rules for slicing:
+`eeg_processing/README.md`.
+
+## MOVING replication (E0)
+
+```bash
+for s in 0 1 2 3 4; do uv run MOVING_replication/replicate_moving.py --seed $s; done
+```
+
+Results and caveats: `MOVING_replication/README.md`.
 
 ## VG (hand) data
 
@@ -76,15 +85,15 @@ The two streams use different clocks. One offset per subject maps VG time onto E
 t_eeg_s = vg["t_us"] / 1e6 + b[subj]   # b from time_syncing_VG_EEG/offsets.csv
 ```
 
-This also holds for the cleaned FIFs from `preprocess_general.py`: resampling doesn't move time zero.
+This also holds for the FIFs from `eeg_processing/`: resampling doesn't move time zero.
 
 - **Usage example:** `time_syncing_VG_EEG/README.md`.
 - **How the offset was found and checked (about ±1 s, validated against motion onsets):** `time_syncing_VG_EEG/identifying_offset/README.md`.
 
 ## Layout
 
-- `bw2hw/schema.py`: the dataset contract between data and models
-- `scripts/`: EEG preprocessing and training entry points
+- `eeg_processing/`: EEG preprocessing, band-pass copies, window rules
+- `MOVING_replication/`: E0, MOVING's EEGNet classification, with results
 - `VG_data_prep/`: hand-feature extraction from the VG JSONs
 - `time_syncing_VG_EEG/`: per-subject VG → EEG clock offsets
 - `understanding_raw_data/`: exploration of the raw EEG and VG files (field references, dumps, plots, animations)

@@ -1,0 +1,13 @@
+task,condition,moving_acc,test_acc,n_train,n_val,n_test,epochs,seed,minutes
+oc_vs_wr,random,0.55,0.5,950,316,318,126,2,4.6
+oc_vs_wr,rep,0.55,0.472,990,198,396,151,2,4.9
+oc_vs_wr,shuffled,0.55,0.472,990,198,396,216,2,6.3
+rest_vs_move,random,0.64,0.683,1900,634,634,218,2,15.5
+rest_vs_move,rep,0.64,0.687,1995,394,779,182,2,13.8
+rest_vs_move,shuffled,0.64,0.49,1995,394,779,133,2,11.4
+rest_vs_oc,random,0.61,0.531,950,316,318,126,2,6.6
+rest_vs_oc,rep,0.61,0.539,1000,198,386,170,2,8.4
+rest_vs_oc,shuffled,0.61,0.482,1000,198,386,126,2,6.4
+rest_vs_wr,random,0.61,0.569,950,316,318,126,2,6.2
+rest_vs_wr,rep,0.61,0.547,1000,198,386,173,2,7.9
+rest_vs_wr,shuffled,0.61,0.51,1000,198,386,134,2,6.3
