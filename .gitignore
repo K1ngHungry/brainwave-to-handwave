@@ -1,3 +1,30 @@
-understanding_raw_data/VG/experiments/**/artifacts/*.gif
+# data never goes in git (course rule + GitHub size limits)
+data/
+*.fif
+*.edf
+*.npy
+*.npz
+*.pt
+
+.venv/
+uv.lock
 __pycache__/
+*.pyc
+.DS_Store
+runs/
+.claude/settings.local.json
+
+# rendered animations (large; regenerate with the scripts)
+understanding_raw_data/VG/experiments/**/artifacts/*.gif
 understanding_raw_data/VG/experiments/**/artifacts/*.mp4
+
+# LaTeX build files
+write-ups/**/*.aux
+write-ups/**/*.log
+write-ups/**/*.fls
+write-ups/**/*.fdb_latexmk
+write-ups/**/*.synctex.gz
+write-ups/**/*.out
+write-ups/**/*.bbl
+write-ups/**/*.blg
+write-ups/**/*.toc

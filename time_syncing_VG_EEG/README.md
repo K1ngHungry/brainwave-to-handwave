@@ -31,7 +31,7 @@ import sys
 import mne
 
 sys.path.insert(0, "VG_data_prep")  # from the project root
-from process_vg import process_vg, vg_path
+from process_vg import edf_path, process_vg, vg_path
 
 B = {int(r["subj"]): float(r["b_s"]) for r in csv.DictReader(open("time_syncing_VG_EEG/offsets.csv"))}
 
@@ -39,7 +39,7 @@ subj = 1
 vg = process_vg(vg_path(subj))
 t_eeg = vg["t_us"] / 1e6 + B[subj]  # (N,) VG frame times on the EEG clock, s
 
-raw = mne.io.read_raw_edf(".../edf/20231219170321_Subj_01_bci_32_gesture.edf", preload=True)
+raw = mne.io.read_raw_edf(edf_path(subj), preload=True)  # or the cleaned FIF; same clock
 keep = (t_eeg >= 0) & (t_eeg <= raw.times[-1])  # VG runs ~70 s past the EEG end
 eeg_idx = (t_eeg[keep] * raw.info["sfreq"]).round().astype(int)  # EEG sample nearest each VG frame
 ```
@@ -47,4 +47,4 @@ eeg_idx = (t_eeg[keep] * raw.info["sfreq"]).round().astype(int)  # EEG sample ne
 - **To pair an EEG window with its hand data,** select the VG frames with `t_eeg` in `[t0, t0 + 1)`.
 - **VG frames are irregular,** at about 55 Hz with occasional gaps, so resample onto a uniform grid before using them as model targets.
 
-To regenerate `offsets.csv`, run `uv run identifying_offset/compute_offsets.py`. Set `MOVING_DATA` if the dataset isn't at the default path.
+To regenerate `offsets.csv`, run `uv run identifying_offset/compute_offsets.py`. Data is read from `data/raw/` (see the repo README).

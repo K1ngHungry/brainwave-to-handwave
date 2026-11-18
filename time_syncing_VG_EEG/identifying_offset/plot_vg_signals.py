@@ -11,7 +11,6 @@ from compute_offsets.py (ObjectId vs Leap Timestamp, then EDF meas_date); see RE
 """
 
 import argparse
-import glob
 import sys
 from pathlib import Path
 
@@ -23,7 +22,7 @@ import mne  # noqa: E402
 import numpy as np  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "VG_data_prep"))
-from process_vg import DATA_ROOT, process_vg, rot6d_to_matrix, vg_path  # noqa: E402
+from process_vg import edf_path, process_vg, rot6d_to_matrix, vg_path  # noqa: E402
 from compute_offsets import wall_clock_offset  # noqa: E402
 
 OUT_DIR = Path(__file__).parent / "artifacts"
@@ -42,8 +41,7 @@ if args.me:
 tag = f"Subj_{args.subj:02d}"
 
 b = wall_clock_offset(args.subj)  # t_eeg = leap_s + b
-(edf,) = glob.glob(f"{DATA_ROOT}/edf/*_{tag}_bci_32_gesture.edf")
-raw = mne.io.read_raw_edf(edf, verbose="error")
+raw = mne.io.read_raw_edf(edf_path(args.subj), verbose="error")
 print(f"{tag}: coarse offset b = {b:.3f} s (t_eeg = leap_s + b)")
 
 vg = process_vg(vg_path(args.subj))

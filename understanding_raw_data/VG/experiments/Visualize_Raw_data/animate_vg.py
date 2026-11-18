@@ -20,7 +20,7 @@ import numpy as np  # noqa: E402
 import orjson  # noqa: E402
 from matplotlib.animation import FFMpegWriter, FuncAnimation, PillowWriter  # noqa: E402
 
-DEFAULT = "/home/jacob/bulk_data/datasets/moving/virtual_glove/Subj_01_bci_32_gesture.HorizontalLeap_undefined.json"
+DEFAULT = Path(__file__).resolve().parents[4] / "data/raw/zenodo_vg/virtual_glove/Subj_01_bci_32_gesture.HorizontalLeap_undefined.json"
 OUT_DIR = Path(__file__).parent / "artifacts"
 
 parser = argparse.ArgumentParser()

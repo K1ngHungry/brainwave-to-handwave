@@ -11,13 +11,15 @@ Writes next to this script:
 """
 
 import argparse
-import glob
+import sys
 from pathlib import Path
 
 import mne
 import numpy as np
 
-EDF_DIR = "/home/jacob/bulk_data/datasets/moving/edf"
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "VG_data_prep"))
+from process_vg import edf_path  # noqa: E402
+
 OUT_DIR = Path(__file__).parent
 ACCEL = ["X", "Y", "Z"]  # headset accelerometer; labelled mm/s2, but |a| is about 9.8, so really m/s2
 
@@ -25,7 +27,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("subj", type=int, nargs="?", default=1)
 parser.add_argument("--seconds", type=float, default=2.0)
 args = parser.parse_args()
-(path,) = glob.glob(f"{EDF_DIR}/*_Subj_{args.subj:02d}_bci_32_gesture.edf")
+path = edf_path(args.subj)
 tag = f"Subj_{args.subj:02d}"
 
 raw = mne.io.read_raw_edf(path, misc=ACCEL, preload=True, verbose="error")
@@ -35,7 +37,7 @@ types = raw.get_channel_types()
 x = raw.get_data(units={"eeg": "uV"})
 
 with open(OUT_DIR / f"{tag}_header.txt", "w") as f:
-    f.write(f"source: {path}\n\n")
+    f.write(f"source: {Path(path).name}\n\n")
     f.write(f"meas_date  {info['meas_date']}   (EDF stores no timezone; this is local Italian time, UTC+1)\n")
     f.write(f"sfreq      {info['sfreq']:g} Hz\n")
     f.write(f"n_times    {raw.n_times}  ({raw.n_times / info['sfreq']:g} s)\n")

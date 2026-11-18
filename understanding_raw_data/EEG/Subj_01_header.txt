@@ -1,4 +1,4 @@
-source: /home/jacob/bulk_data/datasets/moving/edf/20231219170321_Subj_01_bci_32_gesture.edf
+source: 20231219170321_Subj_01_bci_32_gesture.edf
 
 meas_date  2023-12-19 17:03:31+00:00   (EDF stores no timezone; this is local Italian time, UTC+1)
 sfreq      500 Hz

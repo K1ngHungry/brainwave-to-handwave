@@ -14,18 +14,27 @@ metacarpal and joints[:, f, k] the end of bone k-1, so joints[:, f, 4] is the ti
 Fingers: thumb, index, middle, ring, pinky.
 """
 
-import os
+import glob
 import sys
+from pathlib import Path
 
 import numpy as np
 import orjson
 
-DATA_ROOT = os.environ.get("MOVING_DATA", "/home/jacob/bulk_data/datasets/moving")
+# Raw MOVING data, laid out as the Zenodo archives extract (see the repo README).
+DATA_RAW = Path(__file__).resolve().parents[1] / "data" / "raw"
+EDF_DIR = DATA_RAW / "zenodo_edf" / "edf"
+VG_DIR = DATA_RAW / "zenodo_vg" / "virtual_glove"
 
 
 def vg_path(subj, device="Horizontal"):
     """device: 'Horizontal' (what we use) or 'Vertical'."""
-    return f"{DATA_ROOT}/virtual_glove/Subj_{subj:02d}_bci_32_gesture.{device}Leap_undefined.json"
+    return VG_DIR / f"Subj_{subj:02d}_bci_32_gesture.{device}Leap_undefined.json"
+
+
+def edf_path(subj):
+    (path,) = glob.glob(f"{EDF_DIR}/*_Subj_{subj:02d}_bci_32_gesture.edf")
+    return path
 
 
 def quat_to_matrix(q):
