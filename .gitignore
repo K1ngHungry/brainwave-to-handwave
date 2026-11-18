@@ -28,3 +28,5 @@ write-ups/**/*.out
 write-ups/**/*.bbl
 write-ups/**/*.blg
 write-ups/**/*.toc
+
+logs/

@@ -5,8 +5,8 @@ Reads the official Zenodo EDFs.
 Writes data/processed/clean/Subj_XX_clean_raw.fif, qa.csv, and psd/Subj_XX_psd.png.
 
 Usage:
-  python scripts/preprocess_general.py
-  python scripts/preprocess_general.py --subjects 1 2
+  python eeg_processing/preprocess_general.py
+  python eeg_processing/preprocess_general.py --subjects 1 2
 """
 
 import argparse

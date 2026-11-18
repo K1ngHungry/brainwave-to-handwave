@@ -5,11 +5,11 @@ Each task runs under three conditions:
   rep       our split: repetitions 1-5 train, 6 val, 7-8 test
   shuffled  rep split with shuffled train/val labels (chance level)
 
-Writes results/e0_seed{N}.csv, plus weights (.pt) and test predictions (.npz) to runs/e0/.
+Writes MOVING_replication/results/e0_seed{N}.csv, plus weights (.pt) and test predictions (.npz) to runs/e0/.
 
 Usage:
-  python scripts/replicate_moving.py --seed 0
-  python scripts/replicate_moving.py --tasks rest_vs_move --conditions rep
+  python MOVING_replication/replicate_moving.py --seed 0
+  python MOVING_replication/replicate_moving.py --tasks rest_vs_move --conditions rep
 """
 
 import argparse
@@ -221,14 +221,14 @@ def main():
     ap.add_argument("--tasks", nargs="*", default=list(TASKS))
     ap.add_argument("--conditions", nargs="*", default=["random", "rep", "shuffled"])
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--out", help="results CSV; default results/e0_seed{seed}.csv")
+    ap.add_argument("--out", help="results CSV; default MOVING_replication/results/e0_seed{seed}.csv")
     ap.add_argument("--runs-dir", default="runs/e0")
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--jobs", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     args = ap.parse_args()
 
     mne.set_log_level("ERROR")
-    out = Path(args.out or f"results/e0_seed{args.seed}.csv")
+    out = Path(args.out or f"MOVING_replication/results/e0_seed{args.seed}.csv")
     out.parent.mkdir(parents=True, exist_ok=True)
     Path(args.runs_dir).mkdir(parents=True, exist_ok=True)
 
