@@ -1,6 +1,7 @@
 """EEG features, motion predictors, and deterministic DDIM sampling."""
 
 import math
+from collections.abc import Sequence
 
 import torch
 from torch import nn
@@ -142,11 +143,12 @@ class MotionDiffusion(nn.Module):
 
     @torch.no_grad()
     def sample(self, model, condition, *, steps=50, guidance=1.0, generator=None):
-        """Apply classifier-free guidance to the clean prediction at each DDIM step."""
+        """Apply constant or per-step guidance to each clean DDIM prediction."""
         if not 1 <= steps <= self.timesteps:
             raise ValueError(f"steps must be between 1 and {self.timesteps}")
-        if not math.isfinite(guidance) or guidance < 0:
-            raise ValueError("guidance must be finite and non-negative")
+        weights = tuple(guidance) if isinstance(guidance, Sequence) else (guidance,) * steps
+        if len(weights) != steps or any(not math.isfinite(weight) or weight < 0 for weight in weights):
+            raise ValueError("guidance must provide one finite non-negative weight per DDIM step")
 
         batch = len(condition)
         noisy = torch.randn(
@@ -154,16 +156,16 @@ class MotionDiffusion(nn.Module):
             device=condition.device, dtype=condition.dtype, generator=generator,
         )
         schedule = torch.linspace(self.timesteps, 0, steps + 1).round().int().tolist()
-        for current, previous in zip(schedule, schedule[1:]):
+        for current, previous, weight in zip(schedule[:-1], schedule[1:], weights, strict=True):
             timestep = torch.full((batch,), current, dtype=torch.long, device=noisy.device)
-            if guidance == 0:
+            if weight == 0:
                 clean = model(noisy, timestep)
-            elif guidance == 1:
+            elif weight == 1:
                 clean = model(noisy, timestep, condition)
             else:
                 unconditioned = model(noisy, timestep)
                 conditioned = model(noisy, timestep, condition)
-                clean = unconditioned + guidance * (conditioned - unconditioned)
+                clean = unconditioned + weight * (conditioned - unconditioned)
 
             if previous == 0:
                 return clean

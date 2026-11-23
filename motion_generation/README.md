@@ -102,6 +102,28 @@ movement macro accuracy falls from 15.0% to 12.3%. These results use held-out
 repetitions from the same participants. Per-class scores are in
 `runs/motion-midway-3label/metrics.json`.
 
+## Pretrained checkpoint and downstream classification
+
+Use `motion_generation/models.pt` with the original midway paired archive.
+For example, pass the published checkpoint to the sample command:
+
+```bash
+uv run python -m motion_generation.experiment sample --checkpoint motion_generation/models.pt
+```
+
+To try timestep-dependent EEG guidance using the published checkpoint:
+
+```bash
+uv run python -m motion_generation.eeg_guidance --checkpoint motion_generation/models.pt
+```
+
+The script selects fixed and three-phase guidance weights on repetition 6,
+using three-action macro accuracy from a classifier fit only on measured
+training clips. It then compares both selected settings with paired and
+within-participant shuffled EEG, plus a no-EEG control, on repetitions 7–8.
+Each test condition uses the same starting noise. Results go to
+`runs/motion-midway-3label/eeg_guidance.json` by default.
+
 ## What each model tests
 
 1. **Shared EEG encoder.** Train a time-domain EEGNet with three outputs on
