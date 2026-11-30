@@ -277,12 +277,12 @@ What the search found, in cross-validation under the calibrated protocol:
 uv run python -m motion_generation.eeg_limits      # runs/eeg-limits/results.json
 uv run python -m motion_generation.belief_diffusion train --condition label --run-dir runs/motion-belief-label
 uv run python -m motion_generation.oracle          # runs/oracle/results.json and clips.npz
-uv run python write-ups/executive_summary/make_assets.py   # figures and tables of the executive summary
+uv run python write-ups/executive_summary_claude_oneshot/make_assets.py   # figures and tables of the executive summary
 ```
 
 `eeg_limits.py` needs the cleaned recordings and caches band power of every block (rest, imagined, executed)
 in `data/processed/band_power_all_blocks.npz`. `oracle.py` expects the three label-conditioned runs
-(`runs/motion-belief-label`, `-seed1`, `-seed2`). The write-up is in `write-ups/executive_summary/`.
+(`runs/motion-belief-label`, `-seed1`, `-seed2`). The write-up is in `write-ups/executive_summary_claude_oneshot/`.
 
 ## Pretrained checkpoint and downstream classification
 
