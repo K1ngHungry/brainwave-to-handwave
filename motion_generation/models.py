@@ -142,8 +142,12 @@ class MotionDiffusion(nn.Module):
         return motion_loss(prediction, clean, velocity_weight)
 
     @torch.no_grad()
-    def sample(self, model, condition, *, steps=50, guidance=1.0, generator=None):
-        """Apply constant or per-step guidance to each clean DDIM prediction."""
+    def sample(self, model, condition, *, steps=50, guidance=1.0, generator=None, unconditional=None):
+        """Apply constant or per-step classifier-free guidance to each clean DDIM prediction.
+
+        `unconditional` replaces the all-null condition as the guidance reference, for example a
+        condition with only its EEG part nulled.
+        """
         if not 1 <= steps <= self.timesteps:
             raise ValueError(f"steps must be between 1 and {self.timesteps}")
         weights = tuple(guidance) if isinstance(guidance, Sequence) else (guidance,) * steps
@@ -159,11 +163,11 @@ class MotionDiffusion(nn.Module):
         for current, previous, weight in zip(schedule[:-1], schedule[1:], weights, strict=True):
             timestep = torch.full((batch,), current, dtype=torch.long, device=noisy.device)
             if weight == 0:
-                clean = model(noisy, timestep)
+                clean = model(noisy, timestep, unconditional)
             elif weight == 1:
                 clean = model(noisy, timestep, condition)
             else:
-                unconditioned = model(noisy, timestep)
+                unconditioned = model(noisy, timestep, unconditional)
                 conditioned = model(noisy, timestep, condition)
                 clean = unconditioned + weight * (conditioned - unconditioned)
 

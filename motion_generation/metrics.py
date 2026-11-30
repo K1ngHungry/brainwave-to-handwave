@@ -48,6 +48,29 @@ def fit_motion_classifier(train_motion, train_labels):
     return classifier.fit(_motion_features(motion), labels)
 
 
+def _descriptor_scores(generated, real):
+    """Energy score and Frechet distance between generated and real clip descriptors.
+
+    Descriptors are the motion classifier's inputs (pose, amplitude, speed per channel), which ignore
+    movement phase. The energy score, mean ||g - r|| - 0.5 mean ||g - g'|| over draws g, g' of a
+    window with real clip r, is lowest when the draws follow the true conditional distribution.
+    The Frechet distance compares all generated clips with all real clips as two Gaussians.
+    """
+    from scipy.linalg import sqrtm
+
+    draws = generated.shape[1]
+    to_real = np.linalg.norm(generated - real[:, None], axis=-1).mean(axis=1)
+    energy = to_real
+    if draws > 1:
+        spread = np.linalg.norm(generated[:, :, None] - generated[:, None], axis=-1).sum(axis=(1, 2))
+        energy = to_real - 0.5 * spread / (draws * (draws - 1))
+    pooled = generated.reshape(-1, generated.shape[-1])
+    covariance, real_covariance = np.cov(pooled.T), np.cov(real.T)
+    frechet = np.square(pooled.mean(axis=0) - real.mean(axis=0)).sum() + np.trace(
+        covariance + real_covariance - 2 * sqrtm(covariance @ real_covariance).real)
+    return float(energy.mean()), float(frechet)
+
+
 def _relative_rotation_vectors(features):
     """Express xyzw quaternion orientations relative to frame zero."""
     # Normalize predictions, and use identity when the norm is near zero.
@@ -120,6 +143,9 @@ def evaluate_motion(predictions, target, labels, motion_mean, motion_scale, clas
     descriptors = _motion_features(predictions).reshape(-1, 3 * MOTION_DIM)
     generated_labels = classifier.predict(descriptors).reshape(errors.shape)
     real_labels = classifier.predict(_motion_features(target))
+    scaler = classifier[0]  # compare descriptors in the classifier's standardized units
+    energy_score, frechet_distance = _descriptor_scores(
+        scaler.transform(descriptors).reshape(*errors.shape, -1), scaler.transform(_motion_features(target)))
     generated_correct = generated_labels == labels[:, None]
     real_correct = real_labels == labels
     rest_label = CLASS_NAMES.index("rest")
@@ -156,6 +182,10 @@ def evaluate_motion(predictions, target, labels, motion_mean, motion_scale, clas
         "samples_per_clip": predictions.shape[1],
         "mse_mean": float(errors.mean()),
         "mse_best": float(errors.min(axis=1).mean()),
+        "energy_score": energy_score,
+        "descriptor_frechet_distance": frechet_distance,
+        "generated_rest_fraction": float((generated_labels == rest_label).mean()),
+        "real_rest_fraction": float((labels == rest_label).mean()),
         "task_accuracy": float(generated_correct.mean()),
         "real_task_accuracy": float(real_correct.mean()),
         "task_macro_accuracy": float(np.mean([scores["task_accuracy"] for scores in by_class.values()])),

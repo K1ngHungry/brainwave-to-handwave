@@ -5,11 +5,10 @@ import json
 from pathlib import Path
 
 import numpy as np
-import torch
 
 from .data import CLASS_NAMES, DEFAULT_PAIRS, TRAIN_LAST_REP, VAL_REP
 from .experiment import (
-    DEFAULT_RUN, checkpoint_condition, device_for, encode, load_models, load_pairs, positive_int, sample_diffusion,
+    DEFAULT_RUN, checkpoint_condition, device_for, load_models, load_pairs, positive_int, sample_diffusion,
 )
 from .metrics import evaluate_motion, fit_motion_classifier
 
@@ -43,11 +42,11 @@ def shuffled_indices(subjects, seed):
     return shuffled
 
 
-def evaluate_split(pairs, mask, encoder, denoiser, classifier, args, device, *, seed, draws):
+def evaluate_split(pairs, mask, conditions, denoiser, classifier, args, device, *, seed, draws):
     labels = pairs["label"][mask]
     if set(labels) != set(range(len(CLASS_NAMES))):
         raise ValueError("Every evaluated split must contain rest and all three executed actions")
-    features = encode(encoder, torch.from_numpy(pairs["x"][mask]).float(), args.batch_size, device)
+    features = conditions[mask]
     metric_args = (pairs["y"][mask], labels, pairs["motion_mean"], pairs["motion_scale"], classifier)
     sampling = argparse.Namespace(samples=draws, steps=args.steps, batch_size=args.batch_size, seed=seed)
 
@@ -87,7 +86,7 @@ def select_guidance(score):
 def run(args):
     device = device_for(args.device)
     pairs = load_pairs(args.pairs)
-    encoder, _, denoiser = load_models(args.checkpoint, pairs, device)
+    conditions, _, denoiser = load_models(args.checkpoint, pairs, device, args.batch_size)
     if checkpoint_condition(args.checkpoint) != "eeg":
         raise ValueError("EEG guidance needs a checkpoint trained with --condition eeg")
     train = pairs["rep"] <= TRAIN_LAST_REP
@@ -96,7 +95,7 @@ def run(args):
     classifier = fit_motion_classifier(pairs["y"][train], pairs["label"][train])
 
     _, validation_score = evaluate_split(
-        pairs, validation, encoder, denoiser, classifier, args, device,
+        pairs, validation, conditions, denoiser, classifier, args, device,
         seed=args.seed + 1, draws=args.validation_samples,
     )
     candidates, best_fixed, best_scheduled = select_guidance(validation_score)
@@ -105,7 +104,7 @@ def run(args):
     print(f"selected on validation: {best_fixed} and {best_scheduled}", flush=True)
 
     features, test_score = evaluate_split(
-        pairs, test, encoder, denoiser, classifier, args, device, seed=args.seed, draws=args.samples,
+        pairs, test, conditions, denoiser, classifier, args, device, seed=args.seed, draws=args.samples,
     )
     shuffled = features[shuffled_indices(pairs["subject"][test], args.seed)]
     tests = {}

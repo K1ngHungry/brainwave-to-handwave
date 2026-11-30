@@ -19,7 +19,7 @@ from .animate import fingertips
 from .compare import DEFAULT_COMPARE_DIR
 from .data import CLASS_NAMES, DEFAULT_PAIRS, JOINT_VALUES, TRAIN_LAST_REP, VAL_REP
 from .experiment import (
-    checkpoint_condition, device_for, diffusion_condition, encode, load_models, load_pairs, positive_int,
+    checkpoint_condition, device_for, diffusion_condition, load_models, load_pairs, positive_int,
     sample_diffusion,
 )
 from .metrics import _motion_features, fit_motion_classifier
@@ -71,15 +71,14 @@ def build(args):
         "test_mix": np.bincount(pairs["label"][test], minlength=len(CLASS_NAMES)).tolist(),
         "conditions": {},
     }
-    x = torch.from_numpy(pairs["x"][windows]).float()
     sampling = Namespace(seed=args.seed, samples=args.draws, steps=args.steps, batch_size=512)
     for condition, guidance in CONDITIONS.items():
         checkpoint = args.run_dir / condition / "models.pt"
         metrics = args.run_dir / condition / "metrics.json"
         if checkpoint_condition(checkpoint) != condition:
             raise ValueError(f"{checkpoint} was not trained with --condition {condition}")
-        encoder, _, denoiser = load_models(checkpoint, pairs, device)
-        inputs = diffusion_condition(condition, encode(encoder, x, 256, device), pairs["label"][windows], denoiser)
+        features, _, denoiser = load_models(checkpoint, pairs, device)
+        inputs = diffusion_condition(condition, features[windows], pairs["label"][windows], denoiser)
         clips = sample_diffusion(denoiser, inputs, guidance, sampling, device)
         packed = pack(clips.reshape(-1, *clips.shape[2:]))
         data["conditions"][condition] = {

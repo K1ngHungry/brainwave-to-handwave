@@ -17,6 +17,7 @@ runs/
 # rendered animations (large; regenerate with the scripts)
 understanding_raw_data/VG/experiments/**/artifacts/*.gif
 understanding_raw_data/VG/experiments/**/artifacts/*.mp4
+motion_generation/understanding_result/artifacts/
 
 # LaTeX build files
 write-ups/**/*.aux
