@@ -17,6 +17,7 @@ four-value palm quaternion in `xyzw` order.
 | `models.py` | Implements the shared EEGNet encoder, transformer regression, conditional diffusion, and guided DDIM sampling. |
 | `experiment.py` | Trains both generators, evaluates the guidance sweep, and exports motion samples. |
 | `metrics.py` | Computes reconstruction error, motion realism, and overall and class-balanced task accuracy. |
+| `compare.py`, `gallery.py`, `animate.py` | Compare the conditions as a table, a local results page, or a GIF. |
 | `__init__.py` | Identifies the Python package for module commands. |
 
 ## Run from the project root
@@ -90,7 +91,12 @@ done
 for c in eeg none label; do
   uv run python -m motion_generation.experiment evaluate --checkpoint $R/$c/models.pt --out $R/$c/metrics.json
 done
+uv run python -m motion_generation.compare   # writes $R/comparison.md
+uv run python -m motion_generation.gallery   # writes $R/gallery.html
 ```
+
+To animate a window, export it with `experiment sample --class open_close`
+from each checkpoint and pass the `.npz` files to `animate --out clip.gif`.
 
 ## Midway results
 

@@ -10,7 +10,7 @@ from torch.nn import functional as F
 from torch.utils.data import DataLoader, TensorDataset
 
 from .data import (
-    CLASS_NAMES, DEFAULT_PAIRS, EEG_BAND, EEG_CHANNELS, EEG_HZ, MOTION_DIM,
+    CLASS_NAMES, DEFAULT_PAIRS, EEG_BAND, EEG_CHANNELS, EEG_HZ, JOINT_VALUES, MOTION_DIM,
     MOTION_HZ, MOVEMENT_CLASSES, PROTOCOL_NAME, REST_LABEL, TEST_LAST_REP, TRAIN_LAST_REP, VAL_REP,
 )
 from .models import EEGEncoder, MotionDenoiser, MotionDiffusion, MotionRegressor, motion_loss
@@ -277,20 +277,27 @@ def evaluate(args, pairs, device):
 
 @torch.no_grad()
 def sample(args, pairs, device):
-    if args.window is None:
+    if args.window is not None:
+        index = args.window
+    elif args.movement is not None:
+        # The test window of this class with the median fingertip motion: a typical example, not an outlier.
+        test = np.flatnonzero((pairs["rep"] > VAL_REP) & (pairs["label"] == CLASS_NAMES.index(args.movement)))
+        if not len(test):
+            raise ValueError(f"No test window of class {args.movement}")
+        motion = pairs["y"][test, :, :JOINT_VALUES].std(axis=1).mean(axis=1)
+        index = int(test[np.argsort(motion)[len(test) // 2]])
+    else:
         test = np.flatnonzero(pairs["rep"] > VAL_REP)
         if not len(test):
             raise ValueError("No test window found. Select a paired window with --window.")
         index = int(test[0])
-    else:
-        index = args.window
     if not 0 <= index < len(pairs["x"]):
         raise ValueError("--window must be a valid zero-based index in the paired dataset")
 
     encoder, regression, denoiser = load_models(args.checkpoint, pairs, device)
+    condition = checkpoint_condition(args.checkpoint)
     features = encode(encoder, torch.from_numpy(pairs["x"][index:index + 1]).float(), args.batch_size, device)
-    diffusion_input = diffusion_condition(checkpoint_condition(args.checkpoint), features,
-                                          pairs["label"][index:index + 1], denoiser)
+    diffusion_input = diffusion_condition(condition, features, pairs["label"][index:index + 1], denoiser)
 
     def physical(clip):
         return clip * pairs["motion_scale"] + pairs["motion_mean"]
@@ -300,7 +307,7 @@ def sample(args, pairs, device):
     with args.out.open("wb") as output:
         np.savez_compressed(output, window=index, subject=pairs["subject"][index], rep=pairs["rep"][index],
                             label=pairs["label"][index], start_s=pairs["start_s"][index], fps=MOTION_HZ,
-                            protocol=PROTOCOL_NAME,
+                            protocol=PROTOCOL_NAME, condition=condition,
                             guidance=args.guidance, target=physical(pairs["y"][index]),
                             regression=physical(regression(features.to(device))[0].cpu().numpy()),
                             diffusion=physical(np.stack(guided)))
@@ -352,7 +359,10 @@ def main():
     evaluator = commands.add_parser("evaluate", parents=[common, sampling], help="Run the E1/E2 test comparison")
     evaluator.add_argument("--out", type=Path, default=DEFAULT_RUN / "metrics.json")
     sampler = commands.add_parser("sample", parents=[common, sampling], help="Export one window's motion clips")
-    sampler.add_argument("--window", type=int, help="Zero-based source index (defaults to the first test window)")
+    picked = sampler.add_mutually_exclusive_group()
+    picked.add_argument("--window", type=int, help="Zero-based source index (defaults to the first test window)")
+    picked.add_argument("--class", dest="movement", choices=CLASS_NAMES,
+                        help="Use the typical (median-motion) test window of this class")
     sampler.add_argument("--out", type=Path, default=DEFAULT_RUN / "sample.npz")
 
     args = parser.parse_args()
