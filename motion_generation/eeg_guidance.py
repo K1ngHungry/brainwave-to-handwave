@@ -7,7 +7,9 @@ from pathlib import Path
 import numpy as np
 
 from .data import CLASS_NAMES, DEFAULT_PAIRS, TRAIN_LAST_REP, VAL_REP
-from .experiment import DEFAULT_RUN, device_for, load_models, load_pairs, positive_int, sample_diffusion
+from .experiment import (
+    DEFAULT_RUN, checkpoint_condition, device_for, load_models, load_pairs, positive_int, sample_diffusion,
+)
 from .metrics import evaluate_motion, fit_motion_classifier
 
 
@@ -85,6 +87,8 @@ def run(args):
     device = device_for(args.device)
     pairs = load_pairs(args.pairs)
     conditions, _, denoiser = load_models(args.checkpoint, pairs, device, args.batch_size)
+    if checkpoint_condition(args.checkpoint) != "eeg":
+        raise ValueError("EEG guidance needs a checkpoint trained with --condition eeg")
     train = pairs["rep"] <= TRAIN_LAST_REP
     validation = pairs["rep"] == VAL_REP
     test = pairs["rep"] > VAL_REP

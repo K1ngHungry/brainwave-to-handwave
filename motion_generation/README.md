@@ -22,6 +22,7 @@ four-value palm quaternion in `xyzw` order.
 | `eeg_limits.py` | Measures what limits the EEG: information in bits, electrodes, learning curve, drift, evaluation protocols, bands, imagined movement. |
 | `oracle.py` | Tests the generator with the true condition against regression and real clips, and sweeps the accuracy of the condition. |
 | `metrics.py` | Computes reconstruction error, motion realism, and overall and class-balanced task accuracy. |
+| `compare.py`, `gallery.py`, `animate.py` | Compare the conditions as a table, a local results page, or a GIF. |
 | `__init__.py` | Identifies the Python package for module commands. |
 
 ## Run from the project root
@@ -76,6 +77,34 @@ Pass `--device cpu` to run without CUDA. For a short execution check, set
 `--steps 2 --samples 2` on `evaluate` or `sample`. Use the standard settings
 when comparing models. Use `--pairs` for a different paired archive and
 `--checkpoint` for a different model file.
+
+### Comparing conditions
+
+`train --condition none|label` trains an unconditioned or true-label diffusion
+model instead of the EEG one (the default, `eeg`). `--init-from` reuses an
+existing checkpoint's EEGNet and regression, and `--save-every N` adds epoch
+snapshots. Checkpoints record their condition, so `evaluate` and `sample` feed
+the matching input.
+The trained checkpoints are committed as `models_none.pt` and
+`models_label.pt`; copy them to `$R/none/models.pt` and `$R/label/models.pt`
+to skip training.
+
+```bash
+R=runs/diffusion
+mkdir -p $R/eeg && cp motion_generation/models.pt $R/eeg/models.pt
+for c in none label; do
+  uv run python -m motion_generation.experiment train --condition $c \
+      --init-from $R/eeg/models.pt --checkpoint $R/$c/models.pt --save-every 25
+done
+for c in eeg none label; do
+  uv run python -m motion_generation.experiment evaluate --checkpoint $R/$c/models.pt --out $R/$c/metrics.json
+done
+uv run python -m motion_generation.compare   # writes $R/comparison.md
+uv run python -m motion_generation.gallery   # writes $R/gallery.html
+```
+
+To animate a window, export it with `experiment sample --class open_close`
+from each checkpoint and pass the `.npz` files to `animate --out clip.gif`.
 
 ## Midway results
 
