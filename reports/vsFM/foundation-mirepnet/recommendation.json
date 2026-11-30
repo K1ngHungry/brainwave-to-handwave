@@ -1,0 +1,8 @@
+{
+  "method": "pretrained_full",
+  "seed": 0,
+  "status": "exploratory development candidate only",
+  "exceeds_previous_point_estimate": false,
+  "independent_confirmation": false,
+  "previous_default_not_overwritten": true
+}

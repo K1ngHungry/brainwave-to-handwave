@@ -1,0 +1,76 @@
+{
+  "pretrained": {
+    "official_sha256": "432288958007e344a5a84a9ffe9d0e5e5c0cb616aef86c85522375a3f4da9aaf",
+    "converted_sha256": "a3a7eb0f100b703cd40ee2ed634dbc04d1f6ae04931404299dc2f81c4175559b",
+    "downstream_tensors_identical": 107,
+    "hub_revision": "34af751b8acb937f30771c38d44c853bb011db79"
+  },
+  "models": [
+    {
+      "mode": "random_probe",
+      "seed": 0,
+      "reload_matches": true
+    },
+    {
+      "mode": "random_probe",
+      "seed": 1,
+      "reload_matches": true
+    },
+    {
+      "mode": "random_probe",
+      "seed": 2,
+      "reload_matches": true
+    },
+    {
+      "mode": "pretrained_probe",
+      "seed": 0,
+      "reload_matches": true
+    },
+    {
+      "mode": "pretrained_probe",
+      "seed": 1,
+      "reload_matches": true
+    },
+    {
+      "mode": "pretrained_probe",
+      "seed": 2,
+      "reload_matches": true
+    },
+    {
+      "mode": "random_full",
+      "seed": 0,
+      "reload_matches": true
+    },
+    {
+      "mode": "random_full",
+      "seed": 1,
+      "reload_matches": true
+    },
+    {
+      "mode": "random_full",
+      "seed": 2,
+      "reload_matches": true
+    },
+    {
+      "mode": "pretrained_full",
+      "seed": 0,
+      "reload_matches": true
+    },
+    {
+      "mode": "pretrained_full",
+      "seed": 1,
+      "reload_matches": true
+    },
+    {
+      "mode": "pretrained_full",
+      "seed": 2,
+      "reload_matches": true
+    }
+  ],
+  "excluded_gap_and_test_repetitions": true,
+  "all_contexts_within_same_cued_block": true,
+  "all_contexts_contain_original_one_second_target": true,
+  "train_only_alignment": true,
+  "spectral_controls_use_identical_contexts": true,
+  "no_motion_or_true_labels_at_inference": true
+}

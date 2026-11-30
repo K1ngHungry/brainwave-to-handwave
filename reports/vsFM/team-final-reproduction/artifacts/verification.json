@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "inputs_and_source_hashes_match": true,
+  "distinct_training_seed_checkpoints": 3,
+  "training_steps_per_seed": 45000,
+  "audited_prediction_archives": 22,
+  "validation_windows": 480,
+  "test_windows": 900,
+  "draws_per_window": 10,
+  "standalone_sampler_matches_upstream_atol": 1e-06,
+  "audit_code_sha256": {
+    "tools\\audit_team_generator.py": "f24b9cf771f9b28082f11ea6c040dcd28cf5801895f4f994b38901929f2ede71",
+    "tools\\reproduce_team_final.py": "462776f4b197b617ad1fe0a4eb8a6cfba7f556aba9b6c013a1ef5da4cd021b21",
+    "tools\\sample_team_final.py": "80b8162ca35e33aa3e25694b999b27d4a38af1555034e7d9b6a3ef11291dcbd8",
+    "tools\\team_final_report.py": "89f27aedf3c619f6da4c6a0c5b23ecce5ece95c8d240b5d94c8afa538060dcbf"
+  },
+  "report_status": "complete",
+  "animation_timing": {
+    "test_finger_tapping.gif": {
+      "frames": 30,
+      "duration_ms": 1000
+    },
+    "test_open_close.gif": {
+      "frames": 30,
+      "duration_ms": 1000
+    },
+    "test_rest.gif": {
+      "frames": 30,
+      "duration_ms": 1000
+    },
+    "test_wrist_rotation.gif": {
+      "frames": 30,
+      "duration_ms": 1000
+    },
+    "val_finger_tapping.gif": {
+      "frames": 30,
+      "duration_ms": 1000
+    },
+    "val_open_close.gif": {
+      "frames": 30,
+      "duration_ms": 1000
+    },
+    "val_rest.gif": {
+      "frames": 30,
+      "duration_ms": 1000
+    },
+    "val_wrist_rotation.gif": {
+      "frames": 30,
+      "duration_ms": 1000
+    }
+  },
+  "report_links_exist": true
+}

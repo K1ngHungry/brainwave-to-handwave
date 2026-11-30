@@ -1,0 +1,18 @@
+{
+  "source": "runs\\motion-dct-oracle",
+  "out": "runs\\motion-dct-prior",
+  "pairs": "data\\processed\\motion_pairs_midway.npz",
+  "epochs": 20,
+  "seed": 0,
+  "draws": 4,
+  "device": "auto",
+  "sha256": {
+    "data\\processed\\motion_pairs_midway.npz": "b7bea0ccc05cf21259f523564fb8013f1dfb39135b1b0085885bf838e5dcadad",
+    "runs\\motion-dct-oracle\\gaussian.pt": "0d0565c568cdc73b96081a533ae530908a7b464c6192b01280b1f400ad39ab01",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\dct_prior.py": "02da560ea93eb724c06baa32fb10759cf22b484a91b53dbfbcf7b993af7bb156",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\dct_oracle.py": "ba892603a5f62e183baf64eca6d916bfe0799253bc36ed735a40d3ea98471186",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\dct_oracle_experiment.py": "f35eaa5388612bf8280ce59f801cf23d973911a6b0ffc6e2f281e9f13d60aa9a",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\models.py": "d0185661123fb2170a37af8f5f2a870431adf4ceff27bfc56697438ae34c80b6",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\metrics.py": "5f44f18e752f22b18aff02cc5153e949873aa2bf0bc84bf56845d538ea9a3b90"
+  }
+}

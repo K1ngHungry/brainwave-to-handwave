@@ -1,0 +1,28 @@
+{
+  "created_utc": "2026-11-29T04:20:22.256277+00:00",
+  "settings": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "generator_source": "previous fixed reproduction, trained reps 1\u20135",
+    "steps": 50,
+    "draws": 10,
+    "guidance": 1.0,
+    "batch_size": 1024,
+    "methods": [
+      "sample",
+      "argmax"
+    ],
+    "no_training": true,
+    "selection": "argmax if validation mean four-class consistency >= sample and rest false-move rate <= sample",
+    "test": "previously inspected historical test, evaluated once after writing validation selection",
+    "pairs_sha256": "b7bea0ccc05cf21259f523564fb8013f1dfb39135b1b0085885bf838e5dcadad",
+    "checkpoints": {
+      "0": "5e8dcfb4fe2d337dcbfc8822f51cb059120825a3a0bf61d0965327b2444ff8d6",
+      "1": "3d9e23a5ff43445c6dd128f31864dc42025f67695917d731d31ddd2331602a1a",
+      "2": "d3c9af533d34e4cbb3d7255f088440f2398e7a204b0ce21faa71bad5d828effc"
+    }
+  }
+}

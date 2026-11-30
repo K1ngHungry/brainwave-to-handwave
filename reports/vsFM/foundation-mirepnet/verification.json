@@ -1,0 +1,105 @@
+{
+  "pretrained": {
+    "official_sha256": "432288958007e344a5a84a9ffe9d0e5e5c0cb616aef86c85522375a3f4da9aaf",
+    "converted_sha256": "a3a7eb0f100b703cd40ee2ed634dbc04d1f6ae04931404299dc2f81c4175559b",
+    "downstream_tensors_identical": 107,
+    "hub_revision": "34af751b8acb937f30771c38d44c853bb011db79"
+  },
+  "models": [
+    {
+      "seed": 0,
+      "mode": "random_probe",
+      "reload_matches_on_training_device": true
+    },
+    {
+      "seed": 1,
+      "mode": "random_probe",
+      "reload_matches_on_training_device": true
+    },
+    {
+      "seed": 2,
+      "mode": "random_probe",
+      "reload_matches_on_training_device": true
+    },
+    {
+      "seed": 0,
+      "mode": "pretrained_probe",
+      "reload_matches_on_training_device": true
+    },
+    {
+      "seed": 1,
+      "mode": "pretrained_probe",
+      "reload_matches_on_training_device": true
+    },
+    {
+      "seed": 2,
+      "mode": "pretrained_probe",
+      "reload_matches_on_training_device": true
+    },
+    {
+      "seed": 0,
+      "mode": "random_partial",
+      "reload_matches_on_training_device": true
+    },
+    {
+      "seed": 1,
+      "mode": "random_partial",
+      "reload_matches_on_training_device": true
+    },
+    {
+      "seed": 2,
+      "mode": "random_partial",
+      "reload_matches_on_training_device": true
+    },
+    {
+      "seed": 0,
+      "mode": "pretrained_partial",
+      "reload_matches_on_training_device": true
+    },
+    {
+      "seed": 1,
+      "mode": "pretrained_partial",
+      "reload_matches_on_training_device": true
+    },
+    {
+      "seed": 2,
+      "mode": "pretrained_partial",
+      "reload_matches_on_training_device": true
+    },
+    {
+      "seed": 0,
+      "mode": "random_full",
+      "reload_matches_on_training_device": true
+    },
+    {
+      "seed": 1,
+      "mode": "random_full",
+      "reload_matches_on_training_device": true
+    },
+    {
+      "seed": 2,
+      "mode": "random_full",
+      "reload_matches_on_training_device": true
+    },
+    {
+      "seed": 0,
+      "mode": "pretrained_full",
+      "reload_matches_on_training_device": true
+    },
+    {
+      "seed": 1,
+      "mode": "pretrained_full",
+      "reload_matches_on_training_device": true
+    },
+    {
+      "seed": 2,
+      "mode": "pretrained_full",
+      "reload_matches_on_training_device": true
+    }
+  ],
+  "no_test_rows": true,
+  "all_frozen_weights_and_buffers_unchanged": true,
+  "classification_head_replaced": true,
+  "alignment_fit_on_moving_train_only": true,
+  "shared_gate_rest_movement_unchanged": true
+}

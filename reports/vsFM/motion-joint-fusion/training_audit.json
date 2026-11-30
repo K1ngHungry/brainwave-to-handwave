@@ -1,0 +1,9 @@
+{
+  "input_and_source_hashes_match": true,
+  "full_training_jobs": 13,
+  "epochs_per_job": 60,
+  "encoder_update_invariants": true,
+  "generation_gradients_reach_encoder": true,
+  "continuous_branches_activate": true,
+  "all_selected_checkpoints_meet_validation_safeguards": true
+}

@@ -1,0 +1,6 @@
+{
+  "official_sha256": "432288958007e344a5a84a9ffe9d0e5e5c0cb616aef86c85522375a3f4da9aaf",
+  "converted_sha256": "a3a7eb0f100b703cd40ee2ed634dbc04d1f6ae04931404299dc2f81c4175559b",
+  "downstream_tensors_identical": 107,
+  "hub_revision": "34af751b8acb937f30771c38d44c853bb011db79"
+}

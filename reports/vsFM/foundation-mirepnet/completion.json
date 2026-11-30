@@ -1,0 +1,15 @@
+{
+  "foundation-mirepnet": {
+    "models_reloaded": 18,
+    "code_matches_locked_hash": true,
+    "eeg_only_sampler_passes": true
+  },
+  "foundation-mirepnet-native": {
+    "models_reloaded": 12,
+    "code_matches_locked_hash": true,
+    "eeg_only_sampler_passes": true
+  },
+  "previous_default_unchanged": true,
+  "invariant_tests_passed": 5,
+  "all_training_complete": true
+}

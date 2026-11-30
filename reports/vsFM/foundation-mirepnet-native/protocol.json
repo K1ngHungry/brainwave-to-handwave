@@ -1,0 +1,50 @@
+{
+  "created_utc": "2026-11-30T04:55:24.223708+00:00",
+  "settings": {
+    "followup": "exploratory native-duration check after seed-0 one-second pilot showed weak transfer",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "epochs": 15,
+    "modes": [
+      "random_probe",
+      "pretrained_probe",
+      "random_full",
+      "pretrained_full"
+    ],
+    "data_sha256": "89642bc8dc3fd9b49645801f5c2f99ab37718d9a5b7bd2f9354758b8506373c0",
+    "pretrained": {
+      "official_sha256": "432288958007e344a5a84a9ffe9d0e5e5c0cb616aef86c85522375a3f4da9aaf",
+      "converted_sha256": "a3a7eb0f100b703cd40ee2ed634dbc04d1f6ae04931404299dc2f81c4175559b",
+      "downstream_tensors_identical": 107,
+      "hub_revision": "34af751b8acb937f30771c38d44c853bb011db79"
+    },
+    "gate_sha256": "7f5c9bf48463c5a90e4a0eb7580db3940d2aca80942cec93a93c26e27a6bf54e",
+    "input_seconds": 4,
+    "sfreq": 250,
+    "train_reps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "gap": 5,
+    "validation_rep": 6,
+    "test_reps_excluded": [
+      7,
+      8
+    ],
+    "optimizer": "AdamW",
+    "batch_size": 32,
+    "head_lr": 0.0003,
+    "backbone_lr": 0.0001,
+    "weight_decay": 0.001,
+    "gradient_clip": 1.0,
+    "train_mode": "native dropout and BN updates on training only",
+    "epoch_selection": "validation three-action balanced accuracy, CE tie-break; epoch 0 eligible",
+    "probe": "same train-only per-participant standardization and C=.03 as one-second pilot",
+    "source_sha256": "682358be491b0496c404caac6e1f5e078fa70a65c32351a5db3b0a77b8041d9d"
+  }
+}

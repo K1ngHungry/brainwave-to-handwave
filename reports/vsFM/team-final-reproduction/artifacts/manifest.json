@@ -1,0 +1,58 @@
+{
+  "created_utc": "2026-11-29T02:44:46.060404+00:00",
+  "source_commit": "4a807df5ba3a2675ef34c47fd38dfba96e212f51",
+  "source_directory": "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\runs\\team-final-reproduction\\jacob-4a807df",
+  "python": "3.12.14 | packaged by conda-forge | (main, Aug 21 2026, 22:37:19) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "torch": "2.14.0+cu130",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "mne": "1.13.2"
+  },
+  "inputs_sha256": {
+    "data\\processed\\motion_pairs_midway.npz": "b7bea0ccc05cf21259f523564fb8013f1dfb39135b1b0085885bf838e5dcadad",
+    "runs\\team-final-reproduction\\artifacts\\band_power_midway.npz": "954cbecf91c65be4f6cea2316db3094dd4fe355cff726f43dcd9bacfcf4b7b1c",
+    "data\\processed\\clean\\Subj_01_clean_raw.fif": "9344d546ed66177ea891a95014450843801a9fb52a3aa930cd76d9aae6c83390",
+    "data\\processed\\clean\\Subj_02_clean_raw.fif": "2cbcfae853093ccb4301bf53c19bfca089226f57f34ac276aad19db559a133a4",
+    "data\\processed\\clean\\Subj_03_clean_raw.fif": "c41763367f461c669ca21cdc159f2efd3b24300208b8e9400f0922e5fbd870e4",
+    "data\\processed\\clean\\Subj_04_clean_raw.fif": "8da274caa7efb489e7b85a2582f4be0906a4da18372d650193899e325c5dd9a8",
+    "data\\processed\\clean\\Subj_05_clean_raw.fif": "be46e7ce8574e5b6dae31994c2d5607a7bb8eda8b67e954ca8f5aa96fdfe0e78",
+    "data\\processed\\clean\\Subj_06_clean_raw.fif": "ad36c4595e4eb2bfcbc549c9875d421aab7078398db1e3079284aee48e0f7990",
+    "data\\processed\\clean\\Subj_07_clean_raw.fif": "378e12eaacc494fda9966751dba2f8fbd93580653e8210b775a0cc576eb7a257",
+    "data\\processed\\clean\\Subj_08_clean_raw.fif": "d6a5fdb4f2dd116fea07409d82c5aa1df70c05af0f976dcab78097b1eb09d383",
+    "data\\processed\\clean\\Subj_10_clean_raw.fif": "e1bd9009ff8f0f0bc3502780cf7ed079f23bb27f12bf46026c42f44de130fcab",
+    "data\\processed\\clean\\Subj_11_clean_raw.fif": "0214d81accb03b0b375a9834cddfbe8a506d52f51468ebdc62f86ec984c6121a"
+  },
+  "source_sha256": {
+    "motion_generation\\__init__.py": "3b049fe6b3988225394a257d45d1b92ebf3c05e33da068ada8e75ae8901db841",
+    "motion_generation\\band_power.py": "91abf0e4754d9a90c2cd9484c2739d3948d81d9b3c9f610a11ab3badbc3ac35f",
+    "motion_generation\\belief_diffusion.py": "5bcdcf921ab3e3f50b930dbc5f314d9f0de263f896ad36406067d77c5ebab051",
+    "motion_generation\\data.py": "b4e65c7683209fc6287d6cc00d8d42b69fdfe910ed95dd1860f400d77bf7c3ed",
+    "motion_generation\\eeg_classifier.py": "b794d817ee13d3912546d5d498a1a4b5667c7456bc4b2a50177ff196a95e60f9",
+    "motion_generation\\eeg_limits.py": "5daf85d4afd09da25787d47296a5fa867e1b63e0d7fd46a5787d6dad7181ce67",
+    "motion_generation\\experiment.py": "fbe854b20196a30d153524c6ff123b9671319a71314ac368ac02de545fa8da22",
+    "motion_generation\\metrics.py": "f3e70733fa076070263e5b2ae4797f9d3778954ad2c60fa96862ddc656bee8c7",
+    "motion_generation\\models.py": "0d9c72ee4be17115bfef5f761a3d5f1236fbefb08504bd52d10b5b598cdfe7ca",
+    "motion_generation\\oracle.py": "5cf2c243ef45790f61878783bbe8f0fbb60ee4c1944b7cca11f9bcc78fb2d4af"
+  },
+  "windows": 3755,
+  "subjects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11
+  ],
+  "split_counts": {
+    "train": 2375,
+    "val": 480,
+    "test": 900
+  }
+}

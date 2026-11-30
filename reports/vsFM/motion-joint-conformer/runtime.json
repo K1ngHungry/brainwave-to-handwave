@@ -1,0 +1,11 @@
+{
+  "python": "3.12.14 | packaged by conda-forge | (main, Aug 21 2026, 22:37:19) [MSC v.1944 64 bit (AMD64)]",
+  "executable": "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\.venv\\Scripts\\python.exe",
+  "base_prefix": "C:\\Users\\25139\\anaconda3\\envs\\hw0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "torch": "2.14.0+cu130",
+  "cuda_runtime": "13.0",
+  "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU",
+  "gpu_memory_bytes": 12878086144,
+  "venv_system_site_packages": true
+}

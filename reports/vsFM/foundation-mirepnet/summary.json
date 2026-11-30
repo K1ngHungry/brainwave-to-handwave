@@ -1,0 +1,237 @@
+{
+  "status": "development_complete",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "previous_actions": 0.4296296296296296,
+  "modes": {
+    "random_probe": {
+      "actions": {
+        "mean": 0.32839506172839505,
+        "std": 0.03149963165968656
+      },
+      "conditions": {
+        "mean": 0.36560846560846566,
+        "std": 0.020094939272417314
+      },
+      "rest_vs_movement": {
+        "mean": 0.7386243386243386,
+        "std": 0.0
+      },
+      "action_cross_entropy": {
+        "mean": 3.569845755894979,
+        "std": 0.6645551816416322
+      },
+      "selected_epochs": [
+        0,
+        0,
+        0
+      ],
+      "vs_previous": {
+        "point": -0.1012345679012346,
+        "ci95": [
+          -0.1876543209876543,
+          -0.03333333333333336
+        ]
+      }
+    },
+    "pretrained_probe": {
+      "actions": {
+        "mean": 0.3037037037037037,
+        "std": 0.0
+      },
+      "conditions": {
+        "mean": 0.3452380952380952,
+        "std": 6.798699777552591e-17
+      },
+      "rest_vs_movement": {
+        "mean": 0.7386243386243386,
+        "std": 0.0
+      },
+      "action_cross_entropy": {
+        "mean": 4.625514507293701,
+        "std": 0.0
+      },
+      "selected_epochs": [
+        0,
+        0,
+        0
+      ],
+      "vs_previous": {
+        "point": -0.12592592592592594,
+        "ci95": [
+          -0.21851851851851853,
+          -0.04444444444444443
+        ]
+      }
+    },
+    "random_partial": {
+      "actions": {
+        "mean": 0.35432098765432096,
+        "std": 0.010691671651659768
+      },
+      "conditions": {
+        "mean": 0.3804232804232804,
+        "std": 0.004243125643477639
+      },
+      "rest_vs_movement": {
+        "mean": 0.7386243386243386,
+        "std": 0.0
+      },
+      "action_cross_entropy": {
+        "mean": 3.8168773651123047,
+        "std": 0.46554506626938125
+      },
+      "selected_epochs": [
+        23,
+        9,
+        23
+      ],
+      "vs_previous": {
+        "point": -0.07530864197530869,
+        "ci95": [
+          -0.14814814814814817,
+          -0.012345679012345697
+        ]
+      }
+    },
+    "pretrained_partial": {
+      "actions": {
+        "mean": 0.3049382716049383,
+        "std": 0.0021383343303319185
+      },
+      "conditions": {
+        "mean": 0.3461640211640211,
+        "std": 0.001603750747748987
+      },
+      "rest_vs_movement": {
+        "mean": 0.7386243386243386,
+        "std": 0.0
+      },
+      "action_cross_entropy": {
+        "mean": 4.695731163024902,
+        "std": 0.0175752238912724
+      },
+      "selected_epochs": [
+        15,
+        9,
+        22
+      ],
+      "vs_previous": {
+        "point": -0.12469135802469135,
+        "ci95": [
+          -0.21728395061728398,
+          -0.04441358024691347
+        ]
+      }
+    },
+    "random_full": {
+      "actions": {
+        "mean": 0.37654320987654327,
+        "std": 0.00855333732132777
+      },
+      "conditions": {
+        "mean": 0.39246031746031745,
+        "std": 0.005555555555555591
+      },
+      "rest_vs_movement": {
+        "mean": 0.7386243386243386,
+        "std": 0.0
+      },
+      "action_cross_entropy": {
+        "mean": 8.62081511815389,
+        "std": 1.953841771642036
+      },
+      "selected_epochs": [
+        2,
+        29,
+        28
+      ],
+      "vs_previous": {
+        "point": -0.05308641975308644,
+        "ci95": [
+          -0.1370370370370371,
+          0.019753086419753065
+        ]
+      }
+    },
+    "pretrained_full": {
+      "actions": {
+        "mean": 0.3345679012345679,
+        "std": 0.013006979941793497
+      },
+      "conditions": {
+        "mean": 0.36653439153439155,
+        "std": 0.0016037507477489868
+      },
+      "rest_vs_movement": {
+        "mean": 0.7386243386243386,
+        "std": 0.0
+      },
+      "action_cross_entropy": {
+        "mean": 5.212982813517253,
+        "std": 0.3091965587276954
+      },
+      "selected_epochs": [
+        29,
+        13,
+        23
+      ],
+      "vs_previous": {
+        "point": -0.09506172839506176,
+        "ci95": [
+          -0.17407407407407408,
+          -0.02469135802469137
+        ]
+      }
+    }
+  },
+  "comparisons": {
+    "pretraining_probe": {
+      "point": -0.024691358024691332,
+      "ci95": [
+        -0.09999999999999998,
+        0.03583333333333348
+      ]
+    },
+    "pretraining_partial": {
+      "point": -0.04938271604938269,
+      "ci95": [
+        -0.11851851851851851,
+        0.01358024691358027
+      ]
+    },
+    "pretraining_full": {
+      "point": -0.041975308641975295,
+      "ci95": [
+        -0.11358024691358022,
+        0.01851851851851853
+      ]
+    },
+    "partial_vs_probe": {
+      "point": 0.0012345679012345661,
+      "ci95": [
+        -0.006172839506172842,
+        0.009876543209876543
+      ]
+    },
+    "full_vs_probe": {
+      "point": 0.030864197530864185,
+      "ci95": [
+        0.004938271604938258,
+        0.055555555555555546
+      ]
+    }
+  },
+  "recommendation": {
+    "method": "pretrained_full",
+    "seed": 0,
+    "status": "exploratory development candidate only",
+    "exceeds_previous_point_estimate": false,
+    "independent_confirmation": false,
+    "previous_default_not_overwritten": true
+  },
+  "scope": "within-participant known subjects; same reused development validation; no fresh test"
+}

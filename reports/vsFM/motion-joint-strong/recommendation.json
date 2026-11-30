@@ -1,0 +1,6 @@
+{
+  "mode": "A",
+  "seed": 0,
+  "source": "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\runs\\motion-joint-strong\\pilot\\seed-0\\A\\model.pt",
+  "rule": "A unless >=3 seeds, mean EEG action gain >=2 pp, positive participant-bootstrap lower bound, EEG and generator endpoints guarded; fixed seed 0 for export"
+}

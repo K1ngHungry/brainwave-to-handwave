@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-11-30T04:48:42.059011+00:00",
+  "settings": {
+    "source_pairs_sha256": "fed179cfda1eba1f1bd22dae81556e3e80d2a298ef8a83be35622b84d7b0ca18",
+    "train_reps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "gap_rep": 5,
+    "validation_rep": 6,
+    "excluded_test_reps": [
+      7,
+      8
+    ],
+    "seconds": 1,
+    "sfreq": 250,
+    "band_hz": [
+      8,
+      30
+    ],
+    "filter": "continuous fourth-order Butterworth zero-phase",
+    "alignment": "per participant, moving training windows only, eigenvalue floor 1e-6",
+    "template": "official 45-channel inverse-distance 2D mapping after alignment; dead channels excluded",
+    "units": "microvolts before dimensionless Euclidean alignment",
+    "labels": {
+      "1": "open_close",
+      "2": "wrist_rotation",
+      "3": "finger_tapping"
+    }
+  }
+}

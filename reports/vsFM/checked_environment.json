@@ -1,0 +1,14 @@
+{
+  "checked_with": {
+    "torch": "2.14.0+cu130",
+    "braindecode": "2.0.0",
+    "mne": "1.13.2",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.1",
+    "huggingface_hub": "2.2.0",
+    "safetensors": "0.8.0"
+  },
+  "scope": "Preparation checks only; experiment environments remain in original protocols"
+}

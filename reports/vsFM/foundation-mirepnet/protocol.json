@@ -1,0 +1,74 @@
+{
+  "created_utc": "2026-11-30T04:48:53.104223+00:00",
+  "settings": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "epochs": 30,
+    "batch_size": 64,
+    "methods": [
+      "random_probe",
+      "pretrained_probe",
+      "random_partial",
+      "pretrained_partial",
+      "random_full",
+      "pretrained_full"
+    ],
+    "train_reps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "excluded_gap": 5,
+    "validation_rep": 6,
+    "test_reps_never_loaded": [
+      7,
+      8
+    ],
+    "waveforms_sha256": "5e86d3e45b19fc2a680df7cddd19ae1d15505b5178bd36f6c718b9afce7e5b30",
+    "pretrained": {
+      "official_sha256": "432288958007e344a5a84a9ffe9d0e5e5c0cb616aef86c85522375a3f4da9aaf",
+      "converted_sha256": "a3a7eb0f100b703cd40ee2ed634dbc04d1f6ae04931404299dc2f81c4175559b",
+      "downstream_tensors_identical": 107,
+      "hub_revision": "34af751b8acb937f30771c38d44c853bb011db79"
+    },
+    "gate_checkpoint_sha256": "7f5c9bf48463c5a90e4a0eb7580db3940d2aca80942cec93a93c26e27a6bf54e",
+    "upstream_commit": "b35d113cd7b1629b1e0f35a5f2495ee15c69c291",
+    "classification": "per-participant three-action linear head; reset original class semantics",
+    "probe": {
+      "C": 0.03,
+      "scaling": "training-only per-participant feature standardization"
+    },
+    "partial": {
+      "blocks": "last two Transformer blocks",
+      "backbone_lr": 1e-05,
+      "head_lr": 0.0003
+    },
+    "full": {
+      "backbone_lr": 0.0001,
+      "head_lr": 0.0003
+    },
+    "optimizer": "AdamW",
+    "weight_decay": 0.001,
+    "gradient_clip": 1.0,
+    "backbone_mode": "eval throughout; frozen BN statistics; gradients enabled in selected parameters",
+    "selection": "max validation three-action balanced accuracy; tie lower CE; epoch zero eligible",
+    "unchanged_generator": true,
+    "data_context": "1 second; pretrained source used 4 seconds",
+    "versions": {
+      "torch": "2.14.0+cu130",
+      "braindecode": "2.0.0",
+      "mne": "1.13.2",
+      "numpy": "2.5.2",
+      "scikit-learn": "1.9.1"
+    },
+    "gpu": "NVIDIA GeForce RTX 4080 Laptop GPU",
+    "source_sha256": {
+      "foundation_mirepnet.py": "b3965f39872f8cba242fc098bf5071d6a32257d3e3076571a669ae01eee0ba5d",
+      "finetune_mirepnet.py": "58c45fb7a57ddfd85cc530d4c91881184613f8eb5c92964756512bbc72eaba92"
+    }
+  }
+}

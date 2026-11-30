@@ -1,0 +1,129 @@
+[
+  {
+    "epoch": 0,
+    "actions": 0.30370370370370375,
+    "conditions": 0.348015873015873,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 5.166301250457764
+  },
+  {
+    "epoch": 1,
+    "train_ce": 1.1041461001424229,
+    "actions": 0.37407407407407406,
+    "conditions": 0.4035714285714285,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 6.9006476402282715
+  },
+  {
+    "epoch": 2,
+    "train_ce": 0.6843341531998971,
+    "actions": 0.337037037037037,
+    "conditions": 0.37023809523809526,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 6.269802570343018
+  },
+  {
+    "epoch": 3,
+    "train_ce": 0.5207505269962198,
+    "actions": 0.3111111111111111,
+    "conditions": 0.3674603174603175,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 6.332896709442139
+  },
+  {
+    "epoch": 4,
+    "train_ce": 0.5098412641707588,
+    "actions": 0.37407407407407406,
+    "conditions": 0.3869047619047619,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 5.661591053009033
+  },
+  {
+    "epoch": 5,
+    "train_ce": 0.3972948793979252,
+    "actions": 0.37777777777777777,
+    "conditions": 0.3869047619047619,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 5.518091201782227
+  },
+  {
+    "epoch": 6,
+    "train_ce": 0.3241818770766258,
+    "actions": 0.3962962962962963,
+    "conditions": 0.4091269841269841,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 5.635685443878174
+  },
+  {
+    "epoch": 7,
+    "train_ce": 0.33698974900385914,
+    "actions": 0.3888888888888889,
+    "conditions": 0.3952380952380952,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 6.237795829772949
+  },
+  {
+    "epoch": 8,
+    "train_ce": 0.28450437635183334,
+    "actions": 0.3592592592592592,
+    "conditions": 0.39801587301587305,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 6.229870319366455
+  },
+  {
+    "epoch": 9,
+    "train_ce": 0.27651059583706017,
+    "actions": 0.31851851851851853,
+    "conditions": 0.3507936507936508,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 6.521782875061035
+  },
+  {
+    "epoch": 10,
+    "train_ce": 0.2820335872033063,
+    "actions": 0.3481481481481481,
+    "conditions": 0.38412698412698415,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 5.899402141571045
+  },
+  {
+    "epoch": 11,
+    "train_ce": 0.19029509593897007,
+    "actions": 0.3925925925925926,
+    "conditions": 0.41190476190476194,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 5.611999034881592
+  },
+  {
+    "epoch": 12,
+    "train_ce": 0.169790337629178,
+    "actions": 0.34074074074074073,
+    "conditions": 0.373015873015873,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 5.2540435791015625
+  },
+  {
+    "epoch": 13,
+    "train_ce": 0.18722924973596544,
+    "actions": 0.3925925925925926,
+    "conditions": 0.3952380952380952,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 5.778982162475586
+  },
+  {
+    "epoch": 14,
+    "train_ce": 0.13821892067790031,
+    "actions": 0.4185185185185185,
+    "conditions": 0.4202380952380953,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 5.539952278137207
+  },
+  {
+    "epoch": 15,
+    "train_ce": 0.17626629216486916,
+    "actions": 0.34074074074074073,
+    "conditions": 0.3785714285714286,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 6.308166980743408
+  }
+]

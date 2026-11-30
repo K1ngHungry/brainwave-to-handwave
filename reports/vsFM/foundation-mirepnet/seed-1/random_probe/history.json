@@ -1,0 +1,9 @@
+[
+  {
+    "epoch": 0,
+    "actions": 0.3296296296296296,
+    "conditions": 0.3757936507936508,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 4.023982048034668
+  }
+]

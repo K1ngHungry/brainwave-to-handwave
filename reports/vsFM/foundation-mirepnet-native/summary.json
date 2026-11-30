@@ -1,0 +1,96 @@
+{
+  "status": "development_complete",
+  "methods": {
+    "random_probe": {
+      "actions": {
+        "mean": 0.2938271604938272,
+        "std": 0.015419748144193567
+      },
+      "selected_epochs": [
+        0,
+        0,
+        0
+      ]
+    },
+    "pretrained_probe": {
+      "actions": {
+        "mean": 0.30370370370370375,
+        "std": 0.0
+      },
+      "selected_epochs": [
+        0,
+        0,
+        0
+      ]
+    },
+    "random_full": {
+      "actions": {
+        "mean": 0.3839506172839506,
+        "std": 0.021701723248453028
+      },
+      "selected_epochs": [
+        4,
+        6,
+        14
+      ]
+    },
+    "pretrained_full": {
+      "actions": {
+        "mean": 0.4160493827160494,
+        "std": 0.022324865827191512
+      },
+      "selected_epochs": [
+        15,
+        12,
+        14
+      ]
+    }
+  },
+  "spectral_controls": {
+    "low_frequency_power": {
+      "actions": 0.3111111111111111
+    },
+    "all_band_power": {
+      "actions": 0.3148148148148148
+    }
+  },
+  "previous_actions": 0.4296296296296296,
+  "comparisons": {
+    "pretrained_full_minus_random_full": {
+      "point": 0.03209876543209877,
+      "ci95": [
+        -0.07901234567901233,
+        0.1383024691358026
+      ]
+    },
+    "pretrained_full_minus_pretrained_probe": {
+      "point": 0.11234567901234567,
+      "ci95": [
+        -0.002469135802469151,
+        0.23456790123456786
+      ]
+    },
+    "candidate_minus_matched_spectral_control": {
+      "point": 0.10123456790123457,
+      "ci95": [
+        -0.05925925925925927,
+        0.26913580246913577
+      ]
+    },
+    "candidate_minus_previous_one_second_H0": {
+      "point": -0.013580246913580271,
+      "ci95": [
+        -0.09259259259259262,
+        0.051851851851851836
+      ]
+    }
+  },
+  "recommendation": {
+    "method": "pretrained_full",
+    "seed": 0,
+    "status": "exploratory development candidate",
+    "exceeds_matched_spectral_point": true,
+    "exceeds_previous_default_point": false,
+    "previous_default_preserved": true
+  }
+}

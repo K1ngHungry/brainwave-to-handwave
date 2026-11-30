@@ -1,0 +1,151 @@
+{
+  "tuning_seed": 0,
+  "rule": "maximum average frozen/joint validation macro accuracy; tie: lower mean MSE, then smaller CE",
+  "selected_ce_weight": 0.1,
+  "candidates": {
+    "0.1": {
+      "frozen": {
+        "best_epoch": 40,
+        "validation": {
+          "task_macro_accuracy": 0.2794642857142857,
+          "movement_macro_accuracy": 0.3499999999999999,
+          "task_accuracy": 0.2265625,
+          "mse_mean": 1.9271652148768428,
+          "mse_best": 1.227602527741338,
+          "by_class": {
+            "rest": 0.06785714285714285,
+            "open_close": 0.25555555555555554,
+            "wrist_rotation": 0.41388888888888886,
+            "finger_tapping": 0.38055555555555554
+          },
+          "class_counts": {
+            "rest": 210,
+            "open_close": 90,
+            "wrist_rotation": 90,
+            "finger_tapping": 90
+          },
+          "flow_loss": 0.5768013954162597,
+          "ce_loss": 1.387751547495524,
+          "eeg": {
+            "task_accuracy": 0.24375,
+            "task_macro_accuracy": 0.2757936507936508,
+            "movement_macro_accuracy": 0.31851851851851853,
+            "by_class": {
+              "rest": 0.14761904761904762,
+              "open_close": 0.3111111111111111,
+              "wrist_rotation": 0.17777777777777778,
+              "finger_tapping": 0.4666666666666667
+            }
+          }
+        }
+      },
+      "joint": {
+        "best_epoch": 60,
+        "validation": {
+          "task_macro_accuracy": 0.32043650793650796,
+          "movement_macro_accuracy": 0.3824074074074075,
+          "task_accuracy": 0.27395833333333336,
+          "mse_mean": 1.9465824403549092,
+          "mse_best": 1.2422413171534001,
+          "by_class": {
+            "rest": 0.13452380952380952,
+            "open_close": 0.31666666666666665,
+            "wrist_rotation": 0.4777777777777778,
+            "finger_tapping": 0.3527777777777778
+          },
+          "class_counts": {
+            "rest": 210,
+            "open_close": 90,
+            "wrist_rotation": 90,
+            "finger_tapping": 90
+          },
+          "flow_loss": 0.5738804419835408,
+          "ce_loss": 1.4599430402119955,
+          "eeg": {
+            "task_accuracy": 0.39791666666666664,
+            "task_macro_accuracy": 0.375,
+            "movement_macro_accuracy": 0.3444444444444445,
+            "by_class": {
+              "rest": 0.4666666666666667,
+              "open_close": 0.2777777777777778,
+              "wrist_rotation": 0.3888888888888889,
+              "finger_tapping": 0.36666666666666664
+            }
+          }
+        }
+      }
+    },
+    "0.5": {
+      "frozen": {
+        "best_epoch": 40,
+        "validation": {
+          "task_macro_accuracy": 0.2781746031746032,
+          "movement_macro_accuracy": 0.3490740740740741,
+          "task_accuracy": 0.225,
+          "mse_mean": 1.9290390537547022,
+          "mse_best": 1.2283891360973398,
+          "by_class": {
+            "rest": 0.06547619047619048,
+            "open_close": 0.25833333333333336,
+            "wrist_rotation": 0.4111111111111111,
+            "finger_tapping": 0.37777777777777777
+          },
+          "class_counts": {
+            "rest": 210,
+            "open_close": 90,
+            "wrist_rotation": 90,
+            "finger_tapping": 90
+          },
+          "flow_loss": 0.5768670717875163,
+          "ce_loss": 1.387505054473877,
+          "eeg": {
+            "task_accuracy": 0.23541666666666666,
+            "task_macro_accuracy": 0.26944444444444443,
+            "movement_macro_accuracy": 0.3148148148148148,
+            "by_class": {
+              "rest": 0.13333333333333333,
+              "open_close": 0.3,
+              "wrist_rotation": 0.16666666666666666,
+              "finger_tapping": 0.4777777777777778
+            }
+          }
+        }
+      },
+      "joint": {
+        "best_epoch": 50,
+        "validation": {
+          "task_macro_accuracy": 0.3101190476190476,
+          "movement_macro_accuracy": 0.35833333333333334,
+          "task_accuracy": 0.27395833333333336,
+          "mse_mean": 1.9360666004398677,
+          "mse_best": 1.2344649652347603,
+          "by_class": {
+            "rest": 0.16547619047619047,
+            "open_close": 0.2972222222222222,
+            "wrist_rotation": 0.41388888888888886,
+            "finger_tapping": 0.3638888888888889
+          },
+          "class_counts": {
+            "rest": 210,
+            "open_close": 90,
+            "wrist_rotation": 90,
+            "finger_tapping": 90
+          },
+          "flow_loss": 0.578981614112854,
+          "ce_loss": 1.4314205487569174,
+          "eeg": {
+            "task_accuracy": 0.3645833333333333,
+            "task_macro_accuracy": 0.36071428571428577,
+            "movement_macro_accuracy": 0.35555555555555557,
+            "by_class": {
+              "rest": 0.3761904761904762,
+              "open_close": 0.3111111111111111,
+              "wrist_rotation": 0.4,
+              "finger_tapping": 0.35555555555555557
+            }
+          }
+        }
+      }
+    }
+  }
+}
