@@ -255,6 +255,28 @@ uv run python write-ups/executive_summary/make_assets.py   # figures and tables 
 in `data/processed/band_power_all_blocks.npz`. `oracle.py` expects the three label-conditioned runs
 (`runs/motion-belief-label`, `-seed1`, `-seed2`). The write-up is in `write-ups/executive_summary/`.
 
+## Pretrained checkpoint and downstream classification
+
+Use `motion_generation/models.pt` with the original midway paired archive.
+For example, pass the published checkpoint to the sample command:
+
+```bash
+uv run python -m motion_generation.experiment sample --checkpoint motion_generation/models.pt
+```
+
+To try timestep-dependent EEG guidance using the published checkpoint:
+
+```bash
+uv run python -m motion_generation.eeg_guidance --checkpoint motion_generation/models.pt
+```
+
+The script selects fixed and three-phase guidance weights on repetition 6,
+using three-action macro accuracy from a classifier fit only on measured
+training clips. It then compares both selected settings with paired and
+within-participant shuffled EEG, plus a no-EEG control, on repetitions 7–8.
+Each test condition uses the same starting noise. Results go to
+`runs/motion-midway-3label/eeg_guidance.json` by default.
+
 ## What each model tests
 
 1. **Shared EEG encoder.** Train a time-domain EEGNet with three outputs on
