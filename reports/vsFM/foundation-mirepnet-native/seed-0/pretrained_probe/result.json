@@ -1,0 +1,13 @@
+{
+  "seed": 0,
+  "mode": "pretrained_probe",
+  "selected_epoch": 0,
+  "metrics": {
+    "actions": 0.30370370370370375,
+    "conditions": 0.348015873015873,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 5.166301250457764
+  },
+  "elapsed_seconds": 0.09437410003738478,
+  "checkpoint_sha256": "f496a639ea51ee681bc2087bd3283dd9fd2b984966ac0d40ee10c17039835c33"
+}

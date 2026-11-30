@@ -1,0 +1,713 @@
+{
+  "scope": "sampling noise only; fixed training weights and validation data",
+  "results": [
+    {
+      "model": "neural_dct",
+      "sampling_seed": 100,
+      "metrics": {
+        "clips": 480,
+        "samples_per_clip": 4,
+        "mse_mean": 1.6848624154599792,
+        "mse_best": 1.3056903614943385,
+        "task_accuracy": 0.9927083333333333,
+        "real_task_accuracy": 0.9770833333333333,
+        "task_macro_accuracy": 0.9906746031746032,
+        "real_task_macro_accuracy": 0.9742063492063493,
+        "movement_macro_accuracy": 0.987962962962963,
+        "rest_vs_movement_accuracy": 0.9994791666666667,
+        "by_class": {
+          "rest": {
+            "clips": 210,
+            "mse_mean": 0.9144014376984171,
+            "mse_best": 0.854631994610114,
+            "task_accuracy": 0.9988095238095238,
+            "real_task_accuracy": 0.9857142857142858,
+            "joints_m": {
+              "generated_amplitude": 0.0002561838012554299,
+              "real_amplitude": 0.00026105981724805494,
+              "amplitude_ratio": 0.9813222270511592
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.00778368602476754,
+              "real_amplitude": 0.003236786997656646,
+              "amplitude_ratio": 2.4047569489134557
+            }
+          },
+          "open_close": {
+            "clips": 90,
+            "mse_mean": 3.522687082386133,
+            "mse_best": 2.4961678544686263,
+            "task_accuracy": 0.9888888888888889,
+            "real_task_accuracy": 0.9333333333333333,
+            "joints_m": {
+              "generated_amplitude": 0.014751464330190533,
+              "real_amplitude": 0.016343655742916935,
+              "amplitude_ratio": 0.9025804607138503,
+              "dominant_frequency_mae_hz": 0.18888888888888888
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.10721424143741982,
+              "real_amplitude": 0.06831534399009598,
+              "amplitude_ratio": 1.5694020578007075,
+              "dominant_frequency_mae_hz": 0.14722222222222223
+            }
+          },
+          "wrist_rotation": {
+            "clips": 90,
+            "mse_mean": 2.1860349613551247,
+            "mse_best": 1.5416923533795042,
+            "task_accuracy": 0.975,
+            "real_task_accuracy": 1.0,
+            "joints_m": {
+              "generated_amplitude": 0.0064562432968512315,
+              "real_amplitude": 0.007246088869127761,
+              "amplitude_ratio": 0.8909969796752429,
+              "dominant_frequency_mae_hz": 0.044444444444444446
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.3164728705445461,
+              "real_amplitude": 0.40788511312231,
+              "amplitude_ratio": 0.7758872789496667,
+              "dominant_frequency_mae_hz": 0.12777777777777777
+            }
+          },
+          "finger_tapping": {
+            "clips": 90,
+            "mse_mean": 1.1436074840823247,
+            "mse_best": 0.9316803993647432,
+            "task_accuracy": 1.0,
+            "real_task_accuracy": 0.9777777777777777,
+            "joints_m": {
+              "generated_amplitude": 0.00381109581544949,
+              "real_amplitude": 0.005919523246262967,
+              "amplitude_ratio": 0.6438180334633299,
+              "dominant_frequency_mae_hz": 0.4722222222222222
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.04951364806465753,
+              "real_amplitude": 0.03239961816614739,
+              "amplitude_ratio": 1.528217024371962,
+              "dominant_frequency_mae_hz": 0.3416666666666667
+            }
+          }
+        },
+        "realism": {
+          "rest_amplitude_ratio": 0.9813222270511592,
+          "movement_frequency_mae_hz": 0.23518518518518516,
+          "class_amplitude_ratios": {
+            "rest": 0.9813222270511592,
+            "open_close": 0.9025804607138503,
+            "wrist_rotation": 0.8909969796752429,
+            "finger_tapping": 0.6438180334633299
+          },
+          "mean_amplitude_log2_error": 0.24421409149172824
+        },
+        "stage_pass": true,
+        "diversity_ratios": {
+          "rest": 0.01582526169385046,
+          "open_close": 0.9902627873869088,
+          "wrist_rotation": 0.9287998268654069,
+          "finger_tapping": 0.20062394793632807
+        },
+        "palm_amplitude_ratios": {
+          "rest": 2.4047569489134557,
+          "open_close": 1.5694020578007075,
+          "wrist_rotation": 0.7758872789496667,
+          "finger_tapping": 1.528217024371962
+        },
+        "palm_frequency_mae_hz": 0.20555555555555557,
+        "extended_pass": false
+      }
+    },
+    {
+      "model": "covariance_prior",
+      "sampling_seed": 100,
+      "metrics": {
+        "clips": 480,
+        "samples_per_clip": 4,
+        "mse_mean": 1.8533033605729807,
+        "mse_best": 1.1575117488962046,
+        "task_accuracy": 0.9697916666666667,
+        "real_task_accuracy": 0.9770833333333333,
+        "task_macro_accuracy": 0.9807539682539683,
+        "real_task_macro_accuracy": 0.9742063492063493,
+        "movement_macro_accuracy": 0.9953703703703703,
+        "rest_vs_movement_accuracy": 0.9723958333333333,
+        "by_class": {
+          "rest": {
+            "clips": 210,
+            "mse_mean": 1.524179648401981,
+            "mse_best": 0.9117682694015795,
+            "task_accuracy": 0.9369047619047619,
+            "real_task_accuracy": 0.9857142857142858,
+            "joints_m": {
+              "generated_amplitude": 0.0004408130455269767,
+              "real_amplitude": 0.00026105981724805494,
+              "amplitude_ratio": 1.6885518812269873
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.004860285342404328,
+              "real_amplitude": 0.003236786997656646,
+              "amplitude_ratio": 1.5015771337202772
+            }
+          },
+          "open_close": {
+            "clips": 90,
+            "mse_mean": 2.5997853855244197,
+            "mse_best": 1.6631948263980427,
+            "task_accuracy": 0.9861111111111112,
+            "real_task_accuracy": 0.9333333333333333,
+            "joints_m": {
+              "generated_amplitude": 0.01629315157726738,
+              "real_amplitude": 0.016343655742916935,
+              "amplitude_ratio": 0.9969098611446559,
+              "dominant_frequency_mae_hz": 0.17777777777777778
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.07288070824489898,
+              "real_amplitude": 0.06831534399009598,
+              "amplitude_ratio": 1.066827801605813,
+              "dominant_frequency_mae_hz": 0.16111111111111112
+            }
+          },
+          "wrist_rotation": {
+            "clips": 90,
+            "mse_mean": 2.156899492233334,
+            "mse_best": 1.3527452941300424,
+            "task_accuracy": 1.0,
+            "real_task_accuracy": 1.0,
+            "joints_m": {
+              "generated_amplitude": 0.007120636458355361,
+              "real_amplitude": 0.007246088869127761,
+              "amplitude_ratio": 0.9826868793582019,
+              "dominant_frequency_mae_hz": 0.030555555555555555
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.39386060079661805,
+              "real_amplitude": 0.40788511312231,
+              "amplitude_ratio": 0.9656165133894296,
+              "dominant_frequency_mae_hz": 0.09444444444444444
+            }
+          },
+          "finger_tapping": {
+            "clips": 90,
+            "mse_mean": 1.5711805323601873,
+            "mse_best": 1.0299965783146527,
+            "task_accuracy": 1.0,
+            "real_task_accuracy": 0.9777777777777777,
+            "joints_m": {
+              "generated_amplitude": 0.005938266282098983,
+              "real_amplitude": 0.005919523246262967,
+              "amplitude_ratio": 1.00316630834212,
+              "dominant_frequency_mae_hz": 0.4666666666666667
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.03170643294177594,
+              "real_amplitude": 0.03239961816614739,
+              "amplitude_ratio": 0.978605142171221,
+              "dominant_frequency_mae_hz": 0.3527777777777778
+            }
+          }
+        },
+        "realism": {
+          "rest_amplitude_ratio": 1.6885518812269873,
+          "movement_frequency_mae_hz": 0.225,
+          "class_amplitude_ratios": {
+            "rest": 1.6885518812269873,
+            "open_close": 0.9969098611446559,
+            "wrist_rotation": 0.9826868793582019,
+            "finger_tapping": 1.00316630834212
+          },
+          "mean_amplitude_log2_error": 0.19750215993693276
+        },
+        "stage_pass": true,
+        "diversity_ratios": {
+          "rest": 0.8834644609489238,
+          "open_close": 0.9212834139972833,
+          "wrist_rotation": 1.0793912158950834,
+          "finger_tapping": 0.7851442547592521
+        },
+        "palm_amplitude_ratios": {
+          "rest": 1.5015771337202772,
+          "open_close": 1.066827801605813,
+          "wrist_rotation": 0.9656165133894296,
+          "finger_tapping": 0.978605142171221
+        },
+        "palm_frequency_mae_hz": 0.2027777777777778,
+        "extended_pass": true
+      }
+    },
+    {
+      "model": "neural_dct",
+      "sampling_seed": 101,
+      "metrics": {
+        "clips": 480,
+        "samples_per_clip": 4,
+        "mse_mean": 1.6825341998594312,
+        "mse_best": 1.3066219286652532,
+        "task_accuracy": 0.9958333333333333,
+        "real_task_accuracy": 0.9770833333333333,
+        "task_macro_accuracy": 0.9944444444444445,
+        "real_task_macro_accuracy": 0.9742063492063493,
+        "movement_macro_accuracy": 0.9925925925925926,
+        "rest_vs_movement_accuracy": 0.9994791666666667,
+        "by_class": {
+          "rest": {
+            "clips": 210,
+            "mse_mean": 0.9131949154329247,
+            "mse_best": 0.8542983116336811,
+            "task_accuracy": 1.0,
+            "real_task_accuracy": 0.9857142857142858,
+            "joints_m": {
+              "generated_amplitude": 0.0002498174980218956,
+              "real_amplitude": 0.00026105981724805494,
+              "amplitude_ratio": 0.9569358496276082
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.00730467473959585,
+              "real_amplitude": 0.003236786997656646,
+              "amplitude_ratio": 2.256767203057926
+            }
+          },
+          "open_close": {
+            "clips": 90,
+            "mse_mean": 3.502653649515178,
+            "mse_best": 2.470867596908924,
+            "task_accuracy": 0.9916666666666667,
+            "real_task_accuracy": 0.9333333333333333,
+            "joints_m": {
+              "generated_amplitude": 0.014690973772015871,
+              "real_amplitude": 0.016343655742916935,
+              "amplitude_ratio": 0.8988792962298348,
+              "dominant_frequency_mae_hz": 0.175
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.10625434870206134,
+              "real_amplitude": 0.06831534399009598,
+              "amplitude_ratio": 1.5553511480153794,
+              "dominant_frequency_mae_hz": 0.14444444444444443
+            }
+          },
+          "wrist_rotation": {
+            "clips": 90,
+            "mse_mean": 2.1812087320757834,
+            "mse_best": 1.5793061216225863,
+            "task_accuracy": 0.9888888888888889,
+            "real_task_accuracy": 1.0,
+            "joints_m": {
+              "generated_amplitude": 0.006517890280494893,
+              "real_amplitude": 0.007246088869127761,
+              "amplitude_ratio": 0.8995046014774418,
+              "dominant_frequency_mae_hz": 0.030555555555555555
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.34344902497643737,
+              "real_amplitude": 0.40788511312231,
+              "amplitude_ratio": 0.842023927638294,
+              "dominant_frequency_mae_hz": 0.11666666666666667
+            }
+          },
+          "finger_tapping": {
+            "clips": 90,
+            "mse_mean": 1.158865214982513,
+            "mse_best": 0.9251138405379169,
+            "task_accuracy": 0.9972222222222222,
+            "real_task_accuracy": 0.9777777777777777,
+            "joints_m": {
+              "generated_amplitude": 0.0038013912146959393,
+              "real_amplitude": 0.005919523246262967,
+              "amplitude_ratio": 0.642178610768322,
+              "dominant_frequency_mae_hz": 0.4777777777777778
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.05064319357239024,
+              "real_amplitude": 0.03239961816614739,
+              "amplitude_ratio": 1.5630799509021551,
+              "dominant_frequency_mae_hz": 0.32222222222222224
+            }
+          }
+        },
+        "realism": {
+          "rest_amplitude_ratio": 0.9569358496276082,
+          "movement_frequency_mae_hz": 0.22777777777777777,
+          "class_amplitude_ratios": {
+            "rest": 0.9569358496276082,
+            "open_close": 0.8988792962298348,
+            "wrist_rotation": 0.8995046014774418,
+            "finger_tapping": 0.642178610768322
+          },
+          "mean_amplitude_log2_error": 0.2522643726533381
+        },
+        "stage_pass": true,
+        "diversity_ratios": {
+          "rest": 0.011830364943197145,
+          "open_close": 0.9930479543886024,
+          "wrist_rotation": 0.9073706802388517,
+          "finger_tapping": 0.2255109727289782
+        },
+        "palm_amplitude_ratios": {
+          "rest": 2.256767203057926,
+          "open_close": 1.5553511480153794,
+          "wrist_rotation": 0.842023927638294,
+          "finger_tapping": 1.5630799509021551
+        },
+        "palm_frequency_mae_hz": 0.19444444444444442,
+        "extended_pass": false
+      }
+    },
+    {
+      "model": "covariance_prior",
+      "sampling_seed": 101,
+      "metrics": {
+        "clips": 480,
+        "samples_per_clip": 4,
+        "mse_mean": 1.9134452295568187,
+        "mse_best": 1.185079173795415,
+        "task_accuracy": 0.9552083333333333,
+        "real_task_accuracy": 0.9770833333333333,
+        "task_macro_accuracy": 0.9724206349206349,
+        "real_task_macro_accuracy": 0.9742063492063493,
+        "movement_macro_accuracy": 0.9953703703703703,
+        "rest_vs_movement_accuracy": 0.9578125,
+        "by_class": {
+          "rest": {
+            "clips": 210,
+            "mse_mean": 1.5961345395952595,
+            "mse_best": 0.9157049745412643,
+            "task_accuracy": 0.9035714285714286,
+            "real_task_accuracy": 0.9857142857142858,
+            "joints_m": {
+              "generated_amplitude": 0.00043913402801998205,
+              "real_amplitude": 0.00026105981724805494,
+              "amplitude_ratio": 1.6821203379711394
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.00469149608141687,
+              "real_amplitude": 0.003236786997656646,
+              "amplitude_ratio": 1.449429970156639
+            }
+          },
+          "open_close": {
+            "clips": 90,
+            "mse_mean": 2.6327920034958856,
+            "mse_best": 1.685875507399351,
+            "task_accuracy": 0.9888888888888889,
+            "real_task_accuracy": 0.9333333333333333,
+            "joints_m": {
+              "generated_amplitude": 0.016142270614199223,
+              "real_amplitude": 0.016343655742916935,
+              "amplitude_ratio": 0.9876780854977939,
+              "dominant_frequency_mae_hz": 0.18611111111111112
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.07190426581564008,
+              "real_amplitude": 0.06831534399009598,
+              "amplitude_ratio": 1.0525346374024611,
+              "dominant_frequency_mae_hz": 0.1527777777777778
+            }
+          },
+          "wrist_rotation": {
+            "clips": 90,
+            "mse_mean": 2.159334449357713,
+            "mse_best": 1.406193238802119,
+            "task_accuracy": 1.0,
+            "real_task_accuracy": 1.0,
+            "joints_m": {
+              "generated_amplitude": 0.007153877243182841,
+              "real_amplitude": 0.007246088869127761,
+              "amplitude_ratio": 0.9872742899500183,
+              "dominant_frequency_mae_hz": 0.016666666666666666
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.40280758324715354,
+              "real_amplitude": 0.40788511312231,
+              "amplitude_ratio": 0.9875515685377958,
+              "dominant_frequency_mae_hz": 0.09722222222222222
+            }
+          },
+          "finger_tapping": {
+            "clips": 90,
+            "mse_mean": 1.6886008457271633,
+            "mse_best": 1.0917085734444603,
+            "task_accuracy": 0.9972222222222222,
+            "real_task_accuracy": 0.9777777777777777,
+            "joints_m": {
+              "generated_amplitude": 0.005918707395097064,
+              "real_amplitude": 0.005919523246262967,
+              "amplitude_ratio": 0.999862176203731,
+              "dominant_frequency_mae_hz": 0.45
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.03201726074462297,
+              "real_amplitude": 0.03239961816614739,
+              "amplitude_ratio": 0.9881987059364815,
+              "dominant_frequency_mae_hz": 0.3416666666666667
+            }
+          }
+        },
+        "realism": {
+          "rest_amplitude_ratio": 1.6821203379711394,
+          "movement_frequency_mae_hz": 0.2175925925925926,
+          "class_amplitude_ratios": {
+            "rest": 1.6821203379711394,
+            "open_close": 0.9876780854977939,
+            "wrist_rotation": 0.9872742899500183,
+            "finger_tapping": 0.999862176203731
+          },
+          "mean_amplitude_log2_error": 0.19671102557593895
+        },
+        "stage_pass": true,
+        "diversity_ratios": {
+          "rest": 0.8745618841534065,
+          "open_close": 0.9270258928453683,
+          "wrist_rotation": 1.1222482168959667,
+          "finger_tapping": 0.8435961785601707
+        },
+        "palm_amplitude_ratios": {
+          "rest": 1.449429970156639,
+          "open_close": 1.0525346374024611,
+          "wrist_rotation": 0.9875515685377958,
+          "finger_tapping": 0.9881987059364815
+        },
+        "palm_frequency_mae_hz": 0.19722222222222222,
+        "extended_pass": true
+      }
+    },
+    {
+      "model": "neural_dct",
+      "sampling_seed": 102,
+      "metrics": {
+        "clips": 480,
+        "samples_per_clip": 4,
+        "mse_mean": 1.6659473886850167,
+        "mse_best": 1.3071117568545607,
+        "task_accuracy": 0.9953125,
+        "real_task_accuracy": 0.9770833333333333,
+        "task_macro_accuracy": 0.9949404761904762,
+        "real_task_macro_accuracy": 0.9742063492063493,
+        "movement_macro_accuracy": 0.9944444444444445,
+        "rest_vs_movement_accuracy": 0.9984375,
+        "by_class": {
+          "rest": {
+            "clips": 210,
+            "mse_mean": 0.9186446994882848,
+            "mse_best": 0.8538103768456499,
+            "task_accuracy": 0.9964285714285714,
+            "real_task_accuracy": 0.9857142857142858,
+            "joints_m": {
+              "generated_amplitude": 0.0002643466854545133,
+              "real_amplitude": 0.00026105981724805494,
+              "amplitude_ratio": 1.0125904792285028
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.007706162301139858,
+              "real_amplitude": 0.003236786997656646,
+              "amplitude_ratio": 2.380806122466177
+            }
+          },
+          "open_close": {
+            "clips": 90,
+            "mse_mean": 3.433820134215732,
+            "mse_best": 2.444569244701535,
+            "task_accuracy": 0.9972222222222222,
+            "real_task_accuracy": 0.9333333333333333,
+            "joints_m": {
+              "generated_amplitude": 0.01474251082274129,
+              "real_amplitude": 0.016343655742916935,
+              "amplitude_ratio": 0.9020326330068746,
+              "dominant_frequency_mae_hz": 0.18055555555555555
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.10764370007189504,
+              "real_amplitude": 0.06831534399009598,
+              "amplitude_ratio": 1.5756884732586678,
+              "dominant_frequency_mae_hz": 0.15833333333333333
+            }
+          },
+          "wrist_rotation": {
+            "clips": 90,
+            "mse_mean": 2.167654611316109,
+            "mse_best": 1.5896968805945695,
+            "task_accuracy": 0.9916666666666667,
+            "real_task_accuracy": 1.0,
+            "joints_m": {
+              "generated_amplitude": 0.006361095887533639,
+              "real_amplitude": 0.007246088869127761,
+              "amplitude_ratio": 0.8778661154206006,
+              "dominant_frequency_mae_hz": 0.05555555555555555
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.3360322723632472,
+              "real_amplitude": 0.40788511312231,
+              "amplitude_ratio": 0.8238404922184136,
+              "dominant_frequency_mae_hz": 0.1
+            }
+          },
+          "finger_tapping": {
+            "clips": 90,
+            "mse_mean": 1.1400736953155832,
+            "mse_best": 0.9447723652883695,
+            "task_accuracy": 0.9944444444444445,
+            "real_task_accuracy": 0.9777777777777777,
+            "joints_m": {
+              "generated_amplitude": 0.00393682222977749,
+              "real_amplitude": 0.005919523246262967,
+              "amplitude_ratio": 0.665057313908317,
+              "dominant_frequency_mae_hz": 0.4777777777777778
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.051926651710159664,
+              "real_amplitude": 0.03239961816614739,
+              "amplitude_ratio": 1.6026933232322784,
+              "dominant_frequency_mae_hz": 0.3416666666666667
+            }
+          }
+        },
+        "realism": {
+          "rest_amplitude_ratio": 1.0125904792285028,
+          "movement_frequency_mae_hz": 0.23796296296296296,
+          "class_amplitude_ratios": {
+            "rest": 1.0125904792285028,
+            "open_close": 0.9020326330068746,
+            "wrist_rotation": 0.8778661154206006,
+            "finger_tapping": 0.665057313908317
+          },
+          "mean_amplitude_log2_error": 0.23579396931640922
+        },
+        "stage_pass": true,
+        "diversity_ratios": {
+          "rest": 0.0185072676791586,
+          "open_close": 0.9234344788305014,
+          "wrist_rotation": 0.9072177183831449,
+          "finger_tapping": 0.20448073838119704
+        },
+        "palm_amplitude_ratios": {
+          "rest": 2.380806122466177,
+          "open_close": 1.5756884732586678,
+          "wrist_rotation": 0.8238404922184136,
+          "finger_tapping": 1.6026933232322784
+        },
+        "palm_frequency_mae_hz": 0.19999999999999998,
+        "extended_pass": false
+      }
+    },
+    {
+      "model": "covariance_prior",
+      "sampling_seed": 102,
+      "metrics": {
+        "clips": 480,
+        "samples_per_clip": 4,
+        "mse_mean": 1.8814746328971614,
+        "mse_best": 1.1629306885478339,
+        "task_accuracy": 0.9619791666666667,
+        "real_task_accuracy": 0.9770833333333333,
+        "task_macro_accuracy": 0.9754960317460317,
+        "real_task_macro_accuracy": 0.9742063492063493,
+        "movement_macro_accuracy": 0.9935185185185186,
+        "rest_vs_movement_accuracy": 0.965625,
+        "by_class": {
+          "rest": {
+            "clips": 210,
+            "mse_mean": 1.6035685987275656,
+            "mse_best": 0.9068757065219908,
+            "task_accuracy": 0.9214285714285714,
+            "real_task_accuracy": 0.9857142857142858,
+            "joints_m": {
+              "generated_amplitude": 0.0004369822984334079,
+              "real_amplitude": 0.00026105981724805494,
+              "amplitude_ratio": 1.6738780523170067
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.004768024455556771,
+              "real_amplitude": 0.003236786997656646,
+              "amplitude_ratio": 1.4730732850226795
+            }
+          },
+          "open_close": {
+            "clips": 90,
+            "mse_mean": 2.5274716120206153,
+            "mse_best": 1.5810719642504418,
+            "task_accuracy": 0.9916666666666667,
+            "real_task_accuracy": 0.9333333333333333,
+            "joints_m": {
+              "generated_amplitude": 0.016207315418854045,
+              "real_amplitude": 0.016343655742916935,
+              "amplitude_ratio": 0.9916579052931914,
+              "dominant_frequency_mae_hz": 0.16944444444444445
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.07188109118709539,
+              "real_amplitude": 0.06831534399009598,
+              "amplitude_ratio": 1.052195407191631,
+              "dominant_frequency_mae_hz": 0.1638888888888889
+            }
+          },
+          "wrist_rotation": {
+            "clips": 90,
+            "mse_mean": 2.1551805068202965,
+            "mse_best": 1.4438491617274085,
+            "task_accuracy": 1.0,
+            "real_task_accuracy": 1.0,
+            "joints_m": {
+              "generated_amplitude": 0.007045820683381759,
+              "real_amplitude": 0.007246088869127761,
+              "amplitude_ratio": 0.9723618921375292,
+              "dominant_frequency_mae_hz": 0.030555555555555555
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.3940984561849633,
+              "real_amplitude": 0.40788511312231,
+              "amplitude_ratio": 0.9661996564870643,
+              "dominant_frequency_mae_hz": 0.075
+            }
+          },
+          "finger_tapping": {
+            "clips": 90,
+            "mse_mean": 1.6102191929129617,
+            "mse_best": 1.0613325643926177,
+            "task_accuracy": 0.9888888888888889,
+            "real_task_accuracy": 0.9777777777777777,
+            "joints_m": {
+              "generated_amplitude": 0.005943823278692784,
+              "real_amplitude": 0.005919523246262967,
+              "amplitude_ratio": 1.004105065799878,
+              "dominant_frequency_mae_hz": 0.46111111111111114
+            },
+            "palm_orientation_rad": {
+              "generated_amplitude": 0.03159962530593134,
+              "real_amplitude": 0.03239961816614739,
+              "amplitude_ratio": 0.9753085713506365,
+              "dominant_frequency_mae_hz": 0.35833333333333334
+            }
+          }
+        },
+        "realism": {
+          "rest_amplitude_ratio": 1.6738780523170067,
+          "movement_frequency_mae_hz": 0.2203703703703704,
+          "class_amplitude_ratios": {
+            "rest": 1.6738780523170067,
+            "open_close": 0.9916579052931914,
+            "wrist_rotation": 0.9723618921375292,
+            "finger_tapping": 1.004105065799878
+          },
+          "mean_amplitude_log2_error": 0.20040624539532034
+        },
+        "stage_pass": true,
+        "diversity_ratios": {
+          "rest": 0.9154187975245465,
+          "open_close": 0.9172331825554867,
+          "wrist_rotation": 1.0918337684822674,
+          "finger_tapping": 0.7928446270254818
+        },
+        "palm_amplitude_ratios": {
+          "rest": 1.4730732850226795,
+          "open_close": 1.052195407191631,
+          "wrist_rotation": 0.9661996564870643,
+          "finger_tapping": 0.9753085713506365
+        },
+        "palm_frequency_mae_hz": 0.19907407407407407,
+        "extended_pass": true
+      }
+    }
+  ]
+}

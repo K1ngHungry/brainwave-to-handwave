@@ -1,0 +1,583 @@
+{
+  "protocol": {
+    "source_commit": "4a807df5ba3a2675ef34c47fd38dfba96e212f51",
+    "classes": [
+      "rest",
+      "open_close",
+      "wrist_rotation",
+      "finger_tapping"
+    ],
+    "split": "CV reps 1-6, leave adjacent reps out; final fit reps 1-5, test reps 7-8, rep 6 gap",
+    "regularization_C": 0.03,
+    "action_bands": [
+      0,
+      1
+    ],
+    "drift_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "uncertainty": "whole-trial bootstrap; no independent-window CI",
+    "reproduction_note": "This test set was previously inspected by the team; this is not a fresh holdout."
+  },
+  "chance": {
+    "conditions": 0.25,
+    "rest_vs_movement": 0.5,
+    "actions": 0.3333333333333333
+  },
+  "two_stage_cv": {
+    "windows": 2855,
+    "trials": 357,
+    "balanced_accuracy": {
+      "conditions": 0.42749851159936264,
+      "rest_vs_movement": 0.719763778584946,
+      "actions": 0.4289825141126256
+    },
+    "trial_bootstrap_se": {
+      "conditions": 0.019460620572606776,
+      "rest_vs_movement": 0.015254928724712914,
+      "actions": 0.02575327373316604
+    },
+    "trial_bootstrap_ci95": {
+      "conditions": [
+        0.38857053919192747,
+        0.4663623057281752
+      ],
+      "rest_vs_movement": [
+        0.6896544037000546,
+        0.7495236258469384
+      ],
+      "actions": [
+        0.3779441178352642,
+        0.47903395272826976
+      ]
+    },
+    "confusion": [
+      [
+        773,
+        126,
+        169,
+        178
+      ],
+      [
+        95,
+        153,
+        143,
+        140
+      ],
+      [
+        97,
+        117,
+        214,
+        110
+      ],
+      [
+        99,
+        113,
+        110,
+        218
+      ]
+    ],
+    "by_subject": {
+      "1": {
+        "conditions": 0.8994708994708994,
+        "rest_vs_movement": 0.9470899470899471,
+        "actions": 0.9135802469135802
+      },
+      "2": {
+        "conditions": 0.32275132275132273,
+        "rest_vs_movement": 0.6238977072310405,
+        "actions": 0.3148148148148148
+      },
+      "3": {
+        "conditions": 0.5943795787545787,
+        "rest_vs_movement": 0.9320305108798486,
+        "actions": 0.5163817663817664
+      },
+      "4": {
+        "conditions": 0.33597883597883593,
+        "rest_vs_movement": 0.6380070546737213,
+        "actions": 0.3518518518518518
+      },
+      "5": {
+        "conditions": 0.3902116402116402,
+        "rest_vs_movement": 0.7649911816578483,
+        "actions": 0.345679012345679
+      },
+      "6": {
+        "conditions": 0.2857142857142857,
+        "rest_vs_movement": 0.5652557319223986,
+        "actions": 0.3333333333333333
+      },
+      "7": {
+        "conditions": 0.33399470899470896,
+        "rest_vs_movement": 0.6463844797178131,
+        "actions": 0.36419753086419754
+      },
+      "8": {
+        "conditions": 0.5033068783068784,
+        "rest_vs_movement": 0.7504409171075839,
+        "actions": 0.54320987654321
+      },
+      "10": {
+        "conditions": 0.35714285714285715,
+        "rest_vs_movement": 0.7883597883597884,
+        "actions": 0.2962962962962963
+      },
+      "11": {
+        "conditions": 0.2652116402116402,
+        "rest_vs_movement": 0.5612874779541446,
+        "actions": 0.3148148148148148
+      }
+    }
+  },
+  "drift_cv": {
+    "per_seed": [
+      {
+        "conditions": 0.22978312796286926,
+        "rest_vs_movement": 0.5048782580329148,
+        "actions": 0.3261234676803954
+      },
+      {
+        "conditions": 0.23802609579356654,
+        "rest_vs_movement": 0.48826150455852757,
+        "actions": 0.3082817795637824
+      },
+      {
+        "conditions": 0.2538878255422334,
+        "rest_vs_movement": 0.4917383857056066,
+        "actions": 0.3354883625776029
+      },
+      {
+        "conditions": 0.22637938150167541,
+        "rest_vs_movement": 0.4847773908202956,
+        "actions": 0.31120760669938413
+      },
+      {
+        "conditions": 0.21029759056553743,
+        "rest_vs_movement": 0.47743656019959957,
+        "actions": 0.3036897797131347
+      },
+      {
+        "conditions": 0.20831459448346196,
+        "rest_vs_movement": 0.4647104419661874,
+        "actions": 0.2993194357905677
+      },
+      {
+        "conditions": 0.22693802955672,
+        "rest_vs_movement": 0.47931104830672566,
+        "actions": 0.3166912086723903
+      },
+      {
+        "conditions": 0.22970926413459752,
+        "rest_vs_movement": 0.48401871694830545,
+        "actions": 0.3101120842346978
+      }
+    ],
+    "mean": {
+      "conditions": 0.2279169886925827,
+      "rest_vs_movement": 0.48439153831727033,
+      "actions": 0.3138642156164944
+    },
+    "seed_se": {
+      "conditions": 0.004811108217641373,
+      "rest_vs_movement": 0.0038537218634144142,
+      "actions": 0.003939492158664722
+    }
+  },
+  "two_stage_test": {
+    "windows": 900,
+    "trials": 115,
+    "balanced_accuracy": {
+      "conditions": 0.46702506995947535,
+      "rest_vs_movement": 0.746195265772059,
+      "actions": 0.4536453776611257
+    },
+    "trial_bootstrap_se": {
+      "conditions": 0.034933683709136555,
+      "rest_vs_movement": 0.026256152532444496,
+      "actions": 0.0432028672383331
+    },
+    "trial_bootstrap_ci95": {
+      "conditions": [
+        0.39949227500786777,
+        0.5373352406963767
+      ],
+      "rest_vs_movement": [
+        0.6944772031570541,
+        0.7978213554888371
+      ],
+      "actions": [
+        0.3710882134840468,
+        0.5428203903556016
+      ]
+    },
+    "confusion": [
+      [
+        250,
+        30,
+        39,
+        94
+      ],
+      [
+        18,
+        42,
+        42,
+        78
+      ],
+      [
+        25,
+        39,
+        79,
+        37
+      ],
+      [
+        12,
+        20,
+        20,
+        75
+      ]
+    ],
+    "by_subject": {
+      "1": {
+        "conditions": 0.8055555555555556,
+        "rest_vs_movement": 1.0,
+        "actions": 0.7407407407407408
+      },
+      "2": {
+        "conditions": 0.4468253968253968,
+        "rest_vs_movement": 0.6351540616246498,
+        "actions": 0.49259259259259264
+      },
+      "3": {
+        "conditions": 0.6538461538461539,
+        "rest_vs_movement": 1.0,
+        "actions": 0.5384615384615384
+      },
+      "4": {
+        "conditions": 0.3517740429505135,
+        "rest_vs_movement": 0.6794699011680144,
+        "actions": 0.3420479302832244
+      },
+      "5": {
+        "conditions": 0.16904761904761906,
+        "rest_vs_movement": 0.638095238095238,
+        "actions": 0.1111111111111111
+      },
+      "6": {
+        "conditions": 0.3172123015873016,
+        "rest_vs_movement": 0.46108058608058605,
+        "actions": 0.46990740740740744
+      },
+      "7": {
+        "conditions": 0.4474206349206349,
+        "rest_vs_movement": 0.7559523809523809,
+        "actions": 0.4212962962962963
+      },
+      "8": {
+        "conditions": 0.5813492063492063,
+        "rest_vs_movement": 0.8528571428571429,
+        "actions": 0.5502645502645503
+      },
+      "10": {
+        "conditions": 0.5257936507936508,
+        "rest_vs_movement": 0.7626984126984127,
+        "actions": 0.5185185185185185
+      },
+      "11": {
+        "conditions": 0.36309523809523814,
+        "rest_vs_movement": 0.6650793650793652,
+        "actions": 0.3333333333333333
+      }
+    }
+  },
+  "drift_test": {
+    "per_seed": [
+      {
+        "conditions": 0.2424613236904709,
+        "rest_vs_movement": 0.47831264200943663,
+        "actions": 0.3125838436862059
+      },
+      {
+        "conditions": 0.23057115212293378,
+        "rest_vs_movement": 0.5085218091691485,
+        "actions": 0.2936132983377078
+      },
+      {
+        "conditions": 0.24537067930068063,
+        "rest_vs_movement": 0.5213865590088052,
+        "actions": 0.30240594925634295
+      },
+      {
+        "conditions": 0.23939441362202607,
+        "rest_vs_movement": 0.49113264489312936,
+        "actions": 0.3153543307086614
+      },
+      {
+        "conditions": 0.25955320203618615,
+        "rest_vs_movement": 0.492390531544118,
+        "actions": 0.3283464566929134
+      },
+      {
+        "conditions": 0.20220960197771887,
+        "rest_vs_movement": 0.47536928668380307,
+        "actions": 0.2860309128025664
+      },
+      {
+        "conditions": 0.23780822418384143,
+        "rest_vs_movement": 0.5051732452978407,
+        "actions": 0.2983814523184602
+      },
+      {
+        "conditions": 0.2649465691788526,
+        "rest_vs_movement": 0.5046934584922265,
+        "actions": 0.35026246719160103
+      }
+    ],
+    "mean": {
+      "conditions": 0.2402893957640888,
+      "rest_vs_movement": 0.4971225221373135,
+      "actions": 0.3108723388743074
+    },
+    "seed_se": {
+      "conditions": 0.006325888408355453,
+      "rest_vs_movement": 0.005193303468061515,
+      "actions": 0.006872292002526948
+    }
+  },
+  "belief_test": {
+    "windows": 900,
+    "trials": 115,
+    "balanced_accuracy": {
+      "conditions": 0.4585909017728716,
+      "rest_vs_movement": 0.7937538221358219,
+      "actions": 0.42723826188393116
+    },
+    "trial_bootstrap_se": {
+      "conditions": 0.032718794761920626,
+      "rest_vs_movement": 0.02387220070349702,
+      "actions": 0.044908479149683024
+    },
+    "trial_bootstrap_ci95": {
+      "conditions": [
+        0.3987398765896544,
+        0.523429081026323
+      ],
+      "rest_vs_movement": [
+        0.746429816914737,
+        0.8372119952187037
+      ],
+      "actions": [
+        0.34141008201677964,
+        0.5176172055943329
+      ]
+    },
+    "confusion": [
+      [
+        369,
+        7,
+        8,
+        29
+      ],
+      [
+        58,
+        46,
+        30,
+        46
+      ],
+      [
+        57,
+        31,
+        61,
+        31
+      ],
+      [
+        34,
+        28,
+        21,
+        44
+      ]
+    ],
+    "by_subject": {
+      "1": {
+        "conditions": 0.75,
+        "rest_vs_movement": 0.9666666666666667,
+        "actions": 0.7592592592592592
+      },
+      "2": {
+        "conditions": 0.47698412698412695,
+        "rest_vs_movement": 0.7556022408963585,
+        "actions": 0.48148148148148145
+      },
+      "3": {
+        "conditions": 0.5715811965811965,
+        "rest_vs_movement": 1.0,
+        "actions": 0.4287749287749288
+      },
+      "4": {
+        "conditions": 0.41795051353874885,
+        "rest_vs_movement": 0.7989667565139262,
+        "actions": 0.3747276688453159
+      },
+      "5": {
+        "conditions": 0.3103174603174603,
+        "rest_vs_movement": 0.7873015873015873,
+        "actions": 0.1851851851851852
+      },
+      "6": {
+        "conditions": 0.45089285714285715,
+        "rest_vs_movement": 0.6662087912087913,
+        "actions": 0.5092592592592592
+      },
+      "7": {
+        "conditions": 0.3888888888888889,
+        "rest_vs_movement": 0.7435897435897436,
+        "actions": 0.4166666666666667
+      },
+      "8": {
+        "conditions": 0.5099206349206349,
+        "rest_vs_movement": 0.88,
+        "actions": 0.3888888888888889
+      },
+      "10": {
+        "conditions": 0.42063492063492064,
+        "rest_vs_movement": 0.7746031746031746,
+        "actions": 0.3148148148148148
+      },
+      "11": {
+        "conditions": 0.2896825396825397,
+        "rest_vs_movement": 0.5515873015873016,
+        "actions": 0.4074074074074074
+      }
+    }
+  },
+  "real_motion_test": {
+    "windows": 900,
+    "trials": 115,
+    "balanced_accuracy": {
+      "conditions": 0.9819766702890953,
+      "rest_vs_movement": 0.9943146506505711,
+      "actions": 0.978390201224847
+    },
+    "trial_bootstrap_se": {
+      "conditions": 0.007620712873028399,
+      "rest_vs_movement": 0.0038947659002068996,
+      "actions": 0.009833260376984778
+    },
+    "trial_bootstrap_ci95": {
+      "conditions": [
+        0.9649883740665682,
+        0.9954186024267939
+      ],
+      "rest_vs_movement": [
+        0.9855496891319979,
+        1.0
+      ],
+      "actions": [
+        0.9555784207778798,
+        0.9959124922587073
+      ]
+    },
+    "confusion": [
+      [
+        410,
+        0,
+        0,
+        3
+      ],
+      [
+        1,
+        176,
+        0,
+        3
+      ],
+      [
+        1,
+        0,
+        178,
+        1
+      ],
+      [
+        0,
+        4,
+        0,
+        123
+      ]
+    ],
+    "by_subject": {
+      "1": {
+        "conditions": 0.9861111111111112,
+        "rest_vs_movement": 0.9888888888888889,
+        "actions": 0.9814814814814815
+      },
+      "2": {
+        "conditions": 1.0,
+        "rest_vs_movement": 1.0,
+        "actions": 1.0
+      },
+      "3": {
+        "conditions": 1.0,
+        "rest_vs_movement": 1.0,
+        "actions": 1.0
+      },
+      "4": {
+        "conditions": 0.8963585434173669,
+        "rest_vs_movement": 0.9548517520215634,
+        "actions": 0.8856209150326798
+      },
+      "5": {
+        "conditions": 0.9722222222222222,
+        "rest_vs_movement": 1.0,
+        "actions": 0.9629629629629629
+      },
+      "6": {
+        "conditions": 1.0,
+        "rest_vs_movement": 1.0,
+        "actions": 1.0
+      },
+      "7": {
+        "conditions": 0.9722222222222222,
+        "rest_vs_movement": 1.0,
+        "actions": 0.9629629629629629
+      },
+      "8": {
+        "conditions": 1.0,
+        "rest_vs_movement": 1.0,
+        "actions": 1.0
+      },
+      "10": {
+        "conditions": 1.0,
+        "rest_vs_movement": 1.0,
+        "actions": 1.0
+      },
+      "11": {
+        "conditions": 1.0,
+        "rest_vs_movement": 1.0,
+        "actions": 1.0
+      }
+    }
+  },
+  "upstream_report_reference": {
+    "belief_test": {
+      "conditions": 0.459,
+      "rest_vs_movement": 0.794,
+      "actions": 0.427
+    },
+    "two_stage_test": {
+      "conditions": 0.467,
+      "rest_vs_movement": 0.746,
+      "actions": 0.454
+    },
+    "drift_test": {
+      "conditions": 0.24,
+      "rest_vs_movement": 0.497,
+      "actions": 0.311
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "sha256": "89642bc8dc3fd9b49645801f5c2f99ab37718d9a5b7bd2f9354758b8506373c0",
+  "subjects": {
+    "1": {
+      "good_channels": 18,
+      "training_moving_windows": 108,
+      "training_moving_cued_blocks": 12,
+      "validation_cued_blocks": 6
+    },
+    "2": {
+      "good_channels": 24,
+      "training_moving_windows": 108,
+      "training_moving_cued_blocks": 12,
+      "validation_cued_blocks": 6
+    },
+    "3": {
+      "good_channels": 22,
+      "training_moving_windows": 97,
+      "training_moving_cued_blocks": 11,
+      "validation_cued_blocks": 6
+    },
+    "4": {
+      "good_channels": 24,
+      "training_moving_windows": 108,
+      "training_moving_cued_blocks": 12,
+      "validation_cued_blocks": 6
+    },
+    "5": {
+      "good_channels": 21,
+      "training_moving_windows": 108,
+      "training_moving_cued_blocks": 12,
+      "validation_cued_blocks": 6
+    },
+    "6": {
+      "good_channels": 20,
+      "training_moving_windows": 108,
+      "training_moving_cued_blocks": 12,
+      "validation_cued_blocks": 6
+    },
+    "7": {
+      "good_channels": 20,
+      "training_moving_windows": 108,
+      "training_moving_cued_blocks": 12,
+      "validation_cued_blocks": 6
+    },
+    "8": {
+      "good_channels": 28,
+      "training_moving_windows": 108,
+      "training_moving_cued_blocks": 12,
+      "validation_cued_blocks": 6
+    },
+    "10": {
+      "good_channels": 20,
+      "training_moving_windows": 108,
+      "training_moving_cued_blocks": 12,
+      "validation_cued_blocks": 6
+    },
+    "11": {
+      "good_channels": 31,
+      "training_moving_windows": 108,
+      "training_moving_cued_blocks": 12,
+      "validation_cued_blocks": 6
+    }
+  },
+  "context": "four seconds centered around target 1-second clip, clipped inside its own six-second cued block",
+  "no_cross_label_context": true,
+  "fit_statistics": "moving train repetitions 1\u20134 only"
+}

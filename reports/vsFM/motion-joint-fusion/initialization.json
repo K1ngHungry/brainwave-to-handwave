@@ -1,0 +1,20 @@
+{
+  "decoder_c": 0.1,
+  "max_probability_difference_from_sklearn": 1.1920928955078125e-06,
+  "validation_eeg": {
+    "task_accuracy": 0.4583333333333333,
+    "task_macro_accuracy": 0.4238095238095238,
+    "movement_macro_accuracy": 0.37777777777777777,
+    "by_class": {
+      "rest": 0.5619047619047619,
+      "open_close": 0.3,
+      "wrist_rotation": 0.4,
+      "finger_tapping": 0.43333333333333335
+    }
+  },
+  "feature_layout": {
+    "log_band_power": 128,
+    "conformer": 32,
+    "channel_correlations": 496
+  }
+}

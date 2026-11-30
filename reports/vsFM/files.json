@@ -1,0 +1,1765 @@
+{
+  "base": "b18908bfa8288d607b07d6478345b2e0f0759170",
+  "files": [
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/README.md",
+      "source": "motion_generation/README.md",
+      "group": "historical documentation",
+      "bytes": 32162,
+      "sha256": "e91835a476cbcca87c1142d81c977ccabdde186975ec27ffb17dedb41802eb75",
+      "original_sha256": "44606a20c774ac2a6efd294f29b0bba269085560037eaa3ce323da13ac575f6b"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/__init__.py",
+      "source": "motion_generation/__init__.py",
+      "group": "isolated historical experimental source",
+      "bytes": 65,
+      "sha256": "e956072712373e2202cad41011167f9bec7b5a58fd7a6ff281c468c856b5abfc",
+      "original_sha256": "e956072712373e2202cad41011167f9bec7b5a58fd7a6ff281c468c856b5abfc"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/action_decoder.py",
+      "source": "motion_generation/action_decoder.py",
+      "group": "isolated historical experimental source",
+      "bytes": 5667,
+      "sha256": "f328f9630d159a1b43d3ca259e0c03818ada75d986d504fdf22cafa3a334e5af",
+      "original_sha256": "f328f9630d159a1b43d3ca259e0c03818ada75d986d504fdf22cafa3a334e5af"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/action_flow.py",
+      "source": "motion_generation/action_flow.py",
+      "group": "isolated historical experimental source",
+      "bytes": 2566,
+      "sha256": "c88dba5409729cd31c034cbee4b4e9dfe976467ed6cf99ae6f6d596e0324aebb",
+      "original_sha256": "c88dba5409729cd31c034cbee4b4e9dfe976467ed6cf99ae6f6d596e0324aebb"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/compare_eeg_encoders.py",
+      "source": "motion_generation/compare_eeg_encoders.py",
+      "group": "isolated historical experimental source",
+      "bytes": 6617,
+      "sha256": "94a57aed996ea5de359fbb21bccd1cf2311f41cdcbff511ae96abe7bff85a4f1",
+      "original_sha256": "94a57aed996ea5de359fbb21bccd1cf2311f41cdcbff511ae96abe7bff85a4f1"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/compare_eeg_methods.py",
+      "source": "motion_generation/compare_eeg_methods.py",
+      "group": "isolated historical experimental source",
+      "bytes": 9876,
+      "sha256": "5e66b9f39916879e4c293833cff4298e33d7af474d867a6f50d5341a1f420bf8",
+      "original_sha256": "5e66b9f39916879e4c293833cff4298e33d7af474d867a6f50d5341a1f420bf8"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/conformer_encoder.py",
+      "source": "motion_generation/conformer_encoder.py",
+      "group": "isolated historical experimental source",
+      "bytes": 3293,
+      "sha256": "2efb091f9cc1a105687bb1d931d21443a95db4a225a1c0148456ded2d6a69469",
+      "original_sha256": "2efb091f9cc1a105687bb1d931d21443a95db4a225a1c0148456ded2d6a69469"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/data.py",
+      "source": "motion_generation/data.py",
+      "group": "isolated historical experimental source",
+      "bytes": 10205,
+      "sha256": "d8c4af53932767c3d691c96828e709b35fc649b6e1e313a4a06a774ace342e88",
+      "original_sha256": "d8c4af53932767c3d691c96828e709b35fc649b6e1e313a4a06a774ace342e88"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/dct_oracle.py",
+      "source": "motion_generation/dct_oracle.py",
+      "group": "isolated historical experimental source",
+      "bytes": 8862,
+      "sha256": "ba892603a5f62e183baf64eca6d916bfe0799253bc36ed735a40d3ea98471186",
+      "original_sha256": "ba892603a5f62e183baf64eca6d916bfe0799253bc36ed735a40d3ea98471186"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/dct_oracle_experiment.py",
+      "source": "motion_generation/dct_oracle_experiment.py",
+      "group": "isolated historical experimental source",
+      "bytes": 17544,
+      "sha256": "f35eaa5388612bf8280ce59f801cf23d973911a6b0ffc6e2f281e9f13d60aa9a",
+      "original_sha256": "f35eaa5388612bf8280ce59f801cf23d973911a6b0ffc6e2f281e9f13d60aa9a"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/dct_oracle_report.py",
+      "source": "motion_generation/dct_oracle_report.py",
+      "group": "isolated historical experimental source",
+      "bytes": 12534,
+      "sha256": "44b730a80677a7f03c0bfbe56cf7abafa4fd51cb38e2218b0f66fbb6aca8c485",
+      "original_sha256": "44b730a80677a7f03c0bfbe56cf7abafa4fd51cb38e2218b0f66fbb6aca8c485"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/dct_oracle_sample.py",
+      "source": "motion_generation/dct_oracle_sample.py",
+      "group": "isolated historical experimental source",
+      "bytes": 3335,
+      "sha256": "fe74d25de283bac2aa3c09a078bd5263cd8d2aa432d3df454b33957ac164e8a7",
+      "original_sha256": "fe74d25de283bac2aa3c09a078bd5263cd8d2aa432d3df454b33957ac164e8a7"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/dct_prior.py",
+      "source": "motion_generation/dct_prior.py",
+      "group": "isolated historical experimental source",
+      "bytes": 14136,
+      "sha256": "02da560ea93eb724c06baa32fb10759cf22b484a91b53dbfbcf7b993af7bb156",
+      "original_sha256": "02da560ea93eb724c06baa32fb10759cf22b484a91b53dbfbcf7b993af7bb156"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/eeg_flow.py",
+      "source": "motion_generation/eeg_flow.py",
+      "group": "isolated historical experimental source",
+      "bytes": 12642,
+      "sha256": "6402c27aa16c123f9c6e035e838c210c99403a365463557666b2c45b6183bfbd",
+      "original_sha256": "6402c27aa16c123f9c6e035e838c210c99403a365463557666b2c45b6183bfbd"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/eeg_guidance.py",
+      "source": "motion_generation/eeg_guidance.py",
+      "group": "isolated historical experimental source",
+      "bytes": 7426,
+      "sha256": "062ca488c018936483ff1c48c06217595c69e024115d43842d27d4d5fb45114e",
+      "original_sha256": "062ca488c018936483ff1c48c06217595c69e024115d43842d27d4d5fb45114e"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/experiment.py",
+      "source": "motion_generation/experiment.py",
+      "group": "isolated historical experimental source",
+      "bytes": 15649,
+      "sha256": "29f7465af9dd9e0717ccfbb8993b8221ad0f0439c40254c9b4117bbbdf9d7abb",
+      "original_sha256": "29f7465af9dd9e0717ccfbb8993b8221ad0f0439c40254c9b4117bbbdf9d7abb"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/joint_fusion.py",
+      "source": "motion_generation/joint_fusion.py",
+      "group": "isolated historical experimental source",
+      "bytes": 9326,
+      "sha256": "be7e7f14932315901a0244b33dbb31110e2f3aba4db89f24dc652f8286454504",
+      "original_sha256": "be7e7f14932315901a0244b33dbb31110e2f3aba4db89f24dc652f8286454504"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/joint_fusion_experiment.py",
+      "source": "motion_generation/joint_fusion_experiment.py",
+      "group": "isolated historical experimental source",
+      "bytes": 23314,
+      "sha256": "d546f1dd2bcb61347819291671047a05b055481db90a549048141069535320bd",
+      "original_sha256": "d546f1dd2bcb61347819291671047a05b055481db90a549048141069535320bd"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/joint_fusion_report.py",
+      "source": "motion_generation/joint_fusion_report.py",
+      "group": "isolated historical experimental source",
+      "bytes": 19687,
+      "sha256": "f47fe07394b94c31cdeb3604f7d43380a6c5cd60bc8986645137ef54df600d6e",
+      "original_sha256": "f47fe07394b94c31cdeb3604f7d43380a6c5cd60bc8986645137ef54df600d6e"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/joint_learning.py",
+      "source": "motion_generation/joint_learning.py",
+      "group": "isolated historical experimental source",
+      "bytes": 26394,
+      "sha256": "2359e98d4c497d571b78e51a74499e0e7ca69a79ff1d0a4f7b977366b77644e2",
+      "original_sha256": "2359e98d4c497d571b78e51a74499e0e7ca69a79ff1d0a4f7b977366b77644e2"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/joint_report.py",
+      "source": "motion_generation/joint_report.py",
+      "group": "isolated historical experimental source",
+      "bytes": 17030,
+      "sha256": "d6e3f4a196e0e961c1482d99de970f2c8178fb63aa6775c84852be28677c8e22",
+      "original_sha256": "d6e3f4a196e0e961c1482d99de970f2c8178fb63aa6775c84852be28677c8e22"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/joint_sample.py",
+      "source": "motion_generation/joint_sample.py",
+      "group": "isolated historical experimental source",
+      "bytes": 3012,
+      "sha256": "1461f2ae14b17916f10f9b83aee58c22776a3e18efc2ce1d2c0d9b4d94246d71",
+      "original_sha256": "1461f2ae14b17916f10f9b83aee58c22776a3e18efc2ce1d2c0d9b4d94246d71"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/metrics.py",
+      "source": "motion_generation/metrics.py",
+      "group": "isolated historical experimental source",
+      "bytes": 8222,
+      "sha256": "5f44f18e752f22b18aff02cc5153e949873aa2bf0bc84bf56845d538ea9a3b90",
+      "original_sha256": "5f44f18e752f22b18aff02cc5153e949873aa2bf0bc84bf56845d538ea9a3b90"
+    },
+    {
+      "path": "experiments/vsfm_legacy/motion_generation/models.py",
+      "source": "motion_generation/models.py",
+      "group": "isolated historical experimental source",
+      "bytes": 8224,
+      "sha256": "d0185661123fb2170a37af8f5f2a870431adf4ceff27bfc56697438ae34c80b6",
+      "original_sha256": "d0185661123fb2170a37af8f5f2a870431adf4ceff27bfc56697438ae34c80b6"
+    },
+    {
+      "path": "reports/vsFM/PR_DESCRIPTION.md",
+      "source": "reports/vsFM/PR_DESCRIPTION.md",
+      "group": "branch overview and interpretation",
+      "bytes": 1567,
+      "sha256": "30beda29946617407449b17c346bd5c07f373bf91fafe44131300cb552cc4b13",
+      "original_sha256": "93a9d362c7b676f813560a1693cc8b773b53c51ae43404a7d034d88890c6a592"
+    },
+    {
+      "path": "reports/vsFM/README.md",
+      "source": "reports/vsFM/README.md",
+      "group": "branch overview and interpretation",
+      "bytes": 8062,
+      "sha256": "ff3de7b10c256cdc96c4d96370e877b3889a167aa8e41c1c2f2b9972ab53b7a3",
+      "original_sha256": "2c935be38d05aa0cb7c2730888e7fc05214cd7c3207ad443348a7e5e6a28d1a7"
+    },
+    {
+      "path": "reports/vsFM/REPRODUCE.md",
+      "source": "reports/vsFM/REPRODUCE.md",
+      "group": "branch overview and interpretation",
+      "bytes": 6905,
+      "sha256": "68b1e6fcadb65467d56f5e39098a503eee928c5e10362fe68651afe5ded4bb93",
+      "original_sha256": "ff06ca47e671f38cbfc9b7d6151340848e0537e5f4f8151253f59be1da2bb143"
+    },
+    {
+      "path": "reports/vsFM/RESULTS_ZH.md",
+      "source": "reports/vsFM/RESULTS_ZH.md",
+      "group": "branch overview and interpretation",
+      "bytes": 3436,
+      "sha256": "7647c28947fb26e3a4e198ebdb350c8f92092369381fc4d7efeeb8b13d063a03",
+      "original_sha256": "c959f87b3bd5ae95dce37777ac53b661ed0c32d7b87ba3958eca5a926d4c5624"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/REPORT.md",
+      "source": "runs/foundation-mirepnet-native/REPORT.md",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 5436,
+      "sha256": "607a7fbae432ecdad6fe58ccf86dbff3f85b33eaca3039eb64341e697d3b349e",
+      "original_sha256": "607a7fbae432ecdad6fe58ccf86dbff3f85b33eaca3039eb64341e697d3b349e"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/comparison.png",
+      "source": "runs/foundation-mirepnet-native/comparison.png",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 52377,
+      "sha256": "45b7d47e98c2559138f0964294301db2b7d44b7520b2b4112c180f113b5774fe",
+      "original_sha256": "45b7d47e98c2559138f0964294301db2b7d44b7520b2b4112c180f113b5774fe"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/data_manifest.json",
+      "source": "runs/foundation-mirepnet-native/data_manifest.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 1960,
+      "sha256": "d317d5fa155de733890d8e81e7d7b3d8858d3075fecd748d61173f89aa5beb62",
+      "original_sha256": "d317d5fa155de733890d8e81e7d7b3d8858d3075fecd748d61173f89aa5beb62"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/protocol.json",
+      "source": "runs/foundation-mirepnet-native/protocol.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 1604,
+      "sha256": "272c25ec976aaf8f88565312d302d8d6bc397f972b53694b12f7bdcf1999452a",
+      "original_sha256": "272c25ec976aaf8f88565312d302d8d6bc397f972b53694b12f7bdcf1999452a"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/recommendation.json",
+      "source": "runs/foundation-mirepnet-native/recommendation.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 227,
+      "sha256": "55f6f7157035468ad579db872c28bdcc605354b91cc7a4f0a20a0c2ba02b48c1",
+      "original_sha256": "55f6f7157035468ad579db872c28bdcc605354b91cc7a4f0a20a0c2ba02b48c1"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-0/pretrained_full/history.json",
+      "source": "runs/foundation-mirepnet-native/seed-0/pretrained_full/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 3704,
+      "sha256": "dfbd3a585dd393e828cc7e060602a30be8f7a08fcebed1660c7aa95a8049f2f2",
+      "original_sha256": "dfbd3a585dd393e828cc7e060602a30be8f7a08fcebed1660c7aa95a8049f2f2"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-0/pretrained_full/result.json",
+      "source": "runs/foundation-mirepnet-native/seed-0/pretrained_full/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 397,
+      "sha256": "dd04699f4166a5d8a2aa27024c07f7fbabcbb92dfb6e07999ae1b4db182c7361",
+      "original_sha256": "dd04699f4166a5d8a2aa27024c07f7fbabcbb92dfb6e07999ae1b4db182c7361"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-0/pretrained_probe/history.json",
+      "source": "runs/foundation-mirepnet-native/seed-0/pretrained_probe/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 200,
+      "sha256": "514051339dda121a9bf019e661614101ffd26a0f4e98a719c935b595743ab0cf",
+      "original_sha256": "514051339dda121a9bf019e661614101ffd26a0f4e98a719c935b595743ab0cf"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-0/pretrained_probe/result.json",
+      "source": "runs/foundation-mirepnet-native/seed-0/pretrained_probe/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 398,
+      "sha256": "a91b9f7eda3bb42dcfffba445a13875fbbe339dd3667a8c8c5847e8d747956f9",
+      "original_sha256": "a91b9f7eda3bb42dcfffba445a13875fbbe339dd3667a8c8c5847e8d747956f9"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-0/random_full/history.json",
+      "source": "runs/foundation-mirepnet-native/seed-0/random_full/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 3703,
+      "sha256": "3169064ce8a74c9d4c3ec5cdfe27191cac09ede27230248aa189e40769fac77c",
+      "original_sha256": "3169064ce8a74c9d4c3ec5cdfe27191cac09ede27230248aa189e40769fac77c"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-0/random_full/result.json",
+      "source": "runs/foundation-mirepnet-native/seed-0/random_full/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 393,
+      "sha256": "613662ca7509a34cb2a4ebe09fca0b119d91f24ac7495f9e83ab8ac81adb33f4",
+      "original_sha256": "613662ca7509a34cb2a4ebe09fca0b119d91f24ac7495f9e83ab8ac81adb33f4"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-0/random_probe/history.json",
+      "source": "runs/foundation-mirepnet-native/seed-0/random_probe/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 201,
+      "sha256": "a69cadbdf1eec0374070aa324e72d851802b126be82aa1baf18daf52fc8a29af",
+      "original_sha256": "a69cadbdf1eec0374070aa324e72d851802b126be82aa1baf18daf52fc8a29af"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-0/random_probe/result.json",
+      "source": "runs/foundation-mirepnet-native/seed-0/random_probe/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 395,
+      "sha256": "72c385527b44cec97d34ad3b019f7c702b5a89b8df24c5c986b8ed042ada5333",
+      "original_sha256": "72c385527b44cec97d34ad3b019f7c702b5a89b8df24c5c986b8ed042ada5333"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-1/pretrained_full/history.json",
+      "source": "runs/foundation-mirepnet-native/seed-1/pretrained_full/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 3696,
+      "sha256": "d5bd9247d61cebe079ba7c16790ab8695111376e12ab6a18fa41d95f98e8564c",
+      "original_sha256": "d5bd9247d61cebe079ba7c16790ab8695111376e12ab6a18fa41d95f98e8564c"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-1/pretrained_full/result.json",
+      "source": "runs/foundation-mirepnet-native/seed-1/pretrained_full/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 396,
+      "sha256": "ee8d89b0b75ffbb513b4b3f241bb307e685348348950880ec92fc3ca60d3ff47",
+      "original_sha256": "ee8d89b0b75ffbb513b4b3f241bb307e685348348950880ec92fc3ca60d3ff47"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-1/pretrained_probe/history.json",
+      "source": "runs/foundation-mirepnet-native/seed-1/pretrained_probe/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 200,
+      "sha256": "514051339dda121a9bf019e661614101ffd26a0f4e98a719c935b595743ab0cf",
+      "original_sha256": "514051339dda121a9bf019e661614101ffd26a0f4e98a719c935b595743ab0cf"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-1/pretrained_probe/result.json",
+      "source": "runs/foundation-mirepnet-native/seed-1/pretrained_probe/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 398,
+      "sha256": "5032737f3a5b58cb36e600887177e03a27c41de945b66422ff23106bcd7d160b",
+      "original_sha256": "5032737f3a5b58cb36e600887177e03a27c41de945b66422ff23106bcd7d160b"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-1/random_full/history.json",
+      "source": "runs/foundation-mirepnet-native/seed-1/random_full/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 3696,
+      "sha256": "8396889cc76bc97ce5837381191d107ab50e8554e65e7f551bd96f7c1657df11",
+      "original_sha256": "8396889cc76bc97ce5837381191d107ab50e8554e65e7f551bd96f7c1657df11"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-1/random_full/result.json",
+      "source": "runs/foundation-mirepnet-native/seed-1/random_full/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 393,
+      "sha256": "c255357abcc123c11035cac72baaac090eabc7bb0aa4d4f0886d8b67ed669b69",
+      "original_sha256": "c255357abcc123c11035cac72baaac090eabc7bb0aa4d4f0886d8b67ed669b69"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-1/random_probe/history.json",
+      "source": "runs/foundation-mirepnet-native/seed-1/random_probe/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 201,
+      "sha256": "b481a86ef77d622c56f41177cc96718cb73902e0834cc61312b870f57ad1bb6b",
+      "original_sha256": "b481a86ef77d622c56f41177cc96718cb73902e0834cc61312b870f57ad1bb6b"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-1/random_probe/result.json",
+      "source": "runs/foundation-mirepnet-native/seed-1/random_probe/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 395,
+      "sha256": "1aea085d0a2ab053262395da60af6b48dbac8eeb24b38c6e3f1caa369ea76ab8",
+      "original_sha256": "1aea085d0a2ab053262395da60af6b48dbac8eeb24b38c6e3f1caa369ea76ab8"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-2/pretrained_full/history.json",
+      "source": "runs/foundation-mirepnet-native/seed-2/pretrained_full/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 3702,
+      "sha256": "44e102460cf26a4f5f9e6abbf062c15b7e488fe7a7548f7f6b9e829b9bf27952",
+      "original_sha256": "44e102460cf26a4f5f9e6abbf062c15b7e488fe7a7548f7f6b9e829b9bf27952"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-2/pretrained_full/result.json",
+      "source": "runs/foundation-mirepnet-native/seed-2/pretrained_full/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 397,
+      "sha256": "2b00eaa93adbc83af66af659a3e79023b49443436eb798612a38d06ba7f936a3",
+      "original_sha256": "2b00eaa93adbc83af66af659a3e79023b49443436eb798612a38d06ba7f936a3"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-2/pretrained_probe/history.json",
+      "source": "runs/foundation-mirepnet-native/seed-2/pretrained_probe/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 200,
+      "sha256": "514051339dda121a9bf019e661614101ffd26a0f4e98a719c935b595743ab0cf",
+      "original_sha256": "514051339dda121a9bf019e661614101ffd26a0f4e98a719c935b595743ab0cf"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-2/pretrained_probe/result.json",
+      "source": "runs/foundation-mirepnet-native/seed-2/pretrained_probe/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 398,
+      "sha256": "bc9680d970393735af20650b24214b4040cc4f30c6bcb1ab19eeae74539a3e65",
+      "original_sha256": "bc9680d970393735af20650b24214b4040cc4f30c6bcb1ab19eeae74539a3e65"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-2/random_full/history.json",
+      "source": "runs/foundation-mirepnet-native/seed-2/random_full/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 3683,
+      "sha256": "761540dc899fc90d43002a41d54eda870efa865b788093ba03d577e117e1126e",
+      "original_sha256": "761540dc899fc90d43002a41d54eda870efa865b788093ba03d577e117e1126e"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-2/random_full/result.json",
+      "source": "runs/foundation-mirepnet-native/seed-2/random_full/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 396,
+      "sha256": "9458b34a35f9c41a2eeb2a532d56065065e06e81309bdc1b5519fe633f283af2",
+      "original_sha256": "9458b34a35f9c41a2eeb2a532d56065065e06e81309bdc1b5519fe633f283af2"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-2/random_probe/history.json",
+      "source": "runs/foundation-mirepnet-native/seed-2/random_probe/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 201,
+      "sha256": "9fd0251da9abd96617be37f4a9f8ec121d1bab5463b2d65974a9d3eaefe4baf7",
+      "original_sha256": "9fd0251da9abd96617be37f4a9f8ec121d1bab5463b2d65974a9d3eaefe4baf7"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/seed-2/random_probe/result.json",
+      "source": "runs/foundation-mirepnet-native/seed-2/random_probe/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 395,
+      "sha256": "74788e232aaa2591e583c7b4e0a4b8fb181ac27442c37c2fbea6e311f3c9bae3",
+      "original_sha256": "74788e232aaa2591e583c7b4e0a4b8fb181ac27442c37c2fbea6e311f3c9bae3"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/spectral_controls.json",
+      "source": "runs/foundation-mirepnet-native/spectral_controls.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 138,
+      "sha256": "07e1941ce5ab9a9e16dbaa31f9fc06b1bba130a5a135a8df1bf934744a0ef0e0",
+      "original_sha256": "07e1941ce5ab9a9e16dbaa31f9fc06b1bba130a5a135a8df1bf934744a0ef0e0"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/summary.json",
+      "source": "runs/foundation-mirepnet-native/summary.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 2111,
+      "sha256": "736507f9723a02c0d46bae1230f2841aff2bf65df6f465109b3ba0ac558f19b3",
+      "original_sha256": "736507f9723a02c0d46bae1230f2841aff2bf65df6f465109b3ba0ac558f19b3"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/validation.csv",
+      "source": "runs/foundation-mirepnet-native/validation.csv",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 496,
+      "sha256": "dd450d49ee2d3a2d192f2ced6f794d788d476322d8fa8cd36ac503cf405e10b5",
+      "original_sha256": "dd450d49ee2d3a2d192f2ced6f794d788d476322d8fa8cd36ac503cf405e10b5"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet-native/verification.json",
+      "source": "runs/foundation-mirepnet-native/verification.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 1777,
+      "sha256": "6c45f997571a556a8b8713d4b1b9eedd809368883c2111c03e4edf704a3111c5",
+      "original_sha256": "6c45f997571a556a8b8713d4b1b9eedd809368883c2111c03e4edf704a3111c5"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/REPORT.md",
+      "source": "runs/foundation-mirepnet/REPORT.md",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 5640,
+      "sha256": "291c62d8ce40d9c9dea4863f35af59d08420e6e0c579d70e162fa9d890e5475e",
+      "original_sha256": "291c62d8ce40d9c9dea4863f35af59d08420e6e0c579d70e162fa9d890e5475e"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/comparison.png",
+      "source": "runs/foundation-mirepnet/comparison.png",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 56270,
+      "sha256": "2483f3b00c5e8e61e9f9675c1643e044f21332119bafbab8d5d2c9187aabc001",
+      "original_sha256": "2483f3b00c5e8e61e9f9675c1643e044f21332119bafbab8d5d2c9187aabc001"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/completion.json",
+      "source": "runs/foundation-mirepnet/completion.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 393,
+      "sha256": "4c75a3e153ab5dfa0e3609a67119edb118f2a161a24cfc034b37705999068239",
+      "original_sha256": "4c75a3e153ab5dfa0e3609a67119edb118f2a161a24cfc034b37705999068239"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/preprocessing/manifest.json",
+      "source": "runs/foundation-mirepnet/data/manifest.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 7702,
+      "sha256": "602823def876e9011e3df65e00901e4aa654be74e607ded6ec48dfa9ee7a46ed",
+      "original_sha256": "602823def876e9011e3df65e00901e4aa654be74e607ded6ec48dfa9ee7a46ed"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/preprocessing/protocol.json",
+      "source": "runs/foundation-mirepnet/data/protocol.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 872,
+      "sha256": "ac8641e6d5a41add5f6dca73569b9382544cd8c4cee7fc9b8d4dc6c8c57f5eeb",
+      "original_sha256": "ac8641e6d5a41add5f6dca73569b9382544cd8c4cee7fc9b8d4dc6c8c57f5eeb"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/pretrained_provenance.json",
+      "source": "runs/foundation-mirepnet/pretrained_provenance.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 289,
+      "sha256": "519fabb1068c348f873e1b2d0484648e13051ae705d9ccb2c418560d43974f47",
+      "original_sha256": "519fabb1068c348f873e1b2d0484648e13051ae705d9ccb2c418560d43974f47"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/protocol.json",
+      "source": "runs/foundation-mirepnet/protocol.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 2381,
+      "sha256": "e26a4ece99de5b159e9fb5dae37b2aac075f50f1eaafbb6078eba20dd30d7b5e",
+      "original_sha256": "e26a4ece99de5b159e9fb5dae37b2aac075f50f1eaafbb6078eba20dd30d7b5e"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/recommendation.json",
+      "source": "runs/foundation-mirepnet/recommendation.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 234,
+      "sha256": "ecb760a6adcdb9b7d44ec68f0812b3cb63f6bf8bcde9a6f2597557e000062620",
+      "original_sha256": "ecb760a6adcdb9b7d44ec68f0812b3cb63f6bf8bcde9a6f2597557e000062620"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-0/pretrained_full/history.json",
+      "source": "runs/foundation-mirepnet/seed-0/pretrained_full/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 7155,
+      "sha256": "1b1ae18500d20dc77d38ef5d8d5cc8816675029d0aa22efcfcefcce0a29b3f44",
+      "original_sha256": "1b1ae18500d20dc77d38ef5d8d5cc8816675029d0aa22efcfcefcce0a29b3f44"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-0/pretrained_full/result.json",
+      "source": "runs/foundation-mirepnet/seed-0/pretrained_full/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 5801,
+      "sha256": "9dd622a2d7d88bffabb0e27f252bd7200bbbd603121f51c7af0ee8db7bddf54e",
+      "original_sha256": "9dd622a2d7d88bffabb0e27f252bd7200bbbd603121f51c7af0ee8db7bddf54e"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-0/pretrained_partial/history.json",
+      "source": "runs/foundation-mirepnet/seed-0/pretrained_partial/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 7089,
+      "sha256": "b29e535209e63401515b8eda35b41cccabc6f29c22f4fe96fef93f80692c53fd",
+      "original_sha256": "b29e535209e63401515b8eda35b41cccabc6f29c22f4fe96fef93f80692c53fd"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-0/pretrained_partial/result.json",
+      "source": "runs/foundation-mirepnet/seed-0/pretrained_partial/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 2392,
+      "sha256": "b0e3dadfd647e6ac1de441864f95bd0e4ed16635f1748b2ece3ba442123d209d",
+      "original_sha256": "b0e3dadfd647e6ac1de441864f95bd0e4ed16635f1748b2ece3ba442123d209d"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-0/pretrained_probe/history.json",
+      "source": "runs/foundation-mirepnet/seed-0/pretrained_probe/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 201,
+      "sha256": "bfeb33477b629ca3059c2969d7fc6a8853929c6aa28770c3c5b0c2f2119b5f7c",
+      "original_sha256": "bfeb33477b629ca3059c2969d7fc6a8853929c6aa28770c3c5b0c2f2119b5f7c"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-0/pretrained_probe/result.json",
+      "source": "runs/foundation-mirepnet/seed-0/pretrained_probe/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 810,
+      "sha256": "68d37eca319fea8c53cd467d21740ccc87cd50e918d4eb0e3147ed01615d3f10",
+      "original_sha256": "68d37eca319fea8c53cd467d21740ccc87cd50e918d4eb0e3147ed01615d3f10"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-0/random_full/history.json",
+      "source": "runs/foundation-mirepnet/seed-0/random_full/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 7186,
+      "sha256": "5dc81506f13ebf8bac8bd73280bab61cdf08b00993a2ca72c0ac3d79130c6726",
+      "original_sha256": "5dc81506f13ebf8bac8bd73280bab61cdf08b00993a2ca72c0ac3d79130c6726"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-0/random_full/result.json",
+      "source": "runs/foundation-mirepnet/seed-0/random_full/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 5798,
+      "sha256": "1fd630b575ba55fac3911e94c07167699df72816abe12887fa3dc3944c74a365",
+      "original_sha256": "1fd630b575ba55fac3911e94c07167699df72816abe12887fa3dc3944c74a365"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-0/random_partial/history.json",
+      "source": "runs/foundation-mirepnet/seed-0/random_partial/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 7202,
+      "sha256": "316016632d15227af99c96fe660faa7cebf5de17ba39de0c4c3b16b3fd14d667",
+      "original_sha256": "316016632d15227af99c96fe660faa7cebf5de17ba39de0c4c3b16b3fd14d667"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-0/random_partial/result.json",
+      "source": "runs/foundation-mirepnet/seed-0/random_partial/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 2390,
+      "sha256": "001e9c2897e9ecf25204797b2beac03393e9d81c0cb2cdec54d198c965a72b8b",
+      "original_sha256": "001e9c2897e9ecf25204797b2beac03393e9d81c0cb2cdec54d198c965a72b8b"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-0/random_probe/history.json",
+      "source": "runs/foundation-mirepnet/seed-0/random_probe/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 203,
+      "sha256": "6a0aba74d93068667a964d155a93201bbc111e65a48e790fc03c6fc2b7766c19",
+      "original_sha256": "6a0aba74d93068667a964d155a93201bbc111e65a48e790fc03c6fc2b7766c19"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-0/random_probe/result.json",
+      "source": "runs/foundation-mirepnet/seed-0/random_probe/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 810,
+      "sha256": "698cde9f837a9627e690c579c04f014dbc7af0a929dc036f0173db7233a1e9c7",
+      "original_sha256": "698cde9f837a9627e690c579c04f014dbc7af0a929dc036f0173db7233a1e9c7"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-1/pretrained_full/history.json",
+      "source": "runs/foundation-mirepnet/seed-1/pretrained_full/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 7161,
+      "sha256": "7beec86013eac17cda7e55c6ad77d0264ef226cd459efde9ba3c1d05102c54c4",
+      "original_sha256": "7beec86013eac17cda7e55c6ad77d0264ef226cd459efde9ba3c1d05102c54c4"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-1/pretrained_full/result.json",
+      "source": "runs/foundation-mirepnet/seed-1/pretrained_full/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 5801,
+      "sha256": "614e359500120e4a22c980cc6d0496aeab43664509594b707fe6ec35ea5ce7d2",
+      "original_sha256": "614e359500120e4a22c980cc6d0496aeab43664509594b707fe6ec35ea5ce7d2"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-1/pretrained_partial/history.json",
+      "source": "runs/foundation-mirepnet/seed-1/pretrained_partial/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 7130,
+      "sha256": "56f4d30adcc87cd97eddc16c02ec9d0132803d77745fa864de9c65bffaa8a88c",
+      "original_sha256": "56f4d30adcc87cd97eddc16c02ec9d0132803d77745fa864de9c65bffaa8a88c"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-1/pretrained_partial/result.json",
+      "source": "runs/foundation-mirepnet/seed-1/pretrained_partial/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 2391,
+      "sha256": "0376cc862286730b86e8afd7700fc5765371f455d43a559a4783114100dd6183",
+      "original_sha256": "0376cc862286730b86e8afd7700fc5765371f455d43a559a4783114100dd6183"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-1/pretrained_probe/history.json",
+      "source": "runs/foundation-mirepnet/seed-1/pretrained_probe/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 201,
+      "sha256": "bfeb33477b629ca3059c2969d7fc6a8853929c6aa28770c3c5b0c2f2119b5f7c",
+      "original_sha256": "bfeb33477b629ca3059c2969d7fc6a8853929c6aa28770c3c5b0c2f2119b5f7c"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-1/pretrained_probe/result.json",
+      "source": "runs/foundation-mirepnet/seed-1/pretrained_probe/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 809,
+      "sha256": "d1a819321e1a2428aa24c31ac359742b13de03cb5944f24d2644adbff13674ec",
+      "original_sha256": "d1a819321e1a2428aa24c31ac359742b13de03cb5944f24d2644adbff13674ec"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-1/random_full/history.json",
+      "source": "runs/foundation-mirepnet/seed-1/random_full/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 7188,
+      "sha256": "f4c2250117fdc196aa2fdb1543795be0352a255468456c829c95a6f6a181a203",
+      "original_sha256": "f4c2250117fdc196aa2fdb1543795be0352a255468456c829c95a6f6a181a203"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-1/random_full/result.json",
+      "source": "runs/foundation-mirepnet/seed-1/random_full/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 5797,
+      "sha256": "b0068eefb6d32260b34756f03f18084dd397f2bced100e5274215a260c794365",
+      "original_sha256": "b0068eefb6d32260b34756f03f18084dd397f2bced100e5274215a260c794365"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-1/random_partial/history.json",
+      "source": "runs/foundation-mirepnet/seed-1/random_partial/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 7164,
+      "sha256": "60359051203b68bdff8bf57314ac0422aff340300dc4987c924f31385daeb5d1",
+      "original_sha256": "60359051203b68bdff8bf57314ac0422aff340300dc4987c924f31385daeb5d1"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-1/random_partial/result.json",
+      "source": "runs/foundation-mirepnet/seed-1/random_partial/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 2387,
+      "sha256": "e4a450e755d336ccb6eb06ed9ce24862f350c7fecdae430d4acdf3972f56ea87",
+      "original_sha256": "e4a450e755d336ccb6eb06ed9ce24862f350c7fecdae430d4acdf3972f56ea87"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-1/random_probe/history.json",
+      "source": "runs/foundation-mirepnet/seed-1/random_probe/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 200,
+      "sha256": "c0e3a168ed2ca34bbca8db4d71010bc656dad22e8917f4cfe0bcc54a60c4a3b9",
+      "original_sha256": "c0e3a168ed2ca34bbca8db4d71010bc656dad22e8917f4cfe0bcc54a60c4a3b9"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-1/random_probe/result.json",
+      "source": "runs/foundation-mirepnet/seed-1/random_probe/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 804,
+      "sha256": "39cc069a555cfedd003a9199465b259f21c4b9451dabec46d673c025e08d7f43",
+      "original_sha256": "39cc069a555cfedd003a9199465b259f21c4b9451dabec46d673c025e08d7f43"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-2/pretrained_full/history.json",
+      "source": "runs/foundation-mirepnet/seed-2/pretrained_full/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 7211,
+      "sha256": "98273d58f905569904d90c567866d0db26ea71d3dcc5898b38e9a8c211543136",
+      "original_sha256": "98273d58f905569904d90c567866d0db26ea71d3dcc5898b38e9a8c211543136"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-2/pretrained_full/result.json",
+      "source": "runs/foundation-mirepnet/seed-2/pretrained_full/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 5799,
+      "sha256": "643025206ac43d4f277a006d8cf5d7932417e5347112a0d93a8abed493aa22e2",
+      "original_sha256": "643025206ac43d4f277a006d8cf5d7932417e5347112a0d93a8abed493aa22e2"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-2/pretrained_partial/history.json",
+      "source": "runs/foundation-mirepnet/seed-2/pretrained_partial/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 7120,
+      "sha256": "c03b25c6b20c1c910d7f491b94c220e3e8547c4da5e71e1264469e7e9c9b551f",
+      "original_sha256": "c03b25c6b20c1c910d7f491b94c220e3e8547c4da5e71e1264469e7e9c9b551f"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-2/pretrained_partial/result.json",
+      "source": "runs/foundation-mirepnet/seed-2/pretrained_partial/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 2393,
+      "sha256": "c7c979ef68fa6f1322ec2db816072a728688eb68ae32990ca8035697f848d608",
+      "original_sha256": "c7c979ef68fa6f1322ec2db816072a728688eb68ae32990ca8035697f848d608"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-2/pretrained_probe/history.json",
+      "source": "runs/foundation-mirepnet/seed-2/pretrained_probe/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 201,
+      "sha256": "bfeb33477b629ca3059c2969d7fc6a8853929c6aa28770c3c5b0c2f2119b5f7c",
+      "original_sha256": "bfeb33477b629ca3059c2969d7fc6a8853929c6aa28770c3c5b0c2f2119b5f7c"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-2/pretrained_probe/result.json",
+      "source": "runs/foundation-mirepnet/seed-2/pretrained_probe/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 810,
+      "sha256": "d25b9e65c30f41edd974aa3d803fa5a855e331c83f942bb1b9a701e1ca8803bd",
+      "original_sha256": "d25b9e65c30f41edd974aa3d803fa5a855e331c83f942bb1b9a701e1ca8803bd"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-2/random_full/history.json",
+      "source": "runs/foundation-mirepnet/seed-2/random_full/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 7171,
+      "sha256": "47fc7f1fed85a7cf01abfbc16b5050cdaeaff616c6c445102766cbb25a14361e",
+      "original_sha256": "47fc7f1fed85a7cf01abfbc16b5050cdaeaff616c6c445102766cbb25a14361e"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-2/random_full/result.json",
+      "source": "runs/foundation-mirepnet/seed-2/random_full/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 5794,
+      "sha256": "ba78a771764421a75fe03556438208dcdeab397d067163174003b1a40707b660",
+      "original_sha256": "ba78a771764421a75fe03556438208dcdeab397d067163174003b1a40707b660"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-2/random_partial/history.json",
+      "source": "runs/foundation-mirepnet/seed-2/random_partial/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 7213,
+      "sha256": "5df7c799ec5d9035b08141a1df949b5a8330225cce1cf56ad92ccdda09e3dc0c",
+      "original_sha256": "5df7c799ec5d9035b08141a1df949b5a8330225cce1cf56ad92ccdda09e3dc0c"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-2/random_partial/result.json",
+      "source": "runs/foundation-mirepnet/seed-2/random_partial/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 2387,
+      "sha256": "db077f752b1033d41e2394ec5d339090b4b4e3e2a0f3e334bf06738dc2825254",
+      "original_sha256": "db077f752b1033d41e2394ec5d339090b4b4e3e2a0f3e334bf06738dc2825254"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-2/random_probe/history.json",
+      "source": "runs/foundation-mirepnet/seed-2/random_probe/history.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 201,
+      "sha256": "00fc849a3ee3927e6e26fea98cc84644cac0d1d969f6afaa578fdb6a8834d75c",
+      "original_sha256": "00fc849a3ee3927e6e26fea98cc84644cac0d1d969f6afaa578fdb6a8834d75c"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/seed-2/random_probe/result.json",
+      "source": "runs/foundation-mirepnet/seed-2/random_probe/result.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 806,
+      "sha256": "7ef579c419d4142d5a2ad85c55d9f5af171b9670540523f1a1b6eeb96e7b0439",
+      "original_sha256": "7ef579c419d4142d5a2ad85c55d9f5af171b9670540523f1a1b6eeb96e7b0439"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/summary.json",
+      "source": "runs/foundation-mirepnet/summary.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 5497,
+      "sha256": "0d28f17641521c385839b5150998475269997927fb9095033a26ed7d9521202b",
+      "original_sha256": "0d28f17641521c385839b5150998475269997927fb9095033a26ed7d9521202b"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/validation.csv",
+      "source": "runs/foundation-mirepnet/validation.csv",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 1472,
+      "sha256": "efff5429e4e25a2df3063cee1454e0e09e5b8ced5108c0bf5b064bbd578bfb55",
+      "original_sha256": "efff5429e4e25a2df3063cee1454e0e09e5b8ced5108c0bf5b064bbd578bfb55"
+    },
+    {
+      "path": "reports/vsFM/foundation-mirepnet/verification.json",
+      "source": "runs/foundation-mirepnet/verification.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 2631,
+      "sha256": "3a4b28d3da8d225db7a77272730aa9046b6e13327eb744cfea40ca5ff50d50eb",
+      "original_sha256": "3a4b28d3da8d225db7a77272730aa9046b6e13327eb744cfea40ca5ff50d50eb"
+    },
+    {
+      "path": "reports/vsFM/motion-dct-oracle/REPORT.md",
+      "source": "runs/motion-dct-oracle/REPORT.md",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 5077,
+      "sha256": "7d46ad1248036621a51ba61e1183a1bec25209f3719ae54b23db0add0308ac6c",
+      "original_sha256": "7d46ad1248036621a51ba61e1183a1bec25209f3719ae54b23db0add0308ac6c"
+    },
+    {
+      "path": "reports/vsFM/motion-dct-oracle/comparison.png",
+      "source": "runs/motion-dct-oracle/comparison.png",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 122920,
+      "sha256": "0e79e0ae923a08d205827c44fd39e9b193b3e513708a00025775f3e4815195fb",
+      "original_sha256": "0e79e0ae923a08d205827c44fd39e9b193b3e513708a00025775f3e4815195fb"
+    },
+    {
+      "path": "reports/vsFM/motion-dct-oracle/config.json",
+      "source": "runs/motion-dct-oracle/config.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 2723,
+      "sha256": "bcc6d03dfb4d020fc92a0a6b3b6fcdde1bddf8f98ad5382aaa00e9c61bd52009",
+      "original_sha256": "bcc6d03dfb4d020fc92a0a6b3b6fcdde1bddf8f98ad5382aaa00e9c61bd52009"
+    },
+    {
+      "path": "reports/vsFM/motion-dct-oracle/learning_curves.png",
+      "source": "runs/motion-dct-oracle/learning_curves.png",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 161640,
+      "sha256": "c84d8d84c132674556c2769297b33d4dd702077422db1b65489d9a0decbdf6a4",
+      "original_sha256": "c84d8d84c132674556c2769297b33d4dd702077422db1b65489d9a0decbdf6a4"
+    },
+    {
+      "path": "reports/vsFM/motion-dct-oracle/motion_examples.png",
+      "source": "runs/motion-dct-oracle/motion_examples.png",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 225899,
+      "sha256": "c33c7237fe43052a14f43fa211b0e891bc51857e4a87382346e358fa3f4e952f",
+      "original_sha256": "c33c7237fe43052a14f43fa211b0e891bc51857e4a87382346e358fa3f4e952f"
+    },
+    {
+      "path": "reports/vsFM/motion-dct-oracle/references.json",
+      "source": "runs/motion-dct-oracle/references.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 22202,
+      "sha256": "81b2ab008d260753ddd9158f3e56a0c1aa1f538b3f98bbac6c6b93315f597ba2",
+      "original_sha256": "81b2ab008d260753ddd9158f3e56a0c1aa1f538b3f98bbac6c6b93315f597ba2"
+    },
+    {
+      "path": "reports/vsFM/motion-dct-oracle/results.json",
+      "source": "runs/motion-dct-oracle/results.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 28466,
+      "sha256": "2d11d9e77599e685e3947cdb8fffaf212c0acf163af3b1c796e679252cf370f6",
+      "original_sha256": "2d11d9e77599e685e3947cdb8fffaf212c0acf163af3b1c796e679252cf370f6"
+    },
+    {
+      "path": "reports/vsFM/motion-dct-oracle/summary.json",
+      "source": "runs/motion-dct-oracle/summary.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 43258,
+      "sha256": "469e7bf9da6c190aae1b2bac712cbd400588d9a8a7fa020180fdb5ad8e114a10",
+      "original_sha256": "469e7bf9da6c190aae1b2bac712cbd400588d9a8a7fa020180fdb5ad8e114a10"
+    },
+    {
+      "path": "reports/vsFM/motion-dct-prior/REPORT.md",
+      "source": "runs/motion-dct-prior/REPORT.md",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 3021,
+      "sha256": "12c1ef51036f6b80a4df2e97cec96c1bf9d6a27df4d05555cd6dbe7501899917",
+      "original_sha256": "12c1ef51036f6b80a4df2e97cec96c1bf9d6a27df4d05555cd6dbe7501899917"
+    },
+    {
+      "path": "reports/vsFM/motion-dct-prior/config.json",
+      "source": "runs/motion-dct-prior/config.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 1322,
+      "sha256": "62e5e92d1406042619280470173fcfd75851467cc04f8f9c2b02bbb7e4d2a713",
+      "original_sha256": "62e5e92d1406042619280470173fcfd75851467cc04f8f9c2b02bbb7e4d2a713"
+    },
+    {
+      "path": "reports/vsFM/motion-dct-prior/results.json",
+      "source": "runs/motion-dct-prior/results.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 34019,
+      "sha256": "d1cf091897f0f3974fa9ede3f5d0e5b2969efcf214335108dff295f0b1d34dc4",
+      "original_sha256": "d1cf091897f0f3974fa9ede3f5d0e5b2969efcf214335108dff295f0b1d34dc4"
+    },
+    {
+      "path": "reports/vsFM/motion-dct-prior/validation_noise_sensitivity.json",
+      "source": "runs/motion-dct-prior/validation_noise_sensitivity.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 28456,
+      "sha256": "281dc467658afd93ef6e6a187894cf05d4d126d51cc4d999833c71a6406e1c84",
+      "original_sha256": "281dc467658afd93ef6e6a187894cf05d4d126d51cc4d999833c71a6406e1c84"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-conformer/REPORT.md",
+      "source": "runs/motion-joint-conformer/REPORT.md",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 4558,
+      "sha256": "07056db7cd535d1a3626f8c991be4e3ad6837997f9bbc56ebd34424b35f4727b",
+      "original_sha256": "07056db7cd535d1a3626f8c991be4e3ad6837997f9bbc56ebd34424b35f4727b"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-conformer/comparison.png",
+      "source": "runs/motion-joint-conformer/comparison.png",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 103457,
+      "sha256": "e1e3e525f2b1f964c77f9f4e381ea5dadd9c3adaa98ee3e35c02b6abcc045da6",
+      "original_sha256": "e1e3e525f2b1f964c77f9f4e381ea5dadd9c3adaa98ee3e35c02b6abcc045da6"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-conformer/config.json",
+      "source": "runs/motion-joint-conformer/config.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 2636,
+      "sha256": "82e0dfc9daac6e8d7243d436151fc69aa8abaa8e9c81f15df7d08203d9a7606c",
+      "original_sha256": "82e0dfc9daac6e8d7243d436151fc69aa8abaa8e9c81f15df7d08203d9a7606c"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-conformer/eeg_controls.png",
+      "source": "runs/motion-joint-conformer/eeg_controls.png",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 58337,
+      "sha256": "83b58f3306725552408ff1846e6685fe05facfea93ea87dae3b1d4f2986be700",
+      "original_sha256": "83b58f3306725552408ff1846e6685fe05facfea93ea87dae3b1d4f2986be700"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-conformer/learning_curves.png",
+      "source": "runs/motion-joint-conformer/learning_curves.png",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 395071,
+      "sha256": "654d659ba0f8ff2e8c6fa6305b9de91691f170e7321a48048d67066a3e87e569",
+      "original_sha256": "654d659ba0f8ff2e8c6fa6305b9de91691f170e7321a48048d67066a3e87e569"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-conformer/motion_trajectories.png",
+      "source": "runs/motion-joint-conformer/motion_trajectories.png",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 747108,
+      "sha256": "fcba536e9c5058fc5082bb38e08fd89e351fa1a8b78061b20ea4b6e5009f4efb",
+      "original_sha256": "fcba536e9c5058fc5082bb38e08fd89e351fa1a8b78061b20ea4b6e5009f4efb"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-conformer/results.json",
+      "source": "runs/motion-joint-conformer/results.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 319370,
+      "sha256": "5eb8f224567e228289cb6501222f1499c84283ce3cde47108f933d108528210e",
+      "original_sha256": "5eb8f224567e228289cb6501222f1499c84283ce3cde47108f933d108528210e"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-conformer/runtime.json",
+      "source": "runs/motion-joint-conformer/runtime.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 507,
+      "sha256": "5077c5d26436bc5acd908092b949c2f64e2667ef944298200dc0fcf0b8e5cdd4",
+      "original_sha256": "5077c5d26436bc5acd908092b949c2f64e2667ef944298200dc0fcf0b8e5cdd4"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-conformer/selection.json",
+      "source": "runs/motion-joint-conformer/selection.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 5210,
+      "sha256": "35799daedcfb111b4ae720b37b801b40f43632a8ef2b9f13dd3f8e13ade3c9c5",
+      "original_sha256": "35799daedcfb111b4ae720b37b801b40f43632a8ef2b9f13dd3f8e13ade3c9c5"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-conformer/summary.json",
+      "source": "runs/motion-joint-conformer/summary.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 11848,
+      "sha256": "0ad0e497028ad60b0a07be8b1e6bdcf6fb9a858146424c76b3bf736648f14ce1",
+      "original_sha256": "0ad0e497028ad60b0a07be8b1e6bdcf6fb9a858146424c76b3bf736648f14ce1"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-fusion/REPORT.md",
+      "source": "runs/motion-joint-fusion/REPORT.md",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 7138,
+      "sha256": "f0514c9724f2f8ca15ef8b37ebef838b80ba9b8aa739e458f2ef6475187194e3",
+      "original_sha256": "f0514c9724f2f8ca15ef8b37ebef838b80ba9b8aa739e458f2ef6475187194e3"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-fusion/comparison.png",
+      "source": "runs/motion-joint-fusion/comparison.png",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 103639,
+      "sha256": "746e39ee64b412f9c6bcd7adbb3f4e3395af09b2a6f4ee20fda1a3ea1b86132b",
+      "original_sha256": "746e39ee64b412f9c6bcd7adbb3f4e3395af09b2a6f4ee20fda1a3ea1b86132b"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-fusion/config.json",
+      "source": "runs/motion-joint-fusion/config.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 3550,
+      "sha256": "8f3853434ae13d393f61d737098f914ce0c2d1f6cc665da406db7c1e5ea55772",
+      "original_sha256": "8f3853434ae13d393f61d737098f914ce0c2d1f6cc665da406db7c1e5ea55772"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-fusion/eeg_controls.png",
+      "source": "runs/motion-joint-fusion/eeg_controls.png",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 62756,
+      "sha256": "718c32c51ba09a8aad31366214dd1374157901275e8df958196da25f1db9d4a9",
+      "original_sha256": "718c32c51ba09a8aad31366214dd1374157901275e8df958196da25f1db9d4a9"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-fusion/initialization.json",
+      "source": "runs/motion-joint-fusion/initialization.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 542,
+      "sha256": "61a415e7c5b0e4a897e62249301261fee03e532f431028ce29cffeb126b57b3e",
+      "original_sha256": "61a415e7c5b0e4a897e62249301261fee03e532f431028ce29cffeb126b57b3e"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-fusion/learning_curves.png",
+      "source": "runs/motion-joint-fusion/learning_curves.png",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 478793,
+      "sha256": "958763ec77c6c5d8567f86c0f47bd90bb11a93789422faa650c721ccc7fe4373",
+      "original_sha256": "958763ec77c6c5d8567f86c0f47bd90bb11a93789422faa650c721ccc7fe4373"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-fusion/motion_probe.json",
+      "source": "runs/motion-joint-fusion/motion_probe.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 12535,
+      "sha256": "6d4b71d29859acb9e4d0daee0b1e33fc62bdef09ba2eba8a1918bf7665c50851",
+      "original_sha256": "6d4b71d29859acb9e4d0daee0b1e33fc62bdef09ba2eba8a1918bf7665c50851"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-fusion/motion_trajectories.png",
+      "source": "runs/motion-joint-fusion/motion_trajectories.png",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 837049,
+      "sha256": "b073353635637e3cbecfffc463f93ab8de20bd6b58b92f4a8bf21a81b37e4e53",
+      "original_sha256": "b073353635637e3cbecfffc463f93ab8de20bd6b58b92f4a8bf21a81b37e4e53"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-fusion/results.json",
+      "source": "runs/motion-joint-fusion/results.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 424288,
+      "sha256": "3471100636a886cfb4d2e543432963c9d9e0812de05bdd647568e0ca3a68fff7",
+      "original_sha256": "3471100636a886cfb4d2e543432963c9d9e0812de05bdd647568e0ca3a68fff7"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-fusion/selection.json",
+      "source": "runs/motion-joint-fusion/selection.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 2604,
+      "sha256": "0d9a3fd62cb65f66e8ab09b65a2e01e617ea7619600372abf456a3a70b01bbae",
+      "original_sha256": "0d9a3fd62cb65f66e8ab09b65a2e01e617ea7619600372abf456a3a70b01bbae"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-fusion/summary.json",
+      "source": "runs/motion-joint-fusion/summary.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 23647,
+      "sha256": "b479a20b6871652673196d823028a46f9662aba5115285b11a8dc28ac942d708",
+      "original_sha256": "b479a20b6871652673196d823028a46f9662aba5115285b11a8dc28ac942d708"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-fusion/training_audit.json",
+      "source": "runs/motion-joint-fusion/training_audit.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 291,
+      "sha256": "1eefdca5382b059f275339df3b605e52f02d48f301620f674b14fb50e3dd0236",
+      "original_sha256": "1eefdca5382b059f275339df3b605e52f02d48f301620f674b14fb50e3dd0236"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-marginal/REPORT.md",
+      "source": "runs/motion-joint-marginal/REPORT.md",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 5670,
+      "sha256": "859657612a3e157bff63481d908150f3dcd556de95ff11889064ab7d8a7d97a0",
+      "original_sha256": "a7f9757e43da66d52dd71c386cb4feae088ecb42969e32e94fecfdbf6e954807"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-marginal/calibration.json",
+      "source": "runs/motion-joint-marginal/calibration.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 792,
+      "sha256": "6a546b40664a6999cbd18bd1694f349819a9e15e244c55f841dbd9f7bd410960",
+      "original_sha256": "6a546b40664a6999cbd18bd1694f349819a9e15e244c55f841dbd9f7bd410960"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-marginal/comparison.png",
+      "source": "runs/motion-joint-marginal/comparison.png",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 56455,
+      "sha256": "6a1c8fc6220625f86861c73dea60ba1d9291ca64acb30e5ffa45f8cfbb083c5d",
+      "original_sha256": "6a1c8fc6220625f86861c73dea60ba1d9291ca64acb30e5ffa45f8cfbb083c5d"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-marginal/recommendation.json",
+      "source": "runs/motion-joint-marginal/recommendation.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 84,
+      "sha256": "9b9874e72b30dfda1ab1c2ca13c9f717ee06662c3341265bf18b35c1ebdf5924",
+      "original_sha256": "9b9874e72b30dfda1ab1c2ca13c9f717ee06662c3341265bf18b35c1ebdf5924"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-marginal/replication_decision.json",
+      "source": "runs/motion-joint-marginal/replication_decision.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 366,
+      "sha256": "d2f81ad4229e1281eec9ba721b1437d35edfa81f8d787b5ae7b874ccf4c6e027",
+      "original_sha256": "d2f81ad4229e1281eec9ba721b1437d35edfa81f8d787b5ae7b874ccf4c6e027"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-marginal/summary.json",
+      "source": "runs/motion-joint-marginal/summary.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 290675,
+      "sha256": "6e5f4b046320dec3420c2fa0a0ee0d033b1efeb09f8cfd8561dacd2e41c588e0",
+      "original_sha256": "6e5f4b046320dec3420c2fa0a0ee0d033b1efeb09f8cfd8561dacd2e41c588e0"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-marginal/validation.csv",
+      "source": "runs/motion-joint-marginal/validation.csv",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 1496,
+      "sha256": "cae9619a52984066cfadde1d37cae5153890652e0c0d1f90d11c42567831e531",
+      "original_sha256": "cae9619a52984066cfadde1d37cae5153890652e0c0d1f90d11c42567831e531"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-marginal/verification.json",
+      "source": "runs/motion-joint-marginal/verification.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 1038,
+      "sha256": "7ab7c0fbc1f8bfffb67fba950ea0d4012947ff74b5dacba7b03aba7c7f36f1f4",
+      "original_sha256": "7ab7c0fbc1f8bfffb67fba950ea0d4012947ff74b5dacba7b03aba7c7f36f1f4"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/REPORT.md",
+      "source": "runs/motion-joint-strong/REPORT.md",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 5771,
+      "sha256": "21fb803d6097ea51bfa852ce97d62c6eaf68352e31166e4abce14828863d359a",
+      "original_sha256": "d6ee3add70015d558846e1084aaff7c809b942c3a1e48e872e46b233cedb3f40"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/completion.json",
+      "source": "runs/motion-joint-strong/completion.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 107,
+      "sha256": "570263f41aeb1f936e3173783d034f867da09fe51d99befdc8807af5535e04e8",
+      "original_sha256": "570263f41aeb1f936e3173783d034f867da09fe51d99befdc8807af5535e04e8"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/conditional_diversity.csv",
+      "source": "runs/motion-joint-strong/conditional_diversity.csv",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 6311,
+      "sha256": "860bef53b6d5ec54381f648144af47081317fe806c51e4f60348b9fa2f11841b",
+      "original_sha256": "860bef53b6d5ec54381f648144af47081317fe806c51e4f60348b9fa2f11841b"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/inference/REPORT.md",
+      "source": "runs/motion-joint-strong/inference/REPORT.md",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 1703,
+      "sha256": "a69ead4852468986702417899dda50b5967d09ad5c72bc46632f4fe2448de99b",
+      "original_sha256": "a69ead4852468986702417899dda50b5967d09ad5c72bc46632f4fe2448de99b"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/inference/protocol.json",
+      "source": "runs/motion-joint-strong/inference/protocol.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 958,
+      "sha256": "a46a336e17b490e792f51fa64998d20e4127f765a493ccd1dbc675ee998e5d56",
+      "original_sha256": "a46a336e17b490e792f51fa64998d20e4127f765a493ccd1dbc675ee998e5d56"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/inference/results.json",
+      "source": "runs/motion-joint-strong/inference/results.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 2689,
+      "sha256": "bf09cb7c852f0b62827041510959613a1ab890080f326d765cd13f17b0f58ce8",
+      "original_sha256": "bf09cb7c852f0b62827041510959613a1ab890080f326d765cd13f17b0f58ce8"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/inference/test_seed0_argmax.json",
+      "source": "runs/motion-joint-strong/inference/test_seed0_argmax.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 4853,
+      "sha256": "63f89b18db8a09017f0ffd5a613d347e89a97aa849f8a501d443cf841a41deab",
+      "original_sha256": "63f89b18db8a09017f0ffd5a613d347e89a97aa849f8a501d443cf841a41deab"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/inference/test_seed0_sample.json",
+      "source": "runs/motion-joint-strong/inference/test_seed0_sample.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 4849,
+      "sha256": "70e6fc1b56a99d3dff248f68ee718d9eb6512407d066c7b88804178a7405a521",
+      "original_sha256": "70e6fc1b56a99d3dff248f68ee718d9eb6512407d066c7b88804178a7405a521"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/inference/test_seed1_argmax.json",
+      "source": "runs/motion-joint-strong/inference/test_seed1_argmax.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 4848,
+      "sha256": "7509196df9b78d8f06097b2da9e2511c8eaa126554a53e76f1c6190d02cc4bc0",
+      "original_sha256": "7509196df9b78d8f06097b2da9e2511c8eaa126554a53e76f1c6190d02cc4bc0"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/inference/test_seed1_sample.json",
+      "source": "runs/motion-joint-strong/inference/test_seed1_sample.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 4849,
+      "sha256": "229f22ad58515f14ba9c8821196d62504a0cfc201b36752cc6b73c151e937d36",
+      "original_sha256": "229f22ad58515f14ba9c8821196d62504a0cfc201b36752cc6b73c151e937d36"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/inference/test_seed2_argmax.json",
+      "source": "runs/motion-joint-strong/inference/test_seed2_argmax.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 4851,
+      "sha256": "2db6eb94665d0dc8def67e64325c670c13dfca7dd61683b6a105816ab7508402",
+      "original_sha256": "2db6eb94665d0dc8def67e64325c670c13dfca7dd61683b6a105816ab7508402"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/inference/test_seed2_sample.json",
+      "source": "runs/motion-joint-strong/inference/test_seed2_sample.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 4864,
+      "sha256": "1338d53102b21ad6a8da3f65e1db817f8e5b58b03f185bd99ec4ab29a0c91639",
+      "original_sha256": "1338d53102b21ad6a8da3f65e1db817f8e5b58b03f185bd99ec4ab29a0c91639"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/inference/val_seed0_argmax.json",
+      "source": "runs/motion-joint-strong/inference/val_seed0_argmax.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 4812,
+      "sha256": "899cee4f2182e83d629979826b941a0cdf176ecf9b1053468e4dfea0adaeecf6",
+      "original_sha256": "899cee4f2182e83d629979826b941a0cdf176ecf9b1053468e4dfea0adaeecf6"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/inference/val_seed0_sample.json",
+      "source": "runs/motion-joint-strong/inference/val_seed0_sample.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 4783,
+      "sha256": "b68d3692f8dd9f5b7509252bc6f75f4a43782222be92972410dd832716c6e2b3",
+      "original_sha256": "b68d3692f8dd9f5b7509252bc6f75f4a43782222be92972410dd832716c6e2b3"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/inference/val_seed1_argmax.json",
+      "source": "runs/motion-joint-strong/inference/val_seed1_argmax.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 4824,
+      "sha256": "820ea54ec68a8591e8f76f42de524097da9ace30f6c21c39cfec6710b55e7ab6",
+      "original_sha256": "820ea54ec68a8591e8f76f42de524097da9ace30f6c21c39cfec6710b55e7ab6"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/inference/val_seed1_sample.json",
+      "source": "runs/motion-joint-strong/inference/val_seed1_sample.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 4820,
+      "sha256": "71b91d86319bb0cd0a08d746001e8a04cc5c2309382246cafea1553b2a6c912b",
+      "original_sha256": "71b91d86319bb0cd0a08d746001e8a04cc5c2309382246cafea1553b2a6c912b"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/inference/val_seed2_argmax.json",
+      "source": "runs/motion-joint-strong/inference/val_seed2_argmax.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 4792,
+      "sha256": "2ca0d74de191094386e3734c1f3869f36baf869550d8e88e808fe56cbc2103ba",
+      "original_sha256": "2ca0d74de191094386e3734c1f3869f36baf869550d8e88e808fe56cbc2103ba"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/inference/val_seed2_sample.json",
+      "source": "runs/motion-joint-strong/inference/val_seed2_sample.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 4832,
+      "sha256": "04ac84b621805638b873846b03ff502c87cb0d4e290c995ca03ed8dff4c7c3e0",
+      "original_sha256": "04ac84b621805638b873846b03ff502c87cb0d4e290c995ca03ed8dff4c7c3e0"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/inference/validation_selection.json",
+      "source": "runs/motion-joint-strong/inference/validation_selection.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 1425,
+      "sha256": "f050e6124870df78858f87bdb03d2f67657145b4f34f1896ce9bfbfe6f778022",
+      "original_sha256": "f050e6124870df78858f87bdb03d2f67657145b4f34f1896ce9bfbfe6f778022"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/joint_validation.csv",
+      "source": "runs/motion-joint-strong/joint_validation.csv",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 503,
+      "sha256": "9b9f06b09c1876461a1aa37a08a09360253a78f899bb792f732f4d8f827d15a0",
+      "original_sha256": "9b9f06b09c1876461a1aa37a08a09360253a78f899bb792f732f4d8f827d15a0"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/joint_validation.png",
+      "source": "runs/motion-joint-strong/joint_validation.png",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 53901,
+      "sha256": "20c94e318150c392f73d458e4ed93813c9cb0cec8e70d2fa7835656c5b142f43",
+      "original_sha256": "20c94e318150c392f73d458e4ed93813c9cb0cec8e70d2fa7835656c5b142f43"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/recommendation.json",
+      "source": "runs/motion-joint-strong/recommendation.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 337,
+      "sha256": "580a90219204d3a1c4af7f13072439d9041bac43c321cb411b7332783d81c2ad",
+      "original_sha256": "580a90219204d3a1c4af7f13072439d9041bac43c321cb411b7332783d81c2ad"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/summary.json",
+      "source": "runs/motion-joint-strong/summary.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 175478,
+      "sha256": "0d444c9bf7ca4bb72600325ed954e322110dceeb1e296296d5013a1c2ad76613",
+      "original_sha256": "0d444c9bf7ca4bb72600325ed954e322110dceeb1e296296d5013a1c2ad76613"
+    },
+    {
+      "path": "reports/vsFM/motion-joint-strong/verification.json",
+      "source": "runs/motion-joint-strong/verification.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 1169,
+      "sha256": "00499242f0323ba77d4a335593a943a6698e0562fc9ca171d6837975dffc05b6",
+      "original_sha256": "00499242f0323ba77d4a335593a943a6698e0562fc9ca171d6837975dffc05b6"
+    },
+    {
+      "path": "reports/vsFM/team-final-reproduction/artifacts/REPORT.md",
+      "source": "runs/team-final-reproduction/artifacts/REPORT.md",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 11492,
+      "sha256": "00a52792adef56db356b4bfaeeffe673986f26dc701a646294a3a57092d0358d",
+      "original_sha256": "25270c28170cb5cf2753f53d7947fb1a3c91af5f5251d767208c2ca152b44bc8"
+    },
+    {
+      "path": "reports/vsFM/team-final-reproduction/artifacts/baseline_protocol.json",
+      "source": "runs/team-final-reproduction/artifacts/baseline_protocol.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 603,
+      "sha256": "d07313364558a460d35c2bc4f2952bd9b2c41430a960056cf85ce977e3500d22",
+      "original_sha256": "d07313364558a460d35c2bc4f2952bd9b2c41430a960056cf85ce977e3500d22"
+    },
+    {
+      "path": "reports/vsFM/team-final-reproduction/artifacts/conditional_diversity_test.csv",
+      "source": "runs/team-final-reproduction/artifacts/conditional_diversity_test.csv",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 14444,
+      "sha256": "4ae9c31595ffe2aeb96719a151a2e9f569ffa255bd6292ac1abf2a0ec46ac8ed",
+      "original_sha256": "4ae9c31595ffe2aeb96719a151a2e9f569ffa255bd6292ac1abf2a0ec46ac8ed"
+    },
+    {
+      "path": "reports/vsFM/team-final-reproduction/artifacts/conditional_diversity_val.csv",
+      "source": "runs/team-final-reproduction/artifacts/conditional_diversity_val.csv",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 14146,
+      "sha256": "fb6dd7593f1fb2fd9dcd02ed9e2cdc0ede159e06e904b444a6b639d4ce8aab5c",
+      "original_sha256": "fb6dd7593f1fb2fd9dcd02ed9e2cdc0ede159e06e904b444a6b639d4ce8aab5c"
+    },
+    {
+      "path": "reports/vsFM/team-final-reproduction/artifacts/eeg_baseline.json",
+      "source": "runs/team-final-reproduction/artifacts/eeg_baseline.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 14312,
+      "sha256": "ec03d432096e715b769d64e00939ab49114c9963a1e6377cfd2c58b9e3c0a007",
+      "original_sha256": "ec03d432096e715b769d64e00939ab49114c9963a1e6377cfd2c58b9e3c0a007"
+    },
+    {
+      "path": "reports/vsFM/team-final-reproduction/artifacts/eeg_confusion.png",
+      "source": "runs/team-final-reproduction/artifacts/eeg_confusion.png",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 115278,
+      "sha256": "3ee71a67c54d756bd91851e6fc8555cebefdc97ff69deed4dc10e18eb9204e7e",
+      "original_sha256": "3ee71a67c54d756bd91851e6fc8555cebefdc97ff69deed4dc10e18eb9204e7e"
+    },
+    {
+      "path": "reports/vsFM/team-final-reproduction/artifacts/eeg_decoding.png",
+      "source": "runs/team-final-reproduction/artifacts/eeg_decoding.png",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 87918,
+      "sha256": "8a6917af373939ba3c30c339992eca18ca672c345a02f63bc1b65a31e4955e13",
+      "original_sha256": "8a6917af373939ba3c30c339992eca18ca672c345a02f63bc1b65a31e4955e13"
+    },
+    {
+      "path": "reports/vsFM/team-final-reproduction/artifacts/generator_protocol.json",
+      "source": "runs/team-final-reproduction/artifacts/generator_protocol.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 2087,
+      "sha256": "32f7a00cccee985c083e787286f3546b98a7afbc572f38639115b9e3546b9684",
+      "original_sha256": "32f7a00cccee985c083e787286f3546b98a7afbc572f38639115b9e3546b9684"
+    },
+    {
+      "path": "reports/vsFM/team-final-reproduction/artifacts/generator_test_quality.png",
+      "source": "runs/team-final-reproduction/artifacts/generator_test_quality.png",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 150112,
+      "sha256": "015ac265a87ff95ccda1ec3cb1fad29c1a9ddd66f10f521f9b580419216a0b00",
+      "original_sha256": "015ac265a87ff95ccda1ec3cb1fad29c1a9ddd66f10f521f9b580419216a0b00"
+    },
+    {
+      "path": "reports/vsFM/team-final-reproduction/artifacts/generator_val_quality.png",
+      "source": "runs/team-final-reproduction/artifacts/generator_val_quality.png",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 153577,
+      "sha256": "5d67baa6675189b02a59303392015096e627cee3a7a60ff96897cabec527639a",
+      "original_sha256": "5d67baa6675189b02a59303392015096e627cee3a7a60ff96897cabec527639a"
+    },
+    {
+      "path": "reports/vsFM/team-final-reproduction/artifacts/manifest.json",
+      "source": "runs/team-final-reproduction/artifacts/manifest.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 3380,
+      "sha256": "65a58888153dea007e59186b33f26ce94d7223d14e7ffaf50e23dedff9dc1ead",
+      "original_sha256": "65a58888153dea007e59186b33f26ce94d7223d14e7ffaf50e23dedff9dc1ead"
+    },
+    {
+      "path": "reports/vsFM/team-final-reproduction/artifacts/per_class_metrics.csv",
+      "source": "runs/team-final-reproduction/artifacts/per_class_metrics.csv",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 12938,
+      "sha256": "846fca693bf93ac4509c4947936d7d2e2b0d9f286ed47592d3a2dfcc748bae85",
+      "original_sha256": "846fca693bf93ac4509c4947936d7d2e2b0d9f286ed47592d3a2dfcc748bae85"
+    },
+    {
+      "path": "reports/vsFM/team-final-reproduction/artifacts/per_model_metrics.csv",
+      "source": "runs/team-final-reproduction/artifacts/per_model_metrics.csv",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 4422,
+      "sha256": "57483d167e42f7ff22168b7244eded5c36e58ea9e6c1289996594931c9e61ef9",
+      "original_sha256": "57483d167e42f7ff22168b7244eded5c36e58ea9e6c1289996594931c9e61ef9"
+    },
+    {
+      "path": "reports/vsFM/team-final-reproduction/artifacts/summary.json",
+      "source": "runs/team-final-reproduction/artifacts/summary.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 134337,
+      "sha256": "0dbd50dc2a63d9a246974dc8614dbdc72fa6667b8808b8245f76818fec1e3480",
+      "original_sha256": "0dbd50dc2a63d9a246974dc8614dbdc72fa6667b8808b8245f76818fec1e3480"
+    },
+    {
+      "path": "reports/vsFM/team-final-reproduction/artifacts/verification.json",
+      "source": "runs/team-final-reproduction/artifacts/verification.json",
+      "group": "recorded reports, tables, protocols and figures",
+      "bytes": 1559,
+      "sha256": "7a489eb7892dcec9c2727bb9013acda3bbf3c4fc0fe3d234805a4f3692a3c138",
+      "original_sha256": "7a489eb7892dcec9c2727bb9013acda3bbf3c4fc0fe3d234805a4f3692a3c138"
+    },
+    {
+      "path": "tests/test_dct_oracle.py",
+      "source": "tests/test_dct_oracle.py",
+      "group": "invariant and regression tests",
+      "bytes": 4134,
+      "sha256": "0edc9c140deee694c2a19f2202ad8a4e8627d518e8da70ddba8e0965a306e7b5",
+      "original_sha256": "0edc9c140deee694c2a19f2202ad8a4e8627d518e8da70ddba8e0965a306e7b5"
+    },
+    {
+      "path": "tests/test_dct_prior.py",
+      "source": "tests/test_dct_prior.py",
+      "group": "invariant and regression tests",
+      "bytes": 1787,
+      "sha256": "9cecc120495a1d6c7fd848c49274d106c954bb755e9ea88c7460ba29e5257758",
+      "original_sha256": "9cecc120495a1d6c7fd848c49274d106c954bb755e9ea88c7460ba29e5257758"
+    },
+    {
+      "path": "tests/test_foundation_mirepnet.py",
+      "source": "tests/test_foundation_mirepnet.py",
+      "group": "invariant and regression tests",
+      "bytes": 3379,
+      "sha256": "6e67cc40c4ac6dcc6f09d9dbd9dcfa0bb548b4e958b05323366d411cf776e651",
+      "original_sha256": "6e67cc40c4ac6dcc6f09d9dbd9dcfa0bb548b4e958b05323366d411cf776e651"
+    },
+    {
+      "path": "tests/test_joint_fusion.py",
+      "source": "tests/test_joint_fusion.py",
+      "group": "invariant and regression tests",
+      "bytes": 6496,
+      "sha256": "19ceaf91487a73eef84fc240ec3a5401bb864a3b888f960f16e2e285207242b2",
+      "original_sha256": "19ceaf91487a73eef84fc240ec3a5401bb864a3b888f960f16e2e285207242b2"
+    },
+    {
+      "path": "tests/test_joint_learning.py",
+      "source": "tests/test_joint_learning.py",
+      "group": "invariant and regression tests",
+      "bytes": 4820,
+      "sha256": "5827f7ddda5ff502d9b76b32dff66eea46f1de5033158bc057e4982c1b6e89e9",
+      "original_sha256": "5827f7ddda5ff502d9b76b32dff66eea46f1de5033158bc057e4982c1b6e89e9"
+    },
+    {
+      "path": "tests/test_marginal_joint.py",
+      "source": "tests/test_marginal_joint.py",
+      "group": "invariant and regression tests",
+      "bytes": 5020,
+      "sha256": "068468fabf2ee87a8d18b02a2de9f136052ef4fdd2a1b46212949c712d560fa1",
+      "original_sha256": "068468fabf2ee87a8d18b02a2de9f136052ef4fdd2a1b46212949c712d560fa1"
+    },
+    {
+      "path": "tests/test_strong_joint.py",
+      "source": "tests/test_strong_joint.py",
+      "group": "invariant and regression tests",
+      "bytes": 4768,
+      "sha256": "702d9401f51e9a47a11490fb9d34681e2b040040d1c2bc8b27d243b726052d73",
+      "original_sha256": "702d9401f51e9a47a11490fb9d34681e2b040040d1c2bc8b27d243b726052d73"
+    },
+    {
+      "path": "tools/audit_team_generator.py",
+      "source": "tools/audit_team_generator.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 9768,
+      "sha256": "f24b9cf771f9b28082f11ea6c040dcd28cf5801895f4f994b38901929f2ede71",
+      "original_sha256": "f24b9cf771f9b28082f11ea6c040dcd28cf5801895f4f994b38901929f2ede71"
+    },
+    {
+      "path": "tools/fetch_mirepnet.py",
+      "source": "tools/fetch_mirepnet.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 1495,
+      "sha256": "ce9014be03844652176b04729a193398155dbfd57345f64910dac1d171c570cf",
+      "original_sha256": "ce9014be03844652176b04729a193398155dbfd57345f64910dac1d171c570cf"
+    },
+    {
+      "path": "tools/finetune_mirepnet.py",
+      "source": "tools/finetune_mirepnet.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 11190,
+      "sha256": "58c45fb7a57ddfd85cc530d4c91881184613f8eb5c92964756512bbc72eaba92",
+      "original_sha256": "58c45fb7a57ddfd85cc530d4c91881184613f8eb5c92964756512bbc72eaba92"
+    },
+    {
+      "path": "tools/foundation_mirepnet.py",
+      "source": "tools/foundation_mirepnet.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 10988,
+      "sha256": "b3965f39872f8cba242fc098bf5071d6a32257d3e3076571a669ae01eee0ba5d",
+      "original_sha256": "b3965f39872f8cba242fc098bf5071d6a32257d3e3076571a669ae01eee0ba5d"
+    },
+    {
+      "path": "tools/marginal_joint_baseline.py",
+      "source": "tools/marginal_joint_baseline.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 3392,
+      "sha256": "06a8a3ba6f8fdaa8e3e0d91ae69481c07ab55eaecd5100603f1e1ce0dd68b936",
+      "original_sha256": "06a8a3ba6f8fdaa8e3e0d91ae69481c07ab55eaecd5100603f1e1ce0dd68b936"
+    },
+    {
+      "path": "tools/marginal_joint_experiment.py",
+      "source": "tools/marginal_joint_experiment.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 17566,
+      "sha256": "9cc281e2c63f93c3777d18bf4892405090370175752642c244cf2e5285ecc52f",
+      "original_sha256": "9cc281e2c63f93c3777d18bf4892405090370175752642c244cf2e5285ecc52f"
+    },
+    {
+      "path": "tools/marginal_joint_model.py",
+      "source": "tools/marginal_joint_model.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 4629,
+      "sha256": "7a5946923fd517fa06dd24a00e90e33c213af057c6e41d3d3b61f0a3d3eef362",
+      "original_sha256": "7a5946923fd517fa06dd24a00e90e33c213af057c6e41d3d3b61f0a3d3eef362"
+    },
+    {
+      "path": "tools/marginal_joint_report.py",
+      "source": "tools/marginal_joint_report.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 13498,
+      "sha256": "9d5c40875e2fb4a96522b63186b92542c90719b32e45775b71f13afd6297223d",
+      "original_sha256": "9d5c40875e2fb4a96522b63186b92542c90719b32e45775b71f13afd6297223d"
+    },
+    {
+      "path": "tools/mirepnet_native.py",
+      "source": "tools/mirepnet_native.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 12050,
+      "sha256": "682358be491b0496c404caac6e1f5e078fa70a65c32351a5db3b0a77b8041d9d",
+      "original_sha256": "682358be491b0496c404caac6e1f5e078fa70a65c32351a5db3b0a77b8041d9d"
+    },
+    {
+      "path": "tools/mirepnet_native_report.py",
+      "source": "tools/mirepnet_native_report.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 13217,
+      "sha256": "8ccb79767ce9fe0985b0fb77fdc463c002fcff80c94db4fee3bc97b298a4e3a2",
+      "original_sha256": "8ccb79767ce9fe0985b0fb77fdc463c002fcff80c94db4fee3bc97b298a4e3a2"
+    },
+    {
+      "path": "tools/mirepnet_report.py",
+      "source": "tools/mirepnet_report.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 14799,
+      "sha256": "34bb65955ff1924d6df089f01488c608a9436356742b64e0dae718d51fef640d",
+      "original_sha256": "34bb65955ff1924d6df089f01488c608a9436356742b64e0dae718d51fef640d"
+    },
+    {
+      "path": "tools/reproduce_team_final.py",
+      "source": "tools/reproduce_team_final.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 10289,
+      "sha256": "462776f4b197b617ad1fe0a4eb8a6cfba7f556aba9b6c013a1ef5da4cd021b21",
+      "original_sha256": "462776f4b197b617ad1fe0a4eb8a6cfba7f556aba9b6c013a1ef5da4cd021b21"
+    },
+    {
+      "path": "tools/run_strong_followup.py",
+      "source": "tools/run_strong_followup.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 2569,
+      "sha256": "9560396c1cb3cf02ab5f77eee7eeb98adccb49f72c35e7ee1efef21f04342fc2",
+      "original_sha256": "9560396c1cb3cf02ab5f77eee7eeb98adccb49f72c35e7ee1efef21f04342fc2"
+    },
+    {
+      "path": "tools/run_vsfm_legacy.py",
+      "source": "tools/run_vsfm_legacy.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 970,
+      "sha256": "21b931e6cf619a876782d417975f8ec9bfb8a30caf1204b294a506b86f9e2516",
+      "original_sha256": "21b931e6cf619a876782d417975f8ec9bfb8a30caf1204b294a506b86f9e2516"
+    },
+    {
+      "path": "tools/sample_mirepnet.py",
+      "source": "tools/sample_mirepnet.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 1907,
+      "sha256": "b93863ab64ffd34114bde3990de3bc1de116905d6a6379f4ad4e7a510c00aca7",
+      "original_sha256": "b93863ab64ffd34114bde3990de3bc1de116905d6a6379f4ad4e7a510c00aca7"
+    },
+    {
+      "path": "tools/sample_strong_joint.py",
+      "source": "tools/sample_strong_joint.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 4655,
+      "sha256": "5c9c021c0e66a5cd22f6395346c11ede10fb4ce1e96d72db4f6e6871418abcbe",
+      "original_sha256": "5c9c021c0e66a5cd22f6395346c11ede10fb4ce1e96d72db4f6e6871418abcbe"
+    },
+    {
+      "path": "tools/sample_team_final.py",
+      "source": "tools/sample_team_final.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 4843,
+      "sha256": "80b8162ca35e33aa3e25694b999b27d4a38af1555034e7d9b6a3ef11291dcbd8",
+      "original_sha256": "80b8162ca35e33aa3e25694b999b27d4a38af1555034e7d9b6a3ef11291dcbd8"
+    },
+    {
+      "path": "tools/setup_vsfm_sources.py",
+      "source": "tools/setup_vsfm_sources.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 1024,
+      "sha256": "e8ae7912cc8ff27883a291d0d81616b2a0ae20dffaa9bf29267aa5566528fcaa",
+      "original_sha256": "e8ae7912cc8ff27883a291d0d81616b2a0ae20dffaa9bf29267aa5566528fcaa"
+    },
+    {
+      "path": "tools/strong_inference.py",
+      "source": "tools/strong_inference.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 9143,
+      "sha256": "128707bdbfe513eaa02dabdd69003345858b1b7ec2ddc90e9fd2a31111b27194",
+      "original_sha256": "128707bdbfe513eaa02dabdd69003345858b1b7ec2ddc90e9fd2a31111b27194"
+    },
+    {
+      "path": "tools/strong_joint_common.py",
+      "source": "tools/strong_joint_common.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 5144,
+      "sha256": "4f95d3a28199e84cd2069f9e609c806b3c8f57ad4ed7f3b22d222527c8601d53",
+      "original_sha256": "4f95d3a28199e84cd2069f9e609c806b3c8f57ad4ed7f3b22d222527c8601d53"
+    },
+    {
+      "path": "tools/strong_joint_experiment.py",
+      "source": "tools/strong_joint_experiment.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 22030,
+      "sha256": "f251021ad6e64caffc6ee26225981fa6a13061bf59ee31b2a75c0be731f39fd7",
+      "original_sha256": "f251021ad6e64caffc6ee26225981fa6a13061bf59ee31b2a75c0be731f39fd7"
+    },
+    {
+      "path": "tools/strong_joint_model.py",
+      "source": "tools/strong_joint_model.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 4293,
+      "sha256": "5117c11032d25a102f1077020bb38ab329651e3bc7e89703a8e623f7ddb24cd2",
+      "original_sha256": "5117c11032d25a102f1077020bb38ab329651e3bc7e89703a8e623f7ddb24cd2"
+    },
+    {
+      "path": "tools/strong_joint_report.py",
+      "source": "tools/strong_joint_report.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 16302,
+      "sha256": "095169c16393a03682b51590cfd12c100f645fc8d4ca67503ae4d7ff8a8a4861",
+      "original_sha256": "095169c16393a03682b51590cfd12c100f645fc8d4ca67503ae4d7ff8a8a4861"
+    },
+    {
+      "path": "tools/team_final_report.py",
+      "source": "tools/team_final_report.py",
+      "group": "current source and reproduction helpers",
+      "bytes": 28169,
+      "sha256": "880ca12517935afc22778fe1d13b0c146c1ebb10c47eaeb0ace2ebb0b489792f",
+      "original_sha256": "880ca12517935afc22778fe1d13b0c146c1ebb10c47eaeb0ace2ebb0b489792f"
+    }
+  ]
+}

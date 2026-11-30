@@ -1,0 +1,27 @@
+{
+  "source_commit": "4a807df5ba3a2675ef34c47fd38dfba96e212f51",
+  "classes": [
+    "rest",
+    "open_close",
+    "wrist_rotation",
+    "finger_tapping"
+  ],
+  "split": "CV reps 1-6, leave adjacent reps out; final fit reps 1-5, test reps 7-8, rep 6 gap",
+  "regularization_C": 0.03,
+  "action_bands": [
+    0,
+    1
+  ],
+  "drift_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "uncertainty": "whole-trial bootstrap; no independent-window CI",
+  "reproduction_note": "This test set was previously inspected by the team; this is not a fresh holdout."
+}

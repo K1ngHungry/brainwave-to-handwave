@@ -1,0 +1,54 @@
+{
+  "pairs": "data\\processed\\motion_pairs_midway.npz",
+  "checkpoint": "runs\\motion-joint-fusion\\selected_model.pt",
+  "probe": "runs\\motion-joint-fusion\\motion_probe.pt",
+  "out": "runs\\motion-dct-oracle",
+  "device": "auto",
+  "components": 12,
+  "variants": [
+    "flow",
+    "spectral_4",
+    "spectral_schedule"
+  ],
+  "seed": 0,
+  "epochs": 40,
+  "batch_size": 128,
+  "lr": 0.0003,
+  "aux_weight": 0.25,
+  "aux_batch": 16,
+  "draws": 4,
+  "eval_steps": 20,
+  "reference_steps": [
+    4,
+    20,
+    100
+  ],
+  "eval_seed": 100,
+  "validate_every": 5,
+  "threads": 4,
+  "sha256": {
+    "data\\processed\\motion_pairs_midway.npz": "b7bea0ccc05cf21259f523564fb8013f1dfb39135b1b0085885bf838e5dcadad",
+    "runs\\motion-joint-fusion\\selected_model.pt": "8c5c68e66bc4d1f60e9b4a8957acefcaffdaabf0b74897e656e234ccc26bb71d",
+    "runs\\motion-joint-fusion\\motion_probe.pt": "3f42d1c6a62fe267b2d62611ac2e0650584c70950b600449603b3da70d7b6fbd",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\dct_oracle.py": "ba892603a5f62e183baf64eca6d916bfe0799253bc36ed735a40d3ea98471186",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\dct_oracle_experiment.py": "f35eaa5388612bf8280ce59f801cf23d973911a6b0ffc6e2f281e9f13d60aa9a",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\joint_learning.py": "2359e98d4c497d571b78e51a74499e0e7ca69a79ff1d0a4f7b977366b77644e2",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\eeg_flow.py": "6402c27aa16c123f9c6e035e838c210c99403a365463557666b2c45b6183bfbd",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\metrics.py": "5f44f18e752f22b18aff02cc5153e949873aa2bf0bc84bf56845d538ea9a3b90",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\models.py": "d0185661123fb2170a37af8f5f2a870431adf4ceff27bfc56697438ae34c80b6",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\experiment.py": "29f7465af9dd9e0717ccfbb8993b8221ad0f0439c40254c9b4117bbbdf9d7abb",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\data.py": "d8c4af53932767c3d691c96828e709b35fc649b6e1e313a4a06a774ace342e88"
+  },
+  "versions": {
+    "torch": "2.14.0+cu130",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  },
+  "runtime": {
+    "python": "3.12.14 | packaged by conda-forge | (main, Aug 21 2026, 22:37:19) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "cuda",
+    "cuda": "13.0"
+  }
+}

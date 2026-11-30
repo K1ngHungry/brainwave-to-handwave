@@ -1,0 +1,7 @@
+{
+  "record_type": "retrospective_replication_decision_log",
+  "pilot_joint_expansion_screen_passed": false,
+  "reason_for_additional_seeds": "fixed-gate classification baseline improved in pilot; check downstream seed stability",
+  "replication_scope": "all four arms, same development cohort and shared pretrained initialization",
+  "confirmatory": false
+}

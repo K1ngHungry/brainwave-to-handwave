@@ -1,0 +1,8 @@
+{
+  "method": "pretrained_full",
+  "seed": 0,
+  "status": "exploratory development candidate",
+  "exceeds_matched_spectral_point": true,
+  "exceeds_previous_default_point": false,
+  "previous_default_preserved": true
+}

@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "unit_tests": 5,
+  "train_windows": 1895,
+  "validation_windows": 480,
+  "joint_test_windows": 0,
+  "generator_pretraining_steps": 45000,
+  "generator_frozen_A_B": true,
+  "C_trained_then_selected_epoch_zero": true,
+  "generation_gradient_to_encoder_verified": true,
+  "recommended_mode": "A",
+  "standalone_sampler_probabilities_match_saved_model": true,
+  "demonstration_contains_no_labels_or_motion": true,
+  "code_sha256": {
+    "run_strong_followup.py": "9560396c1cb3cf02ab5f77eee7eeb98adccb49f72c35e7ee1efef21f04342fc2",
+    "sample_strong_joint.py": "2900dbd450082e2629f7c8fd1772d6871b3bf087c6a2f0bc3f2d0cf44b1f79ee",
+    "strong_inference.py": "128707bdbfe513eaa02dabdd69003345858b1b7ec2ddc90e9fd2a31111b27194",
+    "strong_joint_common.py": "4f95d3a28199e84cd2069f9e609c806b3c8f57ad4ed7f3b22d222527c8601d53",
+    "strong_joint_experiment.py": "f251021ad6e64caffc6ee26225981fa6a13061bf59ee31b2a75c0be731f39fd7",
+    "strong_joint_model.py": "5117c11032d25a102f1077020bb38ab329651e3bc7e89703a8e623f7ddb24cd2",
+    "strong_joint_report.py": "095169c16393a03682b51590cfd12c100f645fc8d4ca67503ae4d7ff8a8a4861"
+  }
+}

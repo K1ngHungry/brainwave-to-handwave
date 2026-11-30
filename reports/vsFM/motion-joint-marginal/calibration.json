@@ -1,0 +1,35 @@
+{
+  "training_windows": 240,
+  "bins": [
+    {
+      "low": 1,
+      "high": 250,
+      "motion_teacher_accuracy": 0.9874999999999999,
+      "temperature": 0.0024029449559748173
+    },
+    {
+      "low": 251,
+      "high": 500,
+      "motion_teacher_accuracy": 0.9791666666666666,
+      "temperature": 0.006673453375697136
+    },
+    {
+      "low": 501,
+      "high": 750,
+      "motion_teacher_accuracy": 0.9625,
+      "temperature": 0.018753554672002792
+    },
+    {
+      "low": 751,
+      "high": 1000,
+      "motion_teacher_accuracy": 0.9833333333333334,
+      "temperature": 0.20657005906105042
+    }
+  ],
+  "selected": {
+    "low": 1,
+    "high": 250,
+    "motion_teacher_accuracy": 0.9874999999999999,
+    "temperature": 0.0024029449559748173
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "pairs": "data\\processed\\motion_pairs_midway.npz",
+  "encoder_checkpoint": "runs\\motion-midway-3label\\eeg_encoder_comparison_conformer.pt",
+  "flow_checkpoint": "runs\\motion-midway-3label\\eeg_method_comparison_action_flow.pt",
+  "out": "runs\\motion-joint-conformer",
+  "device": "auto",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "eval_seed": 100,
+  "epochs": 60,
+  "head_epochs": 40,
+  "head_warmup_lr": 0.001,
+  "encoder_lr": 1e-05,
+  "lr": 0.0003,
+  "ce_weights": [
+    0.1,
+    0.5
+  ],
+  "batch_size": 128,
+  "steps": 20,
+  "samples": 10,
+  "validation_samples": 4,
+  "validate_every": 10,
+  "threads": 4,
+  "device_resolved": "cuda",
+  "sha256": {
+    "data\\processed\\motion_pairs_midway.npz": "b7bea0ccc05cf21259f523564fb8013f1dfb39135b1b0085885bf838e5dcadad",
+    "runs\\motion-midway-3label\\eeg_encoder_comparison_conformer.pt": "b1c9cbdcd6a225a826125d6818d71685e872a8e8279d73407f26c82f4e08955a",
+    "runs\\motion-midway-3label\\eeg_method_comparison_action_flow.pt": "152813a9cc9c849829696773bb0df0a8d63f79428bd4b03fc60cc38f80da5711",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\joint_learning.py": "2359e98d4c497d571b78e51a74499e0e7ca69a79ff1d0a4f7b977366b77644e2",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\conformer_encoder.py": "2efb091f9cc1a105687bb1d931d21443a95db4a225a1c0148456ded2d6a69469",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\eeg_flow.py": "6402c27aa16c123f9c6e035e838c210c99403a365463557666b2c45b6183bfbd",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\eeg_guidance.py": "062ca488c018936483ff1c48c06217595c69e024115d43842d27d4d5fb45114e",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\models.py": "d0185661123fb2170a37af8f5f2a870431adf4ceff27bfc56697438ae34c80b6",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\metrics.py": "5f44f18e752f22b18aff02cc5153e949873aa2bf0bc84bf56845d538ea9a3b90",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\data.py": "d8c4af53932767c3d691c96828e709b35fc649b6e1e313a4a06a774ace342e88",
+    "C:\\Users\\25139\\.vscode\\Desktop\\brainwave-to-handwave-main\\motion_generation\\experiment.py": "29f7465af9dd9e0717ccfbb8993b8221ad0f0439c40254c9b4117bbbdf9d7abb"
+  },
+  "versions": {
+    "torch": "2.14.0+cu130",
+    "braindecode": "2.0.0",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  }
+}

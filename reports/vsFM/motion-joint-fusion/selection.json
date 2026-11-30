@@ -1,0 +1,79 @@
+{
+  "primary_metric": "movement_macro_accuracy",
+  "selected_aux_weight": 0.1,
+  "rule": "max validation movement macro; tie: four-class macro, lower MSE, smaller auxiliary weight",
+  "safeguards": {
+    "four_class_macro_tolerance": 0.0,
+    "relative_mse_tolerance": 0.05
+  },
+  "candidates": {
+    "0.05": {
+      "best_epoch": 20,
+      "validation": {
+        "task_macro_accuracy": 0.38660714285714287,
+        "movement_macro_accuracy": 0.39444444444444443,
+        "task_accuracy": 0.3807291666666667,
+        "mse_mean": 1.4490810029727619,
+        "mse_best": 1.0493620543732207,
+        "by_class": {
+          "rest": 0.3630952380952381,
+          "open_close": 0.38055555555555554,
+          "wrist_rotation": 0.41944444444444445,
+          "finger_tapping": 0.38333333333333336
+        },
+        "class_counts": {
+          "rest": 210,
+          "open_close": 90,
+          "wrist_rotation": 90,
+          "finger_tapping": 90
+        },
+        "flow_loss": 0.5757310708363851,
+        "eeg": {
+          "task_accuracy": 0.4708333333333333,
+          "task_macro_accuracy": 0.43571428571428567,
+          "movement_macro_accuracy": 0.3888888888888889,
+          "by_class": {
+            "rest": 0.5761904761904761,
+            "open_close": 0.3111111111111111,
+            "wrist_rotation": 0.4,
+            "finger_tapping": 0.45555555555555555
+          }
+        }
+      }
+    },
+    "0.1": {
+      "best_epoch": 10,
+      "validation": {
+        "task_macro_accuracy": 0.3551587301587302,
+        "movement_macro_accuracy": 0.40092592592592596,
+        "task_accuracy": 0.32083333333333336,
+        "mse_mean": 1.690480831748429,
+        "mse_best": 1.2233947812482349,
+        "by_class": {
+          "rest": 0.21785714285714286,
+          "open_close": 0.3388888888888889,
+          "wrist_rotation": 0.43333333333333335,
+          "finger_tapping": 0.4305555555555556
+        },
+        "class_counts": {
+          "rest": 210,
+          "open_close": 90,
+          "wrist_rotation": 90,
+          "finger_tapping": 90
+        },
+        "flow_loss": 0.625377877553304,
+        "eeg": {
+          "task_accuracy": 0.47708333333333336,
+          "task_macro_accuracy": 0.4376984126984127,
+          "movement_macro_accuracy": 0.38518518518518513,
+          "by_class": {
+            "rest": 0.5952380952380952,
+            "open_close": 0.3333333333333333,
+            "wrist_rotation": 0.36666666666666664,
+            "finger_tapping": 0.45555555555555555
+          }
+        }
+      }
+    }
+  }
+}

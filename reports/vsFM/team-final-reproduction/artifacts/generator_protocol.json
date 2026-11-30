@@ -1,0 +1,70 @@
+{
+  "locked_utc": "2026-11-29T02:48:58.514555+00:00",
+  "protocol": {
+    "source_commit": "4a807df5ba3a2675ef34c47fd38dfba96e212f51",
+    "training_seeds": [
+      0,
+      1,
+      2
+    ],
+    "origin": "independent retraining of the upstream implementation, not original teammate checkpoints",
+    "train_reps": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "validation_reps": [
+      6
+    ],
+    "test_reps": [
+      7,
+      8
+    ],
+    "optimizer_steps": 45000,
+    "regression_epochs": 100,
+    "ddim_steps": 50,
+    "draws": 10,
+    "batch_size": 1024,
+    "guidance": 1.0,
+    "temperature": 1.0,
+    "controls": [
+      "true_label_and_subject",
+      "eeg_belief_and_subject",
+      "subject_only"
+    ],
+    "references": [
+      "real_train_same_subject_class",
+      "real_train_same_subject"
+    ],
+    "sample_seed": "same as training seed; real references use seed 0",
+    "selection": "upstream best validation denoising loss; no quality-metric or test tuning",
+    "quality_gate": {
+      "oracle_movement_macro_min": 0.95,
+      "oracle_four_class_macro_min": 0.9,
+      "all_fingertip_amplitude_ratios": [
+        0.5,
+        2.0
+      ],
+      "all_palm_amplitude_ratios": [
+        0.5,
+        2.0
+      ],
+      "all_fingertip_diversity_ratios": [
+        0.5,
+        2.0
+      ],
+      "mean_movement_fingertip_frequency_mae_max_hz": 2.0,
+      "mean_movement_palm_frequency_mae_max_hz": 2.0
+    },
+    "limitations": [
+      "These heuristic gates assess distributional motion properties, not complete anatomical realism.",
+      "Frequency resolution is 1 Hz for these one-second clips.",
+      "Subjects occur in both training and evaluation; this does not test unseen people.",
+      "This test set was previously inspected by the team; it is not a fresh holdout.",
+      "Oracle input includes the true task and subject; its score is not EEG decoding accuracy.",
+      "No guidance or training hyperparameters will be chosen from this audit's test results."
+    ]
+  }
+}

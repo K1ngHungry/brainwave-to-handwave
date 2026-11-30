@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "model_checkpoints": 12,
+  "fine_tuning_seeds": 3,
+  "independent_pretraining_models": 1,
+  "joint_test_windows": 0,
+  "validation_windows": 480,
+  "frozen_gate_verified_all_models": true,
+  "non_adapter_G_parameters_unchanged": true,
+  "rest_and_no_EEG_embedding_preservation_atol": 2e-06,
+  "distinct_fine_tuned_weights_verified": true,
+  "sampler_matches_saved_encoder_predictions": true,
+  "old_sampler_compatibility_passed": true,
+  "code_sha256": {
+    "marginal_joint_baseline.py": "06a8a3ba6f8fdaa8e3e0d91ae69481c07ab55eaecd5100603f1e1ce0dd68b936",
+    "marginal_joint_experiment.py": "9cc281e2c63f93c3777d18bf4892405090370175752642c244cf2e5285ecc52f",
+    "marginal_joint_model.py": "7a5946923fd517fa06dd24a00e90e33c213af057c6e41d3d3b61f0a3d3eef362",
+    "marginal_joint_report.py": "9d5c40875e2fb4a96522b63186b92542c90719b32e45775b71f13afd6297223d",
+    "sample_strong_joint.py": "5c9c021c0e66a5cd22f6395346c11ede10fb4ce1e96d72db4f6e6871418abcbe"
+  },
+  "unit_tests_passed": 11
+}

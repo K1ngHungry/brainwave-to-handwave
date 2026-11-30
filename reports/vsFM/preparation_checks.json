@@ -1,0 +1,58 @@
+{
+  "scope": "branch preparation; no training or remote mutation",
+  "tests": [
+    {
+      "file": "test_joint_learning.py",
+      "tests": 6,
+      "exit_code": 0,
+      "seconds": 13.594000000000051
+    },
+    {
+      "file": "test_joint_fusion.py",
+      "tests": 8,
+      "exit_code": 0,
+      "seconds": 12.563000000000102
+    },
+    {
+      "file": "test_dct_oracle.py",
+      "tests": 6,
+      "exit_code": 0,
+      "seconds": 10.014999999999418
+    },
+    {
+      "file": "test_dct_prior.py",
+      "tests": 3,
+      "exit_code": 0,
+      "seconds": 9.75
+    },
+    {
+      "file": "test_strong_joint.py",
+      "tests": 5,
+      "exit_code": 0,
+      "seconds": 10.563000000000102
+    },
+    {
+      "file": "test_marginal_joint.py",
+      "tests": 6,
+      "exit_code": 0,
+      "seconds": 9.811999999999898
+    },
+    {
+      "file": "test_foundation_mirepnet.py",
+      "tests": 5,
+      "exit_code": 0,
+      "seconds": 11.0
+    }
+  ],
+  "compiled_python_files": 54,
+  "selected_file_hashes_verified": 220,
+  "passed_tests": 39,
+  "all_tests_passed": true,
+  "raw_data_or_new_weights_in_source_manifest": false,
+  "base_commit": "b18908bfa8288d607b07d6478345b2e0f0759170",
+  "existing_teammate_files_preserved": 87,
+  "new_files": 226,
+  "only_additions": true,
+  "all_report_links_resolve": true,
+  "staged_payload_hashes_verified": 220
+}

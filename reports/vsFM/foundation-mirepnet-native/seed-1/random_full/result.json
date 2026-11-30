@@ -1,0 +1,13 @@
+{
+  "seed": 1,
+  "mode": "random_full",
+  "selected_epoch": 6,
+  "metrics": {
+    "actions": 0.3592592592592592,
+    "conditions": 0.38412698412698415,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 15.767509460449219
+  },
+  "elapsed_seconds": 14.64388190000318,
+  "checkpoint_sha256": "1f9b56ec81636da12ac6febcdc92aef44d6d487a07cb9808963fbd2d743d6210"
+}

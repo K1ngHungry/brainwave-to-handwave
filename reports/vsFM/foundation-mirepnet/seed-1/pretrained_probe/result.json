@@ -1,0 +1,27 @@
+{
+  "seed": 1,
+  "mode": "pretrained_probe",
+  "selected_epoch": 0,
+  "metrics": {
+    "actions": 0.3037037037037037,
+    "conditions": 0.34523809523809523,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 4.625514507293701
+  },
+  "initial_metrics": {
+    "actions": 0.3037037037037037,
+    "conditions": 0.34523809523809523,
+    "rest_vs_movement": 0.7386243386243386,
+    "action_cross_entropy": 4.625514507293701
+  },
+  "elapsed_seconds": 0.0837427000515163,
+  "trainable_parameters": 7710,
+  "trainable_names": [
+    "weight",
+    "bias"
+  ],
+  "frozen_parameters_and_buffers_unchanged": true,
+  "trained_parameter_delta": 0.0,
+  "selected_parameter_delta": 0.0,
+  "checkpoint_sha256": "8b5d7b19d60c1af631b6719ca7ad259cde3be44e501f41b88c3c696d87b60b01"
+}
