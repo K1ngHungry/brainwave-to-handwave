@@ -80,6 +80,9 @@ model instead of the EEG one (the default, `eeg`). `--init-from` reuses an
 existing checkpoint's EEGNet and regression, and `--save-every N` adds epoch
 snapshots. Checkpoints record their condition, so `evaluate` and `sample` feed
 the matching input.
+The trained checkpoints are committed as `models_none.pt` and
+`models_label.pt`; copy them to `$R/none/models.pt` and `$R/label/models.pt`
+to skip training.
 
 ```bash
 R=runs/diffusion
