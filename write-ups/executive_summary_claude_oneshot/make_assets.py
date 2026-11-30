@@ -4,7 +4,7 @@ Run from the project root, after the analyses that write the results:
 
     uv run python -m motion_generation.eeg_limits      # runs/eeg-limits/results.json
     uv run python -m motion_generation.oracle          # runs/oracle/results.json, clips.npz
-    uv run python write-ups/executive_summary/make_assets.py
+    uv run python write-ups/executive_summary_claude_oneshot/make_assets.py
 """
 
 import json
