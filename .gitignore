@@ -29,5 +29,7 @@ write-ups/**/*.out
 write-ups/**/*.bbl
 write-ups/**/*.blg
 write-ups/**/*.toc
+write-ups/**/*.nav
+write-ups/**/*.snm
 
 logs/
