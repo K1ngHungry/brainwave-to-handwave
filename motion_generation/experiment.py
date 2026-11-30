@@ -17,6 +17,7 @@ from .models import EEGEncoder, MotionDenoiser, MotionDiffusion, MotionRegressor
 
 
 DEFAULT_RUN = Path("runs/motion-midway-3label")
+CONDITIONS = ("eeg", "none", "label")
 
 
 def load_pairs(path):
@@ -54,7 +55,7 @@ def batches(first, second, batch_size, shuffle=False):
     return DataLoader(TensorDataset(first, second), batch_size=batch_size, shuffle=shuffle)
 
 
-def fit(model, name, train, val, loss, epochs, lr, device):
+def fit(model, name, train, val, loss, epochs, lr, device, on_epoch=None):
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr)
     best = float("inf")
     best_state = None
@@ -88,6 +89,8 @@ def fit(model, name, train, val, loss, epochs, lr, device):
         if epoch == 1 or epoch % 10 == 0 or epoch == epochs:
             print(f"{name} {epoch:>3}/{epochs}: train {train_total / len(train.dataset):.4f}"
                   f"  val {val_loss:.4f}  best {best:.4f}", flush=True)
+        if on_epoch is not None:
+            on_epoch(epoch, model)
     model.load_state_dict(best_state)
     return best_state
 
@@ -98,11 +101,33 @@ def encode(encoder, x, batch_size, device):
     return torch.cat([encoder.encode(batch.to(device)).cpu() for batch in x.split(batch_size)])
 
 
-def make_models():
+def make_models(condition="eeg"):
     encoder = EEGEncoder()
     regression = MotionRegressor(encoder.feature_dim)
-    denoiser = MotionDenoiser(encoder.feature_dim)
+    denoiser = MotionDenoiser(len(CLASS_NAMES) if condition == "label" else encoder.feature_dim)
     return encoder, regression, denoiser
+
+
+def diffusion_condition(condition, features, labels, denoiser):
+    """The diffusion model's input for each window: EEG features, the one-hot class, or the null token."""
+    if condition == "label":
+        return F.one_hot(torch.as_tensor(labels).long(), len(CLASS_NAMES)).float()
+    if condition == "none":
+        return denoiser.null_condition.detach().cpu().expand(len(features), -1).clone()
+    return features
+
+
+def save_checkpoint(path, pairs, condition, encoder_state, regression_state, diffusion_state):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save({"protocol": PROTOCOL_NAME, "encoder_classes": list(MOVEMENT_CLASSES), "condition": condition,
+                "encoder": encoder_state,
+                "regression": regression_state, "diffusion": diffusion_state,
+                "motion_mean": torch.from_numpy(pairs["motion_mean"]),
+                "motion_scale": torch.from_numpy(pairs["motion_scale"])}, path)
+
+
+def cpu_state(model):
+    return {key: value.detach().cpu().clone() for key, value in model.state_dict().items()}
 
 
 def train(args, pairs, device):
@@ -123,8 +148,9 @@ def train(args, pairs, device):
     if (counts == 0).any():
         raise ValueError(f"EEGNet training requires all {len(MOVEMENT_CLASSES)} executed movements")
     class_weight = counts.sum() / (len(counts) * counts)
-    encoder, regression, denoiser = (model.to(device) for model in make_models())
+    encoder, regression, denoiser = (model.to(device) for model in make_models(args.condition))
     schedule = MotionDiffusion().to(device)
+    train_dropout, val_dropout = (1.0, 1.0) if args.condition == "none" else (0.1, 0.0)
 
     def encoder_loss(model, x, label, _rng):
         return (F.cross_entropy(model(x), label, reduction="none") * class_weight[label]).mean()
@@ -132,31 +158,43 @@ def train(args, pairs, device):
     def regression_loss(model, features, motion, _rng):
         return motion_loss(model(features), motion, args.velocity_weight)
 
-    def diffusion_loss(model, features, motion, rng):
-        return schedule.loss(model, motion, features, velocity_weight=args.velocity_weight,
-                             condition_dropout=0.1 if model.training else 0.0, generator=rng)
+    def diffusion_loss(model, condition, motion, rng):
+        return schedule.loss(model, motion, condition, velocity_weight=args.velocity_weight,
+                             condition_dropout=train_dropout if model.training else val_dropout, generator=rng)
 
-    encoder_state = fit(encoder, "EEGNet (three movements)",
-                        batches(x_train[move_train], encoder_train_labels, args.batch_size, True),
-                        batches(x_val[move_val], encoder_val_labels, args.batch_size), encoder_loss,
-                        args.encoder_epochs, args.lr, device)
+    if args.init_from is None:
+        encoder_state = fit(encoder, "EEGNet (three movements)",
+                            batches(x_train[move_train], encoder_train_labels, args.batch_size, True),
+                            batches(x_val[move_val], encoder_val_labels, args.batch_size), encoder_loss,
+                            args.encoder_epochs, args.lr, device)
+    else:
+        # Keep the frozen EEGNet and regression baseline of an earlier run and train only the diffusion model.
+        encoder, regression, _ = load_models(args.init_from, pairs, device)
+        encoder_state, regression_state = cpu_state(encoder), cpu_state(regression)
+        print(f"Reusing EEGNet and regression from {args.init_from}", flush=True)
     encoder.requires_grad_(False)
     # The frozen encoder supplies features for both rest and movement windows.
     c_train = encode(encoder, x_train, args.batch_size, device)
     c_val = encode(encoder, x_val, args.batch_size, device)
     train_loader = batches(c_train, y_train, args.batch_size, True)
     val_loader = batches(c_val, y_val, args.batch_size)
-    regression_state = fit(regression, "Regression", train_loader, val_loader, regression_loss,
-                           args.regression_epochs, args.lr, device)
-    diffusion_state = fit(denoiser, "Diffusion", train_loader, val_loader, diffusion_loss,
-                          args.diffusion_epochs, args.lr, device)
+    if args.init_from is None:
+        regression_state = fit(regression, "Regression", train_loader, val_loader, regression_loss,
+                               args.regression_epochs, args.lr, device)
+    if args.condition == "label":
+        n_classes = len(CLASS_NAMES)
+        train_loader = batches(F.one_hot(train_labels, n_classes).float(), y_train, args.batch_size, True)
+        val_loader = batches(F.one_hot(val_labels, n_classes).float(), y_val, args.batch_size)
 
-    args.checkpoint.parent.mkdir(parents=True, exist_ok=True)
-    torch.save({"protocol": PROTOCOL_NAME, "encoder_classes": list(MOVEMENT_CLASSES),
-                "encoder": encoder_state,
-                "regression": regression_state, "diffusion": diffusion_state,
-                "motion_mean": torch.from_numpy(pairs["motion_mean"]),
-                "motion_scale": torch.from_numpy(pairs["motion_scale"])}, args.checkpoint)
+    def snapshot(epoch, model):
+        if args.save_every and epoch % args.save_every == 0:
+            path = args.checkpoint.with_name(f"{args.checkpoint.stem}_epoch{epoch}{args.checkpoint.suffix}")
+            save_checkpoint(path, pairs, args.condition, encoder_state, regression_state, cpu_state(model))
+
+    diffusion_state = fit(denoiser, f"Diffusion ({args.condition})", train_loader, val_loader, diffusion_loss,
+                          args.diffusion_epochs, args.lr, device, on_epoch=snapshot)
+
+    save_checkpoint(args.checkpoint, pairs, args.condition, encoder_state, regression_state, diffusion_state)
     print(f"Saved {args.checkpoint}")
 
 
@@ -169,11 +207,21 @@ def load_models(path, pairs, device):
     for key in ("motion_mean", "motion_scale"):
         if not np.array_equal(weights[key].numpy(), pairs[key]):
             raise ValueError("The checkpoint and paired dataset have different motion normalization")
-    encoder, regression, denoiser = make_models()
+    encoder, regression, denoiser = make_models(checkpoint_condition(path, weights))
     for model, key in ((encoder, "encoder"), (regression, "regression"), (denoiser, "diffusion")):
         model.load_state_dict(weights[key])
         model.to(device).eval()
     return encoder, regression, denoiser
+
+
+def checkpoint_condition(path, weights=None):
+    """The diffusion condition a checkpoint was trained with. Checkpoints from before the option are EEG."""
+    if weights is None:
+        weights = torch.load(path, map_location="cpu", weights_only=True)
+    condition = weights.get("condition", "eeg")
+    if condition not in CONDITIONS:
+        raise ValueError(f"Unknown diffusion condition {condition!r} in {path}")
+    return condition
 
 
 @torch.no_grad()
@@ -199,17 +247,19 @@ def evaluate(args, pairs, device):
     if not train_mask.any():
         raise ValueError("No training windows for the motion classifier")
     encoder, regression, denoiser = load_models(args.checkpoint, pairs, device)
+    condition = checkpoint_condition(args.checkpoint)
     x = torch.from_numpy(pairs["x"][test_mask]).float()
     features = encode(encoder, x, args.batch_size, device)
     target = pairs["y"][test_mask]
     labels = pairs["label"][test_mask]
+    diffusion_input = diffusion_condition(condition, features, labels, denoiser)
     classifier = fit_motion_classifier(pairs["y"][train_mask], pairs["label"][train_mask])
     regression_clips = torch.cat([regression(batch.to(device)).cpu() for batch in features.split(args.batch_size)])
     metric_args = (target, labels, pairs["motion_mean"], pairs["motion_scale"], classifier)
     results = {
         "protocol": PROTOCOL_NAME, "eeg_band_hz": EEG_BAND,
         "motion_features_per_frame": MOTION_DIM, "class_names": CLASS_NAMES,
-        "encoder_classes": MOVEMENT_CLASSES,
+        "encoder_classes": MOVEMENT_CLASSES, "diffusion_condition": condition,
         "test_windows": len(target), "seed": args.seed,
         "ddim_steps": args.steps, "diffusion_samples_per_window": args.samples,
         "regression": evaluate_motion(regression_clips.numpy(), *metric_args),
@@ -217,7 +267,7 @@ def evaluate(args, pairs, device):
     }
     for guidance in args.guidance:
         print(f"Evaluating DDIM guidance {guidance:g}", flush=True)
-        clips = sample_diffusion(denoiser, features, guidance, args, device)
+        clips = sample_diffusion(denoiser, diffusion_input, guidance, args, device)
         results["diffusion"][str(guidance)] = evaluate_motion(clips, *metric_args)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -239,11 +289,13 @@ def sample(args, pairs, device):
 
     encoder, regression, denoiser = load_models(args.checkpoint, pairs, device)
     features = encode(encoder, torch.from_numpy(pairs["x"][index:index + 1]).float(), args.batch_size, device)
+    diffusion_input = diffusion_condition(checkpoint_condition(args.checkpoint), features,
+                                          pairs["label"][index:index + 1], denoiser)
 
     def physical(clip):
         return clip * pairs["motion_scale"] + pairs["motion_mean"]
 
-    guided = [sample_diffusion(denoiser, features, w, args, device)[0] for w in args.guidance]
+    guided = [sample_diffusion(denoiser, diffusion_input, w, args, device)[0] for w in args.guidance]
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("wb") as output:
         np.savez_compressed(output, window=index, subject=pairs["subject"][index], rep=pairs["rep"][index],
@@ -285,6 +337,13 @@ def main():
     trainer.add_argument("--diffusion-epochs", type=positive_int, default=200)
     trainer.add_argument("--lr", type=float, default=3e-4)
     trainer.add_argument("--velocity-weight", type=nonnegative_float, default=1.0)
+    trainer.add_argument("--condition", choices=CONDITIONS, default="eeg",
+                         help="Diffusion input: EEG features (default), none (unconditional control), "
+                              "or label (true class, an upper bound)")
+    trainer.add_argument("--init-from", type=Path,
+                         help="Reuse this checkpoint's EEGNet and regression; train only the diffusion model")
+    trainer.add_argument("--save-every", type=positive_int,
+                         help="Also save a full checkpoint every N diffusion epochs (<checkpoint>_epochN.pt)")
 
     sampling = argparse.ArgumentParser(add_help=False)
     sampling.add_argument("--samples", type=positive_int, default=10, help="Diffusion samples per EEG window")
@@ -299,6 +358,8 @@ def main():
     args = parser.parse_args()
     if args.command == "train" and (not np.isfinite(args.lr) or args.lr <= 0):
         parser.error("--lr must be finite and positive")
+    if args.command == "train" and args.init_from and args.init_from.resolve() == args.checkpoint.resolve():
+        parser.error("--init-from and --checkpoint must differ so the source checkpoint is not overwritten")
     if args.command != "train" and args.steps > 1000:
         parser.error("--steps cannot exceed the 1000 training diffusion steps")
     torch.manual_seed(args.seed)

@@ -72,6 +72,26 @@ Pass `--device cpu` to run without CUDA. For a short execution check, set
 when comparing models. Use `--pairs` for a different paired archive and
 `--checkpoint` for a different model file.
 
+### Comparing conditions
+
+`train --condition none|label` trains an unconditioned or true-label diffusion
+model instead of the EEG one (the default, `eeg`). `--init-from` reuses an
+existing checkpoint's EEGNet and regression, and `--save-every N` adds epoch
+snapshots. Checkpoints record their condition, so `evaluate` and `sample` feed
+the matching input.
+
+```bash
+R=runs/diffusion
+mkdir -p $R/eeg && cp motion_generation/models.pt $R/eeg/models.pt
+for c in none label; do
+  uv run python -m motion_generation.experiment train --condition $c \
+      --init-from $R/eeg/models.pt --checkpoint $R/$c/models.pt --save-every 25
+done
+for c in eeg none label; do
+  uv run python -m motion_generation.experiment evaluate --checkpoint $R/$c/models.pt --out $R/$c/metrics.json
+done
+```
+
 ## Midway results
 
 The seed-0 run reused the cleaned FIFs for 10 participants. Pairing retained
