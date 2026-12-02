@@ -6,10 +6,12 @@ Run from the project root, after the analyses that write the results:
     uv run python -m motion_generation.oracle          # runs/oracle/results.json
     # runs/diffusion/{eeg,none,label}[-seed1,-seed2]/metrics.json and label/sample_<action>.npz:
     # see "Comparing conditions" in motion_generation/README.md
+    # runs/diffusion/label[-seed1,-seed2]/regression_label.{json,pt}: motion_generation/true_condition_regression.py
     uv run python write-ups/executive_summary/make_assets.py
 """
 
 import json
+import sys
 from glob import glob
 from pathlib import Path
 
@@ -21,6 +23,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE.parents[1]))  # the project root, for the motion_generation package
 FIGURES, TABLES = HERE / "figures", HERE / "tables"
 BLUE, ORANGE, INK, MUTED, GRID = "#2a78d6", "#eb6834", "#0b0b0b", "#6b6a66", "#dddcd7"
 plt.rcParams.update({
@@ -150,6 +153,20 @@ def movement(clip, kind, measured):
     return values(clip) - values(measured).mean(axis=0)
 
 
+def true_condition_regression(sample):
+    """The clip that regression given the true condition alone predicts for a sample's window, in physical units."""
+    import torch
+    from motion_generation.data import CLASS_NAMES
+    from motion_generation.models import MotionRegressor
+
+    model = MotionRegressor(len(CLASS_NAMES))
+    model.load_state_dict(torch.load(DIFFUSION / "label" / "regression_label.pt", weights_only=True))
+    scale = torch.load(DIFFUSION / "label" / "models.pt", map_location="cpu", weights_only=True)
+    with torch.no_grad():
+        clip = model(torch.eye(len(CLASS_NAMES))[[int(sample["label"])]])[0].numpy()
+    return clip * scale["motion_scale"].numpy() + scale["motion_mean"].numpy()
+
+
 def figure_generator(out=None, size=(7.0, 1.6)):
     fig, axes = plt.subplots(1, 3, figsize=size)
     time = np.arange(30) / 30
@@ -162,7 +179,7 @@ def figure_generator(out=None, size=(7.0, 1.6)):
         for d, draw in enumerate(sample["diffusion"][0][:3]):
             ax.plot(time, movement(draw, kind, measured) @ axis, color=BLUE, linewidth=0.9, alpha=0.85,
                     label="diffusion (3 draws)" if d == 0 else None)
-        ax.plot(time, movement(sample["regression"], kind, measured) @ axis, color=ORANGE, linewidth=1.4, label="regression")
+        ax.plot(time, movement(true_condition_regression(sample), kind, measured) @ axis, color=ORANGE, linewidth=1.4, label="regression")
         ax.plot(time, movement(measured, kind, measured) @ axis, color=INK, linewidth=1.4, label="measured")
         ax.set_title(f"({'abc'[i]}) {title}")
         ax.set_xlabel("time (s)")
@@ -200,7 +217,8 @@ def table_generator():
     eeg = runs(str(DIFFUSION / "eeg"))
     none = runs(str(DIFFUSION / "none*"))
     label = runs(str(DIFFUSION / "label*"))
-    assert len(none) == len(label) == 3, "expected three seeds of the unconditioned and true-condition models"
+    assert len(none) == len(label) == len(runs(str(DIFFUSION / "label*"), "regression_label.json")) == 3, \
+        "expected three seeds of the unconditioned and true-condition models"
     real = limits["decoding"]["hand_motion"]["accuracy"]
 
     def header(text):
@@ -211,6 +229,8 @@ def table_generator():
             motion_row("Regression, EEG features", eeg, lambda r: r["regression"]),
             motion_row("Diffusion, EEG features", eeg, lambda r: r["diffusion"]["1.0"]),
             motion_row("Diffusion, no condition", none, lambda r: r["diffusion"]["0.0"]),
+            motion_row("Regression, true condition", runs(str(DIFFUSION / "label*"), "regression_label.json"),
+                       lambda r: r["regression"]),
             motion_row("Diffusion, true condition", label, lambda r: r["diffusion"]["1.0"]),
             motion_row("Diffusion, true condition, $w{=}2$", label, lambda r: r["diffusion"]["2.0"]),
             "\\midrule", header("Generator is given the true condition and the participant"),
