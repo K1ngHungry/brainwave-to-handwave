@@ -1,32 +1,32 @@
-\documentclass[border=4pt]{standalone}
+\documentclass[border=2pt]{standalone}
 \usepackage{times}
 \usepackage{amsmath,amsfonts}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,calc}
 \begin{document}
 \begin{tikzpicture}[
-  font=\footnotesize, >={Stealth[length=2mm]},
-  box/.style={draw, rounded corners=2pt, align=center, minimum height=7mm, inner sep=3pt},
+  font=\small, >={Stealth[length=2mm]},
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, inner sep=3pt},
   data/.style={box, fill=gray!12},
   model/.style={box, fill=blue!8},
-  node distance=4mm and 5mm]
+  node distance=3mm and 7mm]
 \node[data] (eeg) {EEG window $X$\\$32\times256$ (1\,s)};
 \node[model, right=of eeg] (dec) {EEG decoder\\(band power)};
-\node[data, below=5mm of dec] (c) {condition $c$: probabilities\\of rest and three actions};
-\node[data, left=of c] (true) {true condition\\(one-hot)};
-\node[model, below=9mm of c, xshift=-21mm] (reg) {Regression\\$g_\psi$};
-\node[model, below=9mm of c, xshift=6mm] (dif) {Diffusion\\denoiser $D_\theta$};
-\node[data, below=of reg] (yreg) {one clip $\hat Y$};
-\node[data, below=of dif] (ydif) {samples $\hat Y^{(1..K)}$};
-\node[data, below=6mm of $(yreg)!0.5!(ydif)$] (eval) {compare to measured motion $Y$\\$30\times19$ (fingertips + palm)};
+\node[data, right=of dec] (c) {condition $c$\\(rest or action)};
+\node[data, below=3mm of dec] (true) {true condition (E1)};
+\node[model, right=13mm of c, yshift=6.5mm] (reg) {Regression $g_\psi$};
+\node[model, right=13mm of c, yshift=-6.5mm] (dif) {Diffusion $D_\theta$};
+\node[data, right=of reg] (yreg) {one clip $\hat Y$};
+\node[data, right=of dif] (ydif) {$K$ clips $\hat Y^{(k)}$};
+\node[data, right=7mm of $(yreg.east)!0.5!(ydif.east)$] (eval) {measured\\motion $Y$\\$30\times19$};
 \draw[->] (eeg) -- (dec);
 \draw[->] (dec) -- (c);
-\draw[->, dashed] (true) -- node[above]{\scriptsize or} (c);
-\draw[->] (c) -- node[left, pos=0.45]{\scriptsize $c$} (reg);
-\draw[->] (c) -- node[right, pos=0.45]{\scriptsize $c$ or $\emptyset$} (dif);
+\draw[->, dashed] (true) -| (c);
+\draw[->] (c.east) -- ++(3.5mm,0) |- (reg);
+\draw[->] (c.east) -- ++(3.5mm,0) |- node[above, pos=0.78]{\scriptsize $c$ or $\emptyset$} (dif);
 \draw[->] (reg) -- (yreg);
 \draw[->] (dif) -- (ydif);
-\draw[->] (yreg) -- (eval);
-\draw[->] (ydif) -- (eval);
+\draw[<->] (yreg.east) -- (eval);
+\draw[<->] (ydif.east) -- (eval);
 \end{tikzpicture}
 \end{document}

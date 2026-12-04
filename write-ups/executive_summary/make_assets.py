@@ -3,7 +3,6 @@
 Run from the project root, after the analyses that write the results:
 
     uv run python -m motion_generation.eeg_limits      # runs/eeg-limits/results.json
-    uv run python -m motion_generation.oracle          # runs/oracle/results.json
     # runs/diffusion/{eeg,none,label}[-seed1,-seed2]/metrics.json and label/sample_<action>.npz:
     # see "Comparing conditions" in motion_generation/README.md
     # runs/diffusion/label[-seed1,-seed2]/regression_label.{json,pt}: motion_generation/true_condition_regression.py
@@ -37,8 +36,6 @@ plt.rcParams.update({
 })
 
 limits = json.loads(Path("runs/eeg-limits/results.json").read_text())
-oracle = json.loads(Path("runs/oracle/results.json").read_text())
-SEEDS = oracle["seeds"]
 DIFFUSION = Path("runs/diffusion")
 ACTIONS = (("open_close", "fingers", "Open/close", "fingertip motion (cm)"),
            ("wrist_rotation", "palm", "Wrist rotation", "palm rotation (deg)"),
@@ -125,7 +122,7 @@ EEG_PANELS = {"information": (_panel_information, 1.05), "participants": (_panel
               "learning": (_panel_learning, 0.95)}
 
 
-def figure_eeg(out=None, size=(7.0, 1.7), panels=("information", "participants", "learning")):
+def figure_eeg(out=None, size=(3.4, 1.9), panels=("participants", "learning")):
     """`out`, `size` (inches) and `panels` let the poster build a narrower copy, in which the same fonts print larger."""
     fig, axes = plt.subplots(1, len(panels), figsize=size,
                              gridspec_kw={"width_ratios": [EEG_PANELS[name][1] for name in panels]})
@@ -213,7 +210,7 @@ def motion_row(name, entries, get):
 
 
 def table_generator():
-    """E1. First block: the denoiser conditioned on the condition alone. Second: with a participant code."""
+    """E1: the denoiser conditioned on the condition alone."""
     eeg = runs(str(DIFFUSION / "eeg"))
     none = runs(str(DIFFUSION / "none*"))
     label = runs(str(DIFFUSION / "label*"))
@@ -221,23 +218,15 @@ def table_generator():
         "expected three seeds of the unconditioned and true-condition models"
     real = limits["decoding"]["hand_motion"]["accuracy"]
 
-    def header(text):
-        return f"\\multicolumn{{9}}{{@{{}}l}}{{\\emph{{{text}}}}} \\\\"
-
     rows = [f"Real test clips & {pct(real['conditions'])} & {pct(real['rest_vs_movement'])} & -- & -- & -- & 1.00 & 1.00 & 1.00 \\\\",
-            "\\midrule", header("Generator is given the condition only"),
+            "\\midrule",
             motion_row("Regression, EEG features", eeg, lambda r: r["regression"]),
             motion_row("Diffusion, EEG features", eeg, lambda r: r["diffusion"]["1.0"]),
             motion_row("Diffusion, no condition", none, lambda r: r["diffusion"]["0.0"]),
             motion_row("Regression, true condition", runs(str(DIFFUSION / "label*"), "regression_label.json"),
                        lambda r: r["regression"]),
             motion_row("Diffusion, true condition", label, lambda r: r["diffusion"]["1.0"]),
-            motion_row("Diffusion, true condition, $w{=}2$", label, lambda r: r["diffusion"]["2.0"]),
-            "\\midrule", header("Generator is given the true condition and the participant"),
-            motion_row("Regression", SEEDS, lambda s: s["regression_true"]),
-            motion_row("Diffusion", SEEDS, lambda s: s["diffusion_true"]["1.0"]),
-            motion_row("Ten real clips, same participant and condition", SEEDS, lambda s: s["real_same_condition"]),
-            motion_row("Ten real clips, same participant, any condition", SEEDS, lambda s: s["real_any_condition"])]
+            motion_row("Diffusion, true condition, $w{=}2$", label, lambda r: r["diffusion"]["2.0"])]
     (TABLES / "generator.tex").write_text("\n".join(rows) + "\n")
     spread = np.std([r["diffusion"]["1.0"]["task_macro_accuracy"] for r in label], ddof=1)
     print(f"true condition, w=1: four-condition consistency std over seeds {100 * spread:.1f}")
@@ -245,16 +234,14 @@ def table_generator():
 
 def table_decoding():
     d = limits["decoding"]
-    info = limits["information"]
     rows = []
-    for name, key in (("Hand motion", "hand_motion"), ("EEG, our decoder", "belief"), ("EEG, two-stage", "two_stage")):
+    for name, key in (("Hand motion", "hand_motion"), ("EEG, our decoder", "belief")):
         a, se = d[key]["accuracy"], d[key]["se"]
-        bits = info[key]["conditions"]
         rows.append(f"{name} & {pct(a['rest_vs_movement'], se['rest_vs_movement'])} & {pct(a['actions'], se['actions'])} & "
-                    f"{pct(a['conditions'], se['conditions'])} & {bits['bits']:.2f}{{\\scriptsize\\,$\\pm$\\,{bits['se']:.2f}}} \\\\")
+                    f"{pct(a['conditions'], se['conditions'])} \\\\")
     m = d["midway_eegnet_features"]
-    rows.append(f"EEG, midway features & {pct(m['rest_vs_movement'])} & -- & {pct(m['conditions'])} & -- \\\\")
-    rows.append(f"Chance & 50.0 & 33.3 & 25.0 & 0 of {info['belief']['conditions']['entropy']:.2f} \\\\")
+    rows.append(f"EEG, midway features & {pct(m['rest_vs_movement'])} & -- & {pct(m['conditions'])} \\\\")
+    rows.append("Chance & 50.0 & 33.3 & 25.0 \\\\")
     (TABLES / "decoding.tex").write_text("\n".join(rows) + "\n")
 
 
@@ -263,9 +250,7 @@ def table_generation():
     midway = runs("runs/motion-midway-3label")
     belief = runs("runs/motion-belief") + runs("runs/motion-belief-seed*")
     shuffled = runs("runs/motion-belief", "metrics_shuffled.json") + runs("runs/motion-belief-seed*", "metrics_shuffled.json")
-    label = runs("runs/motion-belief-label") + runs("runs/motion-belief-label-seed*")
-    argmax = runs("runs/motion-belief-label", "metrics_argmax.json") + runs("runs/motion-belief-label-seed*", "metrics_argmax.json")
-    assert len(belief) == len(shuffled) == len(label) == len(argmax) == 3
+    assert len(belief) == len(shuffled) == 3
 
     def row(name, entries, get):
         return (f"{name} & {pct(mean(entries, 'rest_vs_movement_accuracy', get))} & {pct(mean(entries, 'task_macro_accuracy', get))} & "
@@ -275,9 +260,7 @@ def table_generation():
             row("Regression", belief, lambda r: r["regression"])]
     rows += [row(f"Diffusion, $w{{=}}{w}$" + (" (no EEG)" if w == 0 else ""), belief, lambda r, w=w: r["diffusion"][f"{w}.0"])
              for w in range(4)]
-    rows += [row("Shuffled EEG, $w{=}1$", shuffled, lambda r: r["diffusion"]["1.0"]), "\\midrule",
-             row("Sampled condition", label, lambda r: r["diffusion"]["1.5"]),
-             row("Most likely condition", argmax, lambda r: r["diffusion"]["1.5"])]
+    rows += [row("Shuffled EEG, $w{=}1$", shuffled, lambda r: r["diffusion"]["1.0"])]
     (TABLES / "generation.tex").write_text("\n".join(rows) + "\n")
 
 
