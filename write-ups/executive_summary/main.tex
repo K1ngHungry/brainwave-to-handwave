@@ -61,9 +61,9 @@ We use MOVING~\citep{mattei2024moving}, a public dataset pairing 32-channel EEG 
 \section{Methods}
 \label{sec:methods}
 
-Both the baseline and the main method map a condition $c$ to a 1\,s hand-motion clip (Fig.~\ref{fig:overview}). They share the condition, motion format, transformer size, and loss, and differ in whether they predict one clip or sample many.
+Both the baseline and the main method map a condition $c$ to a 1\,s hand-motion clip (Fig.~\ref{fig:overview}). They share the condition, motion format, transformer size, and loss, and differ in predicting one clip or sampling many.
 
-\paragraph{Baseline: regression.} The regression model does not see the raw EEG. Its input is the condition vector $c$ of one window, and its output is a single hand-motion clip $\hat Y = g_\psi(c) \in \mathbb{R}^{30\times19}$, in the same format as $Y$ and in standardized units. $g_\psi$ is a transformer (4 layers, width 128, one learned token per output frame), trained with
+\paragraph{Baseline: regression.} Regression maps $c$ to one clip $\hat Y = g_\psi(c) \in \mathbb{R}^{30\times19}$. $g_\psi$ is a transformer (4 layers, width 128, one learned token per output frame), trained with
 \begin{equation}
 \mathcal{L}_{\text{reg}} = \mathrm{MSE}(Y, \hat Y) + \mathrm{MSE}(\Delta Y, \Delta \hat Y),
 \label{eq:loss}
@@ -80,7 +80,7 @@ with $t \sim \mathrm{Uniform}\{1,\dots,1000\}$ and a cosine noise schedule. Foll
 \begin{equation}
 \hat Y_0 = D_\theta(Y_t, t, \emptyset) + w\,\big[D_\theta(Y_t, t, c) - D_\theta(Y_t, t, \emptyset)\big],
 \end{equation}
-where $w{=}0$ ignores the condition, $w{=}1$ is the plain conditional model, and $w{>}1$ pushes samples further toward what the condition implies, at some cost in variety. One model thus gives both the no-EEG control and the conditional samples. We draw ten clips per window with 50 DDIM steps~\citep{song2021ddim} at $w \in \{0,1,2,3\}$.
+where $w{=}0$ ignores the condition, $w{=}1$ is the plain conditional model, and $w{>}1$ pushes samples further toward what the condition implies, at some cost in variety. We draw ten clips per window with 50 DDIM steps~\citep{song2021ddim} at $w \in \{0,1,2,3\}$.
 
 \paragraph{What the generator is conditioned on.} We train the same denoiser with four kinds of condition.
 \emph{EEG features (midway).} $c$ is the penultimate layer (128 values) of an EEGNetV4 trained to classify the three actions from 8--30\,Hz waveforms, then frozen.
@@ -109,7 +109,7 @@ Source of clips & (\%) & move (\%) & $\downarrow$ & mean & best & Open/close & W
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/generator.pdf}
-\caption{One test window per action: the measured motion, three diffusion draws given the true condition, and the output of regression given the same condition, projected on the main axis of the measured motion. All curves are relative to the measured clip's average, so the flat regression line is a constant pose at its true offset.}
+\caption{One test window per action: the measured motion, three diffusion draws given the true condition, and the output of regression given the same condition, projected on the main axis of the measured motion. Curves are relative to the measured clip's mean.}
 \label{fig:generator}
 \end{figure*}
 
@@ -157,9 +157,7 @@ If the generator works, the condition must be what fails. Table~\ref{tab:decodin
 
 \subsection{Why the EEG holds so little}
 \label{sec:why}
-Four measurements; Appendix~\ref{app:subjects} has per-participant values.
-
-\textbf{1. A third of the electrodes are silent, and the motor area is nearly uncovered.} Between 1 and 14 of the 32 electrodes carry no signal (median 10.5). Of the five electrodes over the left motor area, which controls the right hand, seven of the ten participants have at most one working.
+\textbf{1. A third of the electrodes are silent, and the motor area is nearly uncovered} (per participant: Appendix~\ref{app:subjects}). Between 1 and 14 of the 32 electrodes carry no signal (median 10.5). Of the five electrodes over the left motor area, which controls the right hand, seven of the ten participants have at most one working.
 
 \textbf{2. More repetitions would not help much.} Training on every subset of the five training repetitions (Fig.~\ref{fig:eeg}b), accuracy rises from 66.2\% with one repetition to 74.6\% with five for resting versus moving, and from 41.6\% to 45.4\% for the action. Both curves are flat where the data ends.
 
@@ -183,16 +181,14 @@ Condition and sampling & move (\%) & (\%) & $\downarrow$ & mean & best \\
 \tablerows{generation}
 \bottomrule
 \end{tabular}
-\caption{E2 on test windows (three seeds; midway: one). Rest vs.\ move: share of clips whose rest-or-movement class matches the window. Cons.: four-condition consistency. En.: energy score. Middle block: the final model, conditioned on the decoder's probabilities and a participant code.}
+\caption{E2 on test windows (three seeds; midway: one). Rest vs.\ move: share of clips whose rest-or-movement class matches the window. Cons.: consistency. En.: energy score.}
 \label{tab:e2}
 \end{table}
 
-With the better decoder as the condition, the generator has something to follow (Table~\ref{tab:e2}). At $w{=}1$, the share of clips that match whether the participant was resting or moving rises from 54.6\% with the midway features to 69.5\%, and the energy score falls from 5.73 to 4.68.
-
-\textbf{H2 holds.} With the same starting noise, agreement rises with guidance: 50.8\% at $w{=}0$, then 69.5\%, 74.6\%, and 76.2\% at $w{=}3$. Shuffling the EEG among a participant's windows returns 49.7\%, so the gain comes from the EEG and not from the participant code. The decoder itself is right 78.6\% of the time, so generation recovers nearly all the decoder knows. The energy score is best at $w{=}1$; beyond it, guidance buys agreement by overstating what the EEG says. Regression again has the lowest mean error and outputs rest.
+\textbf{H2 holds.} With the better decoder as the condition, the generator has something to follow (Table~\ref{tab:e2}): at $w{=}1$, agreement on resting versus moving rises from 54.6\% with the midway features to 69.5\%, and the energy score falls from 5.73 to 4.68. With the same starting noise, agreement rises with guidance: 50.8\% at $w{=}0$, then 69.5\%, 74.6\%, and 76.2\% at $w{=}3$. Shuffling the EEG among a participant's windows returns 49.7\%, so the gain comes from the EEG and not from the participant code. The decoder itself is right 78.6\% of the time, so generation recovers nearly all the decoder knows. The energy score is best at $w{=}1$; beyond it, guidance buys agreement by overstating what the EEG says. Regression again outputs rest.
 
 
-\paragraph{Limitations.} We did not test on held-out participants: the decoder and the participant code both need data from each person. The test repetitions were looked at during the decoder search, so the decoder's test numbers are optimistic by an amount we cannot measure. We could not settle whether participant 1's strong signal comes from the cortex or from the cap moving. The motion classifier behind consistency sees summary statistics, not timing, so it cannot tell whether a clip's phase is right.
+\paragraph{Limitations.} We did not test on held-out participants: the decoder and the participant code both need data from each person. The test repetitions were looked at during the decoder search, so the decoder's test numbers are optimistic by an amount we cannot measure. The motion classifier behind consistency sees summary statistics, not timing, so it cannot tell whether a clip's phase is right.
 
 \section{Code Overview}
 \label{sec:code}
@@ -241,30 +237,30 @@ Results, figures & 4 & Reports, poster & 9 \\
 \section{Research Log}
 \label{sec:log}
 
-\textbf{Aligning two recordings with no shared event (most of November's effort).} The EEG and the hand tracker used different clocks, and the tracking files have no event markers. We recovered wall-clock time for each: tracking records' database IDs encode their insertion time, and the EEG start time is Italian local time that our reader labels UTC. The resulting offsets are good to about 1\,s, and in every participant the hand starts moving 0.5--2\,s after the cue, never before. We did not fit offsets to movement onsets, which would absorb reaction time. Along the way we found a participant without tracking, up to 14 silent electrodes, hand sensors that disagree by 2\,cm, and an irregular frame rate.
+\textbf{Aligning two recordings with no shared event (most of November's effort).} The EEG and the hand tracker used different clocks, and the tracking files have no event markers. We recovered wall-clock time for each: tracking records' database IDs encode their insertion time, and the EEG start time is Italian local time that our reader labels UTC. The resulting offsets are good to about 1\,s, and in every participant the hand starts moving 0.5--2\,s after the cue, never before. We did not fit offsets to movement onsets, which would absorb reaction time.
 
 \textbf{The replication fell short.} Rest versus movement replicated MOVING; the single-action tasks did not, even with a leaky random split. In hindsight this was the first sign of what the EEG does not hold. \todo{KD to check}
 
 \textbf{Midway, our wrong reading, and the pivot.} At midway the motion barely followed the EEG and moved a fifth as much as real motion. We read this as a weak generator and planned step-varying guidance or flow matching. Testing each stage alone first showed the reading was wrong: the generator worked given the true condition, and a linear probe found almost nothing in the EEG features. The encoder had been trained to separate the three actions in 8--30\,Hz, the one distinction the EEG barely supports, and never on resting versus moving, which it does support. Our question changed from how to improve the generator to what the EEG holds.
 
-\textbf{Building the final model.} Feeding the generator all 20 band-power read-outs overfit a noisy condition (66.4\% rest versus move); four probabilities plus a participant code fixed this (69.5\%). Given the true condition, the participant code lifts consistency to 97.0\% and best-of-ten error to that of real clips (0.41 against 0.42). A larger denoiser, longer training, denser windows, a stochastic sampler, more EEG dropout, and one decoder-drawn condition per clip all stayed within seed noise or recovered no more than the decoder knows.
+\textbf{Building the final model.} Feeding the generator all 20 band-power read-outs overfit a noisy condition (66.4\% rest versus move); four probabilities plus a participant code fixed this (69.5\%). Given the true condition, the participant code lifts consistency to 97.0\% and best-of-ten error to that of real clips (0.41 against 0.42). A larger denoiser, longer training, denser windows, a stochastic sampler, more EEG dropout, and one sampled condition per clip stayed within seed noise.
 
 \textbf{Trying to get more from the EEG.} Most of our remaining effort went here, without moving the result: other classifiers, bands, and features, a two-stage decoder, and imagined movement (at chance, 33.1\%); the EEG does not even predict how big a movement is ($R^2 = -0.05$). Merging or dropping actions raises accuracy, but we chose those schemes after seeing results, so we do not report them. Joint training with the generator's loss gave 42.6\%, against 43.0\% for classification alone, and a pretrained model reached 41.6\% on 4\,s windows, against 38.4\% from random initialization (Appendix~\ref{app:decoders}).
 
-\textbf{Plan versus proposal.} We added finger tapping before midway, a third research question after it, and replaced the proposed EEGNet encoder. We ran all three comparisons promised at midway: step-varying guidance was worse on validation, flow matching~\citep{lipman2023flow} with a jointly trained EEG Conformer~\citep{song2023conformer} reached only 25.5--31.7\% consistency, and the EEG controls are in Section~\ref{sec:e2}. We did not test on held-out participants, since the decoder and the participant code need each person's data.
+\textbf{Plan versus proposal.} We added finger tapping before midway, a third research question after it, and replaced the proposed EEGNet encoder. We ran all three comparisons promised at midway: step-varying guidance was worse on validation, flow matching~\citep{lipman2023flow} with a jointly trained EEG Conformer~\citep{song2023conformer} reached only 25.5--31.7\% consistency, and the EEG controls are in Section~\ref{sec:e2}.
 
 \section{Thought Experiment on Compute}
 \label{sec:compute}
 
 \paragraph{Actual use.} We used about 11 GPU-hours on our own hardware: about 5 on an RTX 5090 (32\,GB), 5 on an RTX 4080 Laptop GPU (12\,GB), and 1 for the replication (itemized in Appendix~\ref{app:compute}). At AWS on-demand prices,\footnote{\url{https://aws.amazon.com/ec2/pricing/on-demand/}, us-east-1, December 2026.} that is about \$11 on an A10G (g5.xlarge, \$1.006 per hour) and about \$45 on an A100 (p4d.24xlarge, about \$4.10 per GPU-hour).
 
-\paragraph{With \$450 in credits.} Compute was never our constraint; the recording was. The \$450 buys about 450 A10G-hours. We would spend 350 pretraining an EEG encoder on public motor-imagery datasets with the electrodes MOVING lacks removed, then fine-tune it on MOVING: the one way we see to learn more from the same recording. The other 100 would rerun every decoder and the final generator leaving one participant out, with nested cross-validation, replacing test numbers our decoder search made optimistic. With \$1{,}000 we would pretrain on more datasets and seeds; no amount of compute adds participants.
+\paragraph{With \$450 in credits.} Compute was never our constraint; the recording was. The \$450 buys about 450 A10G-hours. We would spend 350 pretraining an EEG encoder on public motor-imagery datasets with the electrodes MOVING lacks removed, then fine-tune it on MOVING: the one way we see to learn more from the same recording. The other 100 would rerun every decoder and the final generator leaving one participant out, with nested cross-validation, replacing test numbers our decoder search made optimistic.
 
 \section{Conclusion}
 
-\textbf{Findings.} On MOVING, the two halves of generating hand motion from EEG are not equally hard. Given the true condition, a small diffusion model produces motion classified as that condition 92.5\% of the time, against 98.2\% for real clips, while regression outputs a still hand. The EEG is the limit: our best decoder tells resting from moving 79.4\% of the time but names the action only 42.7\% of the time (chance 33.3\%), which we trace to few working electrodes over the motor area and five training trials per action. Generation follows what the EEG does hold: conditioned on the decoder, clips match whether the participant was resting or moving 69.5\% of the time, up from 50.8\% without EEG. These are limits of this recording and of the decoders we tried, not of EEG in general.
+\textbf{Findings.} On MOVING, the generator is not the bottleneck: given the true condition, diffusion produces recognizable motion (92.5\%), where regression outputs a still hand. The EEG is: it reliably says whether the hand moves (79.4\%) but barely which action (42.7\%), limited by few motor-area electrodes and five trials per action, and generation follows it as far as it goes (69.5\% against 50.8\% without EEG).
 
-\textbf{Future work.} The condition is where to work next: a recording made for this task, with electrodes over the motor area and many more trials per action; evaluation on participants the model has not seen; and designs that ask the EEG only for what it reliably gives, whether to move, and leave how to move to a generative model.
+\textbf{Future work.} A recording made for this task, with motor-area electrodes and many more trials; tests on unseen participants; and designs that ask the EEG only whether to move, leaving how to the generator.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
