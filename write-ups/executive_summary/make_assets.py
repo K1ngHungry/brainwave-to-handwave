@@ -273,7 +273,7 @@ def table_subjects():
         bands = eff["move_minus_rest_by_band"]
         rows.append(f"{s} & {ch['live']} & {ch['live_left_central']} & {pct(per[s]['rest_vs_movement'])} & {pct(per[s]['actions'])} & "
                     f"{pct(ts[s]['rest_vs_movement'])} & {pct(ts[s]['actions'])} & "
-                    f"{limits['information']['belief_per_subject'][s]:+.2f} & {np.mean(bands[:2]):+.2f} & {np.mean(bands[2:5]):+.2f} & {left} & "
+                    f"{np.mean(bands[:2]):+.2f} & {np.mean(bands[2:5]):+.2f} & {left} & "
                     f"{eff['wrist_minus_tapping_low']:+.2f} & {100 * img[0]:.0f} / {100 * img[1]:.0f} \\\\")
     (TABLES / "subjects.tex").write_text("\n".join(rows) + "\n")
 

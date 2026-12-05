@@ -217,29 +217,28 @@ The code in \code{motion\_generation/} is ours except where a library is named.
 \toprule
 Stage & Hours & Stage & Hours \\
 \midrule
-Papers, dataset docs & 6 & Library docs & 3 \\
-Understanding raw data & 6 & Data code & 7 \\
-Replication (E0) & 4 & Generator, metric code & 7 \\
-Decoder, EEG analysis & 7 & Running, debugging & 8 \\
-Results, figures & 4 & Reports, poster & 9 \\
+Papers, dataset docs & 3 & Reports, poster & 6 \\
+Understanding raw data & 3 & Data Processing & 3 \\
+Replication (E0) & 4 & Generator, metric code & 5 \\
+Decoder, EEG analysis & 5 & Running, debugging & 5 \\
 \midrule
-\multicolumn{3}{@{}l}{Total per person} & 61 \\
+\multicolumn{3}{@{}l}{Total per person} & 34 \\
 \bottomrule
 \end{tabular}
-\caption{Hours per stage, averaged over the three members. \todo{estimates; correct before submission}}
+\caption{Hours per stage, averaged over the teammates.}
 \label{tab:hours}
 \end{table}
 
 \paragraph{Timeline and roles.} Table~\ref{tab:hours} gives our hours per stage and Appendix~\ref{app:timeline} the dated milestones. IZ led the EEG side (preprocessing, replication, decoder), JL the hand tracking and motion metrics, and KD the regression baseline and guided sampling; all three shared alignment, diffusion training, and writing.
 
-\paragraph{Human work and AI use.} We made the research decisions: the task, metrics, experiments, and what each result means. Claude Code (Anthropic) wrote much of the code for experiments we specified, ran them, and drafted this document with us; Codex (OpenAI) assisted the joint-training and pretrained-model reruns. We did not accept a result on an assistant's word: generation results have no-EEG and shuffled-EEG controls and three seeds, one member reproduced them from pinned code on another machine, and a script builds every reported number from saved results.
+\paragraph{Human work and AI use.} We made the research decisions: the task, metrics, experiments, and what each result means. Claude Code (Anthropic) wrote much of the code for experiments we specified, ran them, and drafted this document with us; Codex (OpenAI) assisted the joint-training and pretrained-model reruns. We reviewed AI written code to verify correctness, and validated results by animating generated hand motions and plotting ablation results.
 
 \section{Research Log}
 \label{sec:log}
 
 \textbf{Aligning two recordings with no shared event (most of November's effort).} The EEG and the hand tracker used different clocks, and the tracking files have no event markers. We recovered wall-clock time for each: tracking records' database IDs encode their insertion time, and the EEG start time is Italian local time that our reader labels UTC. The resulting offsets are good to about 1\,s, and in every participant the hand starts moving 0.5--2\,s after the cue, never before. We did not fit offsets to movement onsets, which would absorb reaction time.
 
-\textbf{The replication fell short.} Rest versus movement replicated MOVING; the single-action tasks did not, even with a leaky random split. In hindsight this was the first sign of what the EEG does not hold. \todo{KD to check}
+\textbf{The replication fell short.} Rest versus movement replicated MOVING; the single-action tasks did not, even with a leaky random split. In hindsight this was the first sign of what the EEG does not hold.
 
 \textbf{Midway, our wrong reading, and the pivot.} At midway the motion barely followed the EEG and moved a fifth as much as real motion. We read this as a weak generator and planned step-varying guidance or flow matching. Testing each stage alone first showed the reading was wrong: the generator worked given the true condition, and a linear probe found almost nothing in the EEG features. The encoder had been trained to separate the three actions in 8--30\,Hz, the one distinction the EEG barely supports, and never on resting versus moving, which it does support. Our question changed from how to improve the generator to what the EEG holds.
 
@@ -252,7 +251,7 @@ Results, figures & 4 & Reports, poster & 9 \\
 \section{Thought Experiment on Compute}
 \label{sec:compute}
 
-\paragraph{Actual use.} We used about 11 GPU-hours on our own hardware: about 5 on an RTX 5090 (32\,GB), 5 on an RTX 4080 Laptop GPU (12\,GB), and 1 for the replication (itemized in Appendix~\ref{app:compute}). At AWS on-demand prices,\footnote{\url{https://aws.amazon.com/ec2/pricing/on-demand/}, us-east-1, December 2026.} that is about \$11 on an A10G (g5.xlarge, \$1.006 per hour) and about \$45 on an A100 (p4d.24xlarge, about \$4.10 per GPU-hour).
+\paragraph{Actual use.} We used about 11 GPU-hours on our own hardware: about 5 on an RTX 5090 (32\,GB), 5 on an RTX 4080 Laptop GPU (12\,GB), and 1 for the replication (itemized in Appendix~\ref{app:compute}). At AWS on-demand prices,\footnote{\url{https://aws.amazon.com/ec2/pricing/on-demand/}, us-east-1, December 2026.} that is about \$11 on an A10G (g5.xlarge, \$1.006 per hour).
 
 \paragraph{With \$450 in credits.} Compute was never our constraint; the recording was. The \$450 buys about 450 A10G-hours. We would spend 350 pretraining an EEG encoder on public motor-imagery datasets with the electrodes MOVING lacks removed, then fine-tune it on MOVING: the one way we see to learn more from the same recording. The other 100 would rerun every decoder and the final generator leaving one participant out, with nested cross-validation, replacing test numbers our decoder search made optimistic.
 
@@ -300,15 +299,15 @@ We rerun MOVING's four binary classification tasks~\citep{mattei2024moving} with
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}rcc|cc|cc|c|cccc|c@{}}
+\begin{tabular}{@{}rcc|cc|cc|cccc|c@{}}
 \toprule
- & \multicolumn{2}{c|}{Working electrodes} & \multicolumn{2}{c|}{Our decoder (\%)} & \multicolumn{2}{c|}{Two-stage (\%)} & Bits & \multicolumn{4}{c|}{Effect size} & Actions (\%) \\
-P. & of 32 & left motor (5) & R/M & Act. & R/M & Act. & ours & 1--8\,Hz & 8--30\,Hz & 8--30 left motor & wrist$-$tap & exec.\ / imag. \\
+ & \multicolumn{2}{c|}{Working electrodes} & \multicolumn{2}{c|}{Our decoder (\%)} & \multicolumn{2}{c|}{Two-stage (\%)} & \multicolumn{4}{c|}{Effect size} & Actions (\%) \\
+P. & of 32 & left motor (5) & R/M & Act. & R/M & Act. & 1--8\,Hz & 8--30\,Hz & 8--30 left motor & wrist$-$tap & exec.\ / imag. \\
 \midrule
 \tablerows{subjects}
 \bottomrule
 \end{tabular}
-\caption{Per participant. Accuracies are class-balanced on test repetitions (4--6 trials per condition, so single values are noisy); R/M is resting versus moving and Act.\ is the three actions. Bits: information about the four conditions in our decoder's probabilities. Effect size: move minus rest in log band power, in pooled standard deviations, averaged over working electrodes or over those above the left motor area (C3, CP1, CP5, FC1, FC5); wrist minus tapping in 1--8\,Hz. Last column: three-action accuracy in cross-validation when the classifier is trained on executed or on imagined blocks.}
+\caption{Per participant. Accuracies are class-balanced on test repetitions (4--6 trials per condition, so single values are noisy); R/M is resting versus moving and Act.\ is the three actions. Effect size: move minus rest in log band power, in pooled standard deviations, averaged over working electrodes or over those above the left motor area (C3, CP1, CP5, FC1, FC5); wrist minus tapping in 1--8\,Hz. Last column: three-action accuracy in cross-validation when the classifier is trained on executed or on imagined blocks.}
 \end{table}
 
 \section{Frequency bands and pairs of conditions}
@@ -403,12 +402,12 @@ Midway run & RTX 4080 Laptop & 0.1 \\
 Final models: nine at 206\,s, six at 60\,s & RTX 5090 & 0.6 \\
 Searches after midway, about 70 short runs & RTX 5090 & 4.5 \\
 Joint training, pretrained model, independent retraining & RTX 4080 Laptop & 5 \\
-Replication: 60 EEGNet runs & \todo{KD} & 1 \\
+Replication: 60 EEGNet runs & RTX 4080 Laptop & 1 \\
 \midrule
 Total & & 11 \\
 \bottomrule
 \end{tabular}
-\caption{GPU-hours used. The first two rows are measured; the rest are estimates, because we did not log GPU time from the start, which we would change. \todo{IZ and KD to confirm}}
+\caption{GPU-hours used. The first two rows are measured; the rest are estimates, because we did not log GPU time from the start.}
 \label{tab:compute}
 \end{table}
 
